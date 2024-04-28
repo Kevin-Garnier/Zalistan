@@ -112,6 +112,7 @@ project(":html") {
 
 	dependencies {
 		implementation project(":core")
+
 		api "com.badlogicgames.gdx:gdx-backend-gwt:$gwtGdxVersion"
 		api "com.badlogicgames.gdx:gdx:$gwtGdxVersion:sources"
 		api "com.badlogicgames.gdx:gdx-backend-gwt:$gwtGdxVersion:sources"
@@ -119,21 +120,13 @@ project(":html") {
 	}
 }
 
-project(":utils") {
-	apply plugin: "java-library"
 
-	dependencies {
-		api "javax.json:javax.json-api:1.0"
-		api "org.glassfish:javax.json:1.0.4"
-	}
-}
 
 project(":core") {
 	apply plugin: "java-library"
 
 
 	dependencies {
-		implementation project(":utils")
 		api "com.badlogicgames.gdx:gdx:$gdxVersion"
 	}
 }

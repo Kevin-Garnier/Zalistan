@@ -1,5 +1,5 @@
 
-package fr.telecom.paris.pace.utils;
+package fr.telecom.paris.pace.core.utils;
 
 import java.io.PrintStream;
 

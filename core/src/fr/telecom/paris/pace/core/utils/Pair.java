@@ -1,5 +1,5 @@
 
-package fr.telecom.paris.pace.utils;
+package fr.telecom.paris.pace.core.utils;
 
 public class Pair<T, U> {
 
