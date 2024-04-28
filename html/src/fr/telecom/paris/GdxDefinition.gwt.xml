@@ -2,12 +2,9 @@
 <!DOCTYPE module PUBLIC "-//Google Inc.//DTD Google Web Toolkit trunk//EN" "https://www.gwtproject.org/doctype/2.10.0/gwt-module.dtd">
 <module rename-to="html">
 	<inherits name='com.badlogic.gdx.backends.gdx_backends_gwt' />
-	<inherits name='com.github.czyzby.websocket.GdxWebSocket' />
-	<inherits name='com.github.czyzby.websocket.GdxWebSocketGwt' />
-	<inherits name='com.kotcrab.vis.vis-ui' />
 
 	<inherits name='Pace' />
-	<entry-point class='fr.telecom.paris.client.HtmlLauncher' />
+	<entry-point class='fr.telecom.paris.pace.html.HtmlLauncher' />
 	<set-configuration-property name='xsiframe.failIfScriptTag' value='FALSE'/>
 	<set-configuration-property name="gdx.assetpath" value="../assets" />
 	<set-property name="user.agent" value="gecko1_8, safari"/>
