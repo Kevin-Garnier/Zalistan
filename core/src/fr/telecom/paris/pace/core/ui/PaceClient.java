@@ -17,7 +17,7 @@ public class PaceClient extends Game {
     /**
      * Indicate if the client is in debug mode.
      */
-    private final boolean debug;
+    private final boolean debug = true;
     Texture img;
     /**
      * The drawing tool.
@@ -38,7 +38,7 @@ public class PaceClient extends Game {
     private Preferences settings;
 
     public PaceClient(boolean debug) {
-        this.debug = debug;
+//        this.debug = debug;
     }
 
     public PaceClient() {
@@ -48,15 +48,18 @@ public class PaceClient extends Game {
     @Override
     public void create() {
         assets = Assets.getInstance();
+        assets.load(Assets.AssetDir.SKIN);
+        assets.load(Assets.AssetDir.SOUND);
+        assets.load(Assets.AssetDir.BACKGROUND);
         settings = Gdx.app.getPreferences("settings");
-        loadSettings();
         batch = new SpriteBatch();
-        img = new Texture("badlogic.jpg");
+        loadSettings();
         Model model = new Model();
         Controller controller = new Controller(model, this);
         controller.create();
         controller.splashScreen();
         controller.openMainMenu();
+
     }
 
     private void loadSettings() {
@@ -80,7 +83,9 @@ public class PaceClient extends Game {
     @Override
     public void dispose() {
         batch.dispose();
-        img.dispose();
+        if (img != null) {
+            img.dispose();
+        }
     }
 
 
@@ -109,6 +114,17 @@ public class PaceClient extends Game {
     @Override
     public void setScreen(Screen screen) {
         if (getScreen() != null) {
+            getScreen().dispose();
+        }
+        super.setScreen(screen);
+        this.scene = (View) screen;
+        if (screen != null) {
+            this.scene.setDebug(debug);
+        }
+    }
+
+    public void setScreen(Screen screen, boolean dispose) {
+        if (getScreen() != null && dispose) {
             getScreen().dispose();
         }
         super.setScreen(screen);

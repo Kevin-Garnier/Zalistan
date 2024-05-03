@@ -7,6 +7,7 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Array;
@@ -123,7 +124,7 @@ public class Assets {
      * @return the main Skin.
      */
     public Skin getSkin() {
-        return get(AssetDir.SKIN.path + "ui.json", Skin.class);
+        return get(AssetDir.SKIN.path  +"skin.json", Skin.class);
     }
 
     /**
@@ -331,12 +332,15 @@ public class Assets {
         this.language = language;
     }
 
+
     /**
      * List the assets directories and their manifest.
      */
     public enum AssetDir {
-        DATA("data" + fs), DESCRIPTION(DATA.path + "descriptions" + fs, "entities", "tiles", "biomes", "factions", "game"), GUI(DATA.path + "gui" + fs, "gui"), ARROWS(GUI.path + "arrows" + fs, "arrows"), CHARACTER(GUI.path + "character" + fs), SKIN(GUI.path + "skin" + fs, "skin"), SOUND(GUI.path + "sound" + fs, "sound", "music"), WORLD(GUI.path + "world" + fs, "world", "attack"), CHERRYSTONE_KINGDOM(CHARACTER.path + "CHERRYSTONE_KINGDOM" + fs, "CHERRYSTONE_KINGDOM"), FELHEIM_LEGION(CHARACTER.path + "FELHEIM_LEGION" + fs, "FELHEIM_LEGION"), FLORAN_TRIBES(CHARACTER.path + "FLORAN_TRIBES" + fs, "FLORAN_TRIBES"), HEAVENSONG_EMPIRE(CHARACTER.path + "HEAVENSONG_EMPIRE" + fs, "HEAVENSONG_EMPIRE"), STATS(CHARACTER.path + "STATS" + fs, "STATS"), GRASS(WORLD.path + "grass.atlas" + fs), ICE(WORLD.path + "ice" + fs), DESERT(WORLD.path + "desert" + fs), VOLCANO(WORLD.path + "volcano" + fs);
-
+        BACKGROUND("background/", "background"),
+        SKIN("skin/", "skin"),
+        SOUND("sound/", "sound"),
+        MUSIC("music/", "music");
         /**
          * the directory path.
          */
