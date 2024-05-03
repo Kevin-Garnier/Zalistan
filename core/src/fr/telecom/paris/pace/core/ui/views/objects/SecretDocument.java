@@ -1,6 +1,7 @@
 package fr.telecom.paris.pace.core.ui.views.objects;
 
 import com.badlogic.gdx.graphics.Camera;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import fr.telecom.paris.pace.core.ui.Assets;
 import fr.telecom.paris.pace.core.ui.Model;
@@ -22,7 +23,9 @@ public class SecretDocument extends Table {
         init();
     }
     public void init() {
+        setFillParent(true);
         Skin skin = Assets.getInstance().getSkin();
+        setColor(Color.WHITE);
         title = new Label("Top Secret Document", skin);
         subject = new Label("Subject: ", skin);
         date = new Label("Date: ", skin);
@@ -73,7 +76,7 @@ public class SecretDocument extends Table {
 //        draw(delta);
 //    }
 
-    public void resize() {
+    public void resize(int width, int height) {
         title.setFontScale(table.getScaleX(),table.getScaleY());
         subject.setFontScale(table.getScaleX(),table.getScaleY());
         date.setFontScale(table.getScaleX(),table.getScaleY());

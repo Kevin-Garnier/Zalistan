@@ -7,10 +7,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Cell;
-import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -18,6 +15,8 @@ import fr.telecom.paris.pace.core.ui.Assets;
 import fr.telecom.paris.pace.core.ui.Controller;
 import fr.telecom.paris.pace.core.ui.Model;
 import fr.telecom.paris.pace.core.ui.PaceClient;
+import fr.telecom.paris.pace.core.ui.views.objects.SecretDocument;
+import fr.telecom.paris.pace.core.ui.views.objects.SecretDocumentDialog;
 
 public class GameView extends View{
     private TextButton menuButton;
@@ -27,6 +26,8 @@ public class GameView extends View{
     private Table table;
 
     private Camera camera;
+
+    private SecretDocumentDialog documentDialog;
 
     public GameView(Controller controller, Model model, PaceClient pace) {
         super(controller, model, pace);
@@ -46,7 +47,7 @@ public class GameView extends View{
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 getController().playSound(Assets.getInstance().getSound());
-                getController().openDocument();
+                getController().nextYear();
             }
         });
     }
@@ -76,10 +77,14 @@ public class GameView extends View{
         table.row().expand().fill();
         table.row().expand().fill();
 
+
         addActor(table);
 
         addActor(table);
-        Gdx.input.setInputProcessor(getStage());
+        addInput(getStage());
+
+        documentDialog = new SecretDocumentDialog(getController());
+        documentDialog.show(getStage());
 
     }
 
@@ -92,6 +97,8 @@ public class GameView extends View{
         getBatch().end();
         getStage().act(delta);
         getStage().draw();
+//        documentDialog.draw(delta);
+
     }
 
     public void setYears(String years) {
@@ -109,5 +116,11 @@ public class GameView extends View{
         years.setFontScale(table.getScaleX(), table.getScaleY());
         camera.update();
         getBackground().setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        documentDialog.resize(width, height);
+    }
+
+    public void showDocument() {
+//        documentDialog.update();
+//        documentDialog.show();
     }
 }

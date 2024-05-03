@@ -5,6 +5,7 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
 import com.badlogic.gdx.scenes.scene2d.ui.Dialog;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import fr.telecom.paris.pace.core.ui.Assets;
 import fr.telecom.paris.pace.core.ui.Controller;
@@ -21,13 +22,12 @@ public abstract class DialogWithCloseButton extends Dialog {
      * @param title the name of the dialog
      */
     public DialogWithCloseButton(String title, Controller controller) {
-        super(title, Assets.getInstance().getSkin());
+        super("", Assets.getInstance().get(Assets.AssetDir.SKIN.path() + "ui.json", Skin.class));
         this.controller = controller;
-        exitBox = new CheckBox("", Assets.getInstance().getSkin());
+        exitBox = new CheckBox("", Assets.getInstance().get(Assets.AssetDir.SKIN.path() + "ui.json", Skin.class));
         setClip(false);
         setTransform(true);
         getTitleTable().add(exitBox).padRight(10).padTop(-exitBox.getHeight());
-        getTitleTable().row();
         exitBox.setChecked(true);
         exitBox.addListener(
                 new ChangeListener() {

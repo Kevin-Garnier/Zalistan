@@ -117,10 +117,9 @@ public class Controller {
             public void run() {
                 gameView.setYears(getModel().getYearString());
                 getClient().setScreen(new FadeScreen(controller, getModel(), getClient(), yearScreen,gameView, fadeOut), false);
+                gameView.showDocument();
             }
         }, 3);
-        new SecretDocumentDialog("Secret document", this);
-//
     }
 
     public void switchScreen(final View newScreen){
