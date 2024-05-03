@@ -1,0 +1,250 @@
+{
+"BitmapFont": {
+	"font": {
+		"file": "font-export.fnt",
+		"scaledSize": -1,
+		"markupEnabled": false,
+		"flip": false
+	},
+	"title": {
+		"file": "font-title-export.fnt",
+		"scaledSize": -1,
+		"markupEnabled": false,
+		"flip": false
+	},
+	"typewriter": {
+		"file": "typewriter.fnt",
+		"scaledSize": 15,
+		"markupEnabled": false,
+		"flip": false
+	},
+	"Typewriter_Title": {
+		"file": "typewriter.fnt",
+		"scaledSize": -1,
+		"markupEnabled": false,
+		"flip": false
+	}
+},
+"Color": {
+	"black": {
+		"r": 0,
+		"g": 0,
+		"b": 0,
+		"a": 1
+	},
+	"clear": {
+		"r": 1,
+		"g": 1,
+		"b": 1,
+		"a": 0
+	},
+	"color-picker-bg": {
+		"r": 0,
+		"g": 0,
+		"b": 0,
+		"a": 0.73333323
+	},
+	"gray": {
+		"r": 0.5,
+		"g": 0.5,
+		"b": 0.5,
+		"a": 1
+	},
+	"light-gray": {
+		"r": 0.86,
+		"g": 0.86,
+		"b": 0.86,
+		"a": 1
+	},
+	"link": {
+		"r": 0.53039217,
+		"g": 1,
+		"b": 0.97936153,
+		"a": 1
+	},
+	"red": {
+		"r": 1,
+		"g": 0,
+		"b": 0,
+		"a": 1
+	},
+	"white": {
+		"r": 1,
+		"g": 1,
+		"b": 1,
+		"a": 1
+	}
+},
+"TintedDrawable": {
+	"black": {
+		"name": "white",
+		"color": "black"
+	},
+	"gray": {
+		"name": "white",
+		"color": "gray"
+	},
+	"test": {
+		"name": "textfield-pressed",
+		"color": "red"
+	},
+	"color-picker-bg": {
+		"name": "white",
+		"color": "color-picker-bg"
+	},
+	"clear": {
+		"name": "white",
+		"color": "clear"
+	},
+	"link-underline": {
+		"name": "white",
+		"color": "link"
+	}
+},
+
+"CheckBoxStyle": {
+	"default": {
+		"checkboxOn": "checkbox-checked",
+		"checkboxOff": "checkbox",
+		"font": "typewriter"
+	},
+	"radio": {
+		"checkboxOn": "radio-checked",
+		"checkboxOff": "radio",
+		"font": "typewriter"
+	}
+},
+"ImageButtonStyle": {
+	"default": {
+		"up": "button",
+		"down": "button-pressed"
+	}
+},
+"ImageTextButtonStyle": {
+	"default": {
+		"font": "typewriter",
+		"up": "button",
+		"down": "button-pressed"
+	}
+},
+"LabelStyle": {
+	"default": {
+		"font": "typewriter"
+	},
+	"menuitem-shortcut": {
+		"font": "typewriter"
+	},
+	"small": {
+		"font": "typewriter"
+	},
+	"title": {
+		"font": "Typewriter_Title"
+	}
+},
+"ListStyle": {
+	"default": {
+		"font": "typewriter",
+		"fontColorSelected": "white",
+		"fontColorUnselected": "light-gray",
+		"selection": "selection"
+	}
+},
+"ProgressBarStyle": {
+	"default-horizontal": {
+		"background": "progress-bar-horizontal",
+		"knobBefore": "progress-bar-knob-horizontal"
+	},
+	"default-vertical": {
+		"background": "progress-bar-vertical",
+		"knobBefore": "progress-bar-knob-vertical"
+	}
+},
+"ScrollPaneStyle": {
+	"default": {
+		"hScrollKnob": "scrollbar-horizontal",
+		"vScrollKnob": "scrollbar-vertical"
+	},
+	"list": {
+		"hScrollKnob": "scrollbar-horizontal",
+		"vScrollKnob": "scrollbar-vertical"
+	},
+	"select-box": {
+		"background": "list",
+		"hScrollKnob": "scrollbar-horizontal",
+		"vScrollKnob": "scrollbar-vertical"
+	}
+},
+"SelectBoxStyle": {
+	"default": {
+		"font": "typewriter",
+		"fontColor": "white",
+		"background": "select-box",
+		"scrollStyle": "select-box",
+		"listStyle": "default",
+		"backgroundOpen": "select-box-pressed"
+	}
+},
+"SliderStyle": {
+	"default-horizontal": {
+		"knobDown": "slider-knob-pressed-horizontal",
+		"background": "progress-bar-horizontal",
+		"knob": "slider-knob-horizontal",
+		"knobBefore": "progress-bar-knob-horizontal"
+	},
+	"default-vertical": {
+		"knobDown": "slider-knob-pressed-vertical",
+		"background": "progress-bar-vertical",
+		"knob": "slider-knob-vertical",
+		"knobBefore": "progress-bar-knob-vertical"
+	}
+},
+"SplitPaneStyle": {
+	"default-horizontal": {
+		"handle": "splitpane-horizontal"
+	},
+	"default-vertical": {
+		"handle": "splitpane-vertical"
+	}
+},
+"TextButtonStyle": {
+	"default": {
+		"font": "typewriter",
+		"up": "button",
+		"down": "button-pressed"
+	}
+},
+"TextFieldStyle": {
+	"default": {
+		"font": "typewriter",
+		"fontColor": "white",
+		"focusedFontColor": "black",
+		"background": "textfield",
+		"focusedBackground": "textfield-pressed",
+		"cursor": "black",
+		"selection": "gray"
+	}
+},
+"TextTooltipStyle": {
+	"default": {
+		"label": "default",
+		"background": "button"
+	}
+},
+"TouchpadStyle": {
+	"default": {
+		"background": "touchpad",
+		"knob": "touchpad-knob"
+	}
+},
+"TreeStyle": {
+	"default": {
+		"plus": "tree-plus",
+		"minus": "tree-minus"
+	}
+},
+"WindowStyle": {
+	"default": {
+		"titleFont": "typewriter"
+	}
+}
+}
