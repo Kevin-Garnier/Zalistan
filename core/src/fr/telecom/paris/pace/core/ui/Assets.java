@@ -12,6 +12,8 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.GdxRuntimeException;
+import com.badlogic.gdx.utils.JsonReader;
+import com.badlogic.gdx.utils.JsonValue;
 import fr.telecom.paris.pace.core.utils.Log;
 
 import java.io.BufferedReader;
@@ -42,7 +44,11 @@ public class Assets {
      */
     private final Map<Object, FileHandle> descriptions;
 
-    private String language;
+    private String language = "fr";
+
+    private JsonReader reader = new JsonReader();
+
+    private JsonValue stringsRoot;
 
 
     private Assets() {
@@ -321,7 +327,7 @@ public class Assets {
     }
 
     public String getText(String key) {
-        return key;
+        return stringsRoot.getString(key);
     }
 
     public String getLanguage() {
@@ -332,6 +338,14 @@ public class Assets {
         this.language = language;
     }
 
+    public JsonValue getStory() {
+        return reader.parse(Gdx.files.internal(AssetDir.STORY.path+"story-"+language+".json"));
+    }
+
+    public void loadString() {
+        stringsRoot = reader.parse(Gdx.files.internal(AssetDir.STORY.path+"strings-"+language+".json"));
+    }
+
 
     /**
      * List the assets directories and their manifest.
@@ -340,7 +354,7 @@ public class Assets {
         BACKGROUND("background/", "background"),
         SKIN("skin/", "skin"),
         SOUND("sound/", "sound"),
-        MUSIC("music/", "music");
+        MUSIC("music/", "music"), STORY("story/", "story");
         /**
          * the directory path.
          */

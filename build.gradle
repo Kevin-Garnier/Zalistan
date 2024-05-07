@@ -129,3 +129,18 @@ project(":core") {
         api "com.badlogicgames.gdx:gdx:$gdxVersion"
     }
 }
+
+project(":plugins") {
+    apply plugin: "java-library"
+
+    tasks.register('checkEvents', JavaExec) {
+        classpath = sourceSets.main.runtimeClasspath
+        main = 'fr.telecom.paris.plugins.CheckEvent'
+    }
+
+    dependencies {
+        implementation project(":core")
+        api "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+        api "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+    }
+}

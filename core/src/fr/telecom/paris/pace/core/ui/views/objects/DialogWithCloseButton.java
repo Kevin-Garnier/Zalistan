@@ -43,6 +43,7 @@ public abstract class DialogWithCloseButton extends Dialog {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 if (x < 0 || y < 0 || x > getWidth() || y > getHeight()) {
+                    controller.dialogClosed();
                     hide();
                     return true;
                 }

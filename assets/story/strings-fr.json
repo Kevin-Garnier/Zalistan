@@ -1,0 +1,27 @@
+{
+  "end_of_propaganda": "Vous ne faites plus de propagande, si la liberté de vous citoyens est basse, ils se rendront compte de la différence entre la vie au sein du Zalistan et des autres pays.",
+  "paradox": "Vous avez fait de la propagande pour le Zalistan, mais la liberté de vos citoyens est très haute. Ils ne croient pas en vos mensonges.",
+  "stability_down": "La stabilité du Zalistan baisse",
+  "stability_up": "La stabilité du Zalistan augmente",
+  "stability_max": "La stabilité du Zalistan est au maximum, le pays est en paix et les citoyens sont heureux.",
+  "stability_min": "La stabilité du Zalistan est au minimum, le pays est en guerre civile.",
+  "liberty_down": "La liberté des citoyens du Zalistan baisse",
+  "liberty_up": "La liberté des citoyens du Zalistan augmente",
+  "liberty_max": "La liberté des citoyens du Zalistan est au maximum, ils sont libres de faire ce qu'ils veulent.",
+    "liberty_min": "La liberté des citoyens du Zalistan est au minimum, ils sont sous le votre joug",
+  "end_of_liberty": "Vos citoyens ne sont plus libres, si vous ne gardez pas une propagande élevée, ils se révolteront.",
+  "propaganda_up": "La propagande du Zalistan augmente",
+    "propaganda_down": "La propagande du Zalistan baisse",
+  "propaganda_max": "La propagande du Zalistan est au maximum, les citoyens croient en vos mensonges.",
+  "menu": "Menu",
+  "start": "Commencer",
+  "settings": "Paramètres",
+    "exit": "Quitter",
+  "load": "Charger",
+  "music_volume": "Volume de la musique",
+    "sound_volume": "Volume des effets sonores",
+    "back": "Retour",
+    "save": "Sauvegarder",
+  "fullscreen": "Plein écran"
+
+}

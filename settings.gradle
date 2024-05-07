@@ -1,1 +1,1 @@
-include 'desktop', 'android', 'ios', 'html', 'core', 'utils'
+include 'desktop', 'android', 'ios', 'html', 'core', 'utils', "plugins"

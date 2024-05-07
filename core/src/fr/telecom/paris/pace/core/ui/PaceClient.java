@@ -51,6 +51,7 @@ public class PaceClient extends Game {
         assets.load(Assets.AssetDir.SKIN);
         assets.load(Assets.AssetDir.SOUND);
         assets.load(Assets.AssetDir.BACKGROUND);
+        assets.loadString();
         settings = Gdx.app.getPreferences("settings");
         batch = new SpriteBatch();
         loadSettings();

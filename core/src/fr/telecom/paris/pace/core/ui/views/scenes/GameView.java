@@ -120,7 +120,7 @@ public class GameView extends View{
     }
 
     public void showDocument() {
-//        documentDialog.update();
-//        documentDialog.show();
+        documentDialog = new SecretDocumentDialog(getController());
+        documentDialog.show(getStage());
     }
 }

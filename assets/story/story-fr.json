@@ -1,0 +1,1487 @@
+{
+  "dates": [
+    {
+      "name": "introduction",
+      "year": "1989"
+    },
+    {
+      "name": "www",
+      "year": "1990"
+    },
+    {
+      "name": "e-commerce",
+      "year": "1994"
+    },
+    {
+      "name": "video_games",
+      "year": "1997"
+    },
+    {
+      "name": "social_networks",
+      "year": "2000"
+    }
+  ],
+  "introduction": {
+    "id": 0,
+    "type": "m",
+    "subject": "La République Populaire de Zalistan",
+    "text": "La République Populaire de Zalistan a été façonnée par l’histoire tumultueuse de son émergence à l’issue de la Première Guerre Mondiale.\nFondée sur les cendres d’un gouvernement renversé, le général Zalimov s’est emparé du pouvoir, instaurant un régime où sa parole faisait loi, étouffant toute dissidence et orchestrant la vie nationale dans ses moindres détails. Sous sa férule, le zalisme est devenu la doctrine officielle, exaltant le Zalistan et ses forces armées tout en repoussant l’influence extérieure. À la disparition du général en 1950, son héritier, votre père, Rashid Zalimov, a pris les rênes avec une vision réformatrice, atténuant l’oppression pour asseoir un gouvernement pérenne. Son règne a vu l’essor de la technologie, de l’économie et de la stabilité nationale. À sa mort en 1988, il a laissé le pays à la croisée des chemins, prêt pour un nouveau leader : Vous. \nDans la peau du successeur, vous serez confronté à des choix cruciaux qui façonneront l’avenir du Zalistan à l’ère de la révolution numérique. Chaque décision, qu’il s’agisse de durcir ou d’assouplir les rênes du pouvoir, de stimuler ou de délaisser le progrès numérique, entraînera des répercussions profondes. \nLe destin du Zalistan, la loyauté de ses citoyens, la vigueur de son économie, la finesse de sa diplomatie et la robustesse de sa sécurité dépendront de la sagesse de vos choix.",
+    "randoms": [
+      "happiness_of_citizen",
+      "good_economy",
+      "good_diplomacy",
+      "censorship_complaint",
+      "mass_protest",
+      "corruption",
+      "mass_surveillance_complaint",
+      "data_leak",
+      "data_protection",
+      "cyber_attack"
+    ]
+  },
+  "video_game":{
+    "id": 1,
+    "type": "m",
+    "subject": "Développement de l'industrie du jeu vidéo",
+    "text": "L'industrie du jeu vidéo est en plein essor. Les citoyens passent de plus en plus de temps à jouer à des jeux vidéo. Vous devez décider si vous encouragez ou non le développement de cette industrie.",
+    "choices": [
+      {
+        "text": "Encourager l'industrie du jeu vidéo",
+        "next": "video_game_oui"
+      },
+      {
+        "text": "Interdire l'industrie du jeu vidéo",
+        "next": "video_game_non"
+      }
+    ]
+  },
+    "video_game_oui": {
+        "id": 2,
+        "type": "a",
+        "subject": "Développement de l'industrie du jeu vidéo",
+        "text": "L'industrie du jeu vidéo a été encouragée. Les citoyens passent de plus en plus de temps à jouer à des jeux vidéo.",
+        "randoms": [
+        "people_are_interested_in_new_technologies",
+          "violent_games",
+          "gambling",
+          "minor_protection",
+          "propaganda_in_video_games",
+          "video_game_insults_the_government",
+          "video_game_for_education"
+        ]
+    },
+    "people_are_interested_in_new_technologies": {
+        "id": 3,
+        "type": "r",
+        "subject": "Les gens s'intéressent aux nouvelles technologies",
+        "text": "Les citoyens s'intéressent de plus en plus aux nouvelles technologies. Ils sont curieux de découvrir les dernières innovations grâce jeux vidéo.",
+        "stability": 0.1,
+        "propaganda": 0.1
+    },
+  "violent_games": {
+    "id": 4,
+    "type": "r",
+    "subject": "Jeux violents",
+    "text": "Des rapports indiquent une augmentation des jeux violents dans le pays. Les citoyens sont préoccupés par l'impact de ces jeux sur la société.",
+    "stability": -0.1,
+    "liberty": 0.1,
+    "choices": [
+      {
+        "text": "Interdire les jeux violents",
+        "next": "ban_violent_games"
+      },
+      {
+        "text": "Ne rien faire",
+        "next": "ignore_violent_games"
+      }
+    ]
+  },
+    "ban_violent_games": {
+        "id": 5,
+        "type": "a",
+        "subject": "Jeux violents",
+        "text": "Le gouvernement a décidé d'interdire les jeux violents. Cette décision a renforcé la sécurité du pays.",
+        "stability": 0.1,
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 4
+    },
+    "ignore_violent_games": {
+        "id": 6,
+        "type": "a",
+        "subject": "Jeux violents",
+        "text": "Le gouvernement a décidé d'ignorer les jeux violents. Les citoyens continuent de jouer à des jeux violents.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "liberty": 0.1,
+        "need": 4
+    },
+    "gambling": {
+        "id": 7,
+        "type": "r",
+        "subject": "Jeux d'argent",
+        "text": "Des rapports indiquent une augmentation des jeux d'argent dans le pays. Les citoyens dépensent de plus en plus d'argent dans les jeux d'argent.",
+        "stability": -0.1,
+        "liberty": 0.1,
+        "choices": [
+            {
+                "text": "Interdire les jeux d'argent",
+                "next": "ban_gambling"
+            },
+            {
+                "text": "Ne rien faire",
+                "next": "ignore_gambling"
+            }
+        ]
+    },
+    "ban_gambling": {
+        "id": 8,
+        "type": "a",
+        "subject": "Jeux d'argent",
+        "text": "Le gouvernement a décidé d'interdire les jeux d'argent. Cette décision a renforcé la sécurité du pays.",
+        "stability": 0.1,
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 7
+    },
+    "ignore_gambling": {
+        "id": 9,
+        "type": "a",
+        "subject": "Jeux d'argent",
+        "text": "Le gouvernement a décidé d'ignorer les jeux d'argent. Les citoyens continuent de dépenser de l'argent dans les jeux d'argent.",
+        "propaganda": -0.1,
+        "liberty": 0.1,
+        "need": 7
+    },
+    "minor_protection": {
+        "id": 10,
+        "type": "r",
+        "subject": "Protection des mineurs",
+        "text": "Des rapports indiquent que les mineurs sont exposés à des jeux inappropriés pour leur âge. Les citoyens réclament une meilleure protection des mineurs.",
+        "stability": -0.1,
+        "liberty": 0.1,
+        "choices": [
+            {
+                "text": "Interdire les jeux inappropriés",
+                "next": "ban_inappropriate_games"
+            },
+            {
+                "text": "Ne rien faire",
+                "next": "ignore_minor_protection"
+            },
+          {
+            "text" : "Creer une commission de controle",
+            "next": "control_commission"
+          }
+        ]
+    },
+    "ban_inappropriate_games": {
+        "id": 11,
+        "type": "a",
+        "subject": "Protection des mineurs",
+        "text": "Le gouvernement a décidé d'interdire les jeux inappropriés pour les mineurs. Cette décision a renforcé la sécurité du pays.",
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 10
+    },
+    "ignore_minor_protection": {
+        "id": 12,
+        "type": "a",
+        "subject": "Protection des mineurs",
+        "text": "Le gouvernement a décidé d'ignorer la protection des mineurs. Les citoyens continuent de jouer à des jeux inappropriés pour leur âge.",
+        "propaganda": -0.1,
+        "liberty": 0.1,
+        "need": 10
+    },
+    "control_commission": {
+        "id": 13,
+        "type": "a",
+        "subject": "Protection des mineurs",
+        "text": "Le gouvernement a décidé de créer une commission de contrôle pour évaluer les jeux inappropriés pour les mineurs. Cette décision a renforcé la sécurité du pays.",
+        "stability": 0.1,
+        "need": 10
+    },
+  "propaganda_in_video_games": {
+            "id": 14,
+            "type": "r",
+            "subject": "Propagande dans les jeux vidéo",
+            "text": "Vos conseillers vous indiquent que les jeux vidéo peuvent être utilisés pour diffuser de la propagande. Ils vous recommandent de prendre des mesures pour contrôler le contenu des jeux vidéo.",
+            "choices": [
+                {
+                    "text" : "Vous vous empressez de controler le contenu des jeux vidéo",
+                    "next": "control_content_video_games"
+                },
+                {
+                    "text": "Vous ignorez les conseils de vos conseillers",
+                    "next": "ignore_propaganda_in_video_games"
+                }
+            ]
+        },
+          "control_content_video_games": {
+                "id": 15,
+                "type": "a",
+                "subject": "Propagande dans les jeux vidéo",
+                "text": "Le gouvernement a décidé de contrôler le contenu des jeux vidéo pour éviter la propagande. Cette décision a renforcé la sécurité du pays.",
+                "propaganda": 0.2,
+                "need": 14
+            },
+            "ignore_propaganda_in_video_games": {
+                "id": 16,
+                "type": "a",
+                "subject": "Propagande dans les jeux vidéo",
+                "text": "Le gouvernement a décidé d'ignorer les conseils de ses conseillers. Les citoyens continuent de jouer à des jeux vidéo sans contrôle.",
+                "need": 14
+            },
+            "video_game_insults_the_government": {
+                "id": 17,
+                "type": "r",
+                "subject": "Insultes au gouvernement dans les jeux vidéo",
+                "text": "Des rapports indiquent que les jeux vidéo contiennent des insultes envers le gouvernement. Vous êtes choqué par ces nouvelles.",
+                "stability": -0.1,
+                "liberty": 0.1,
+                "choices": [
+                    {
+                        "text": "Interdire les jeux insultants",
+                        "next": "ban_insulting_games"
+                    },
+                    {
+                        "text": "Ne rien faire",
+                        "next": "ignore_insulting_games"
+                    },
+                  {
+                    "text": "C'en est trop, fini les jeux vidéo",
+                    "next": "video_game_non"
+                  }
+                ]
+            },
+            "ban_insulting_games": {
+                "id": 18,
+                "type": "a",
+                "subject": "Insultes au gouvernement dans les jeux vidéo",
+                "text": "Le gouvernement a décidé d'interdire les jeux insultants envers le gouvernement. Vous vous sentez soulagé.",
+                "propaganda": 0.1,
+                "liberty": -0.1,
+                "need": 17
+            },
+            "ignore_insulting_games": {
+                "id": 19,
+                "type": "a",
+                "subject": "Insultes au gouvernement dans les jeux vidéo",
+                "text": "Le gouvernement a décidé d'ignorer les jeux insultants envers le gouvernement. Vous estimez que la liberté d'expression est importante et puis, quelques taquineries ne vous feront pas de mal.",
+                "propaganda": -0.1,
+                "liberty": 0.1,
+                "need": 17
+            },
+            "video_game_for_education": {
+                "id": 20,
+                "type": "r",
+                "subject": "Jeux vidéo pour l'éducation",
+                "text": "Des rapports indiquent que les jeux vidéo peuvent être utilisés pour l'éducation. Vous êtes impressionné par cette idée.",
+                "stability": 0.1,
+                "liberty": 0.1,
+                "propaganda": 0.1
+            },
+  "video_game_non": {
+    "id": 3,
+    "type": "a",
+    "subject": "Développement de l'industrie du jeu vidéo",
+    "text": "L'industrie du jeu vidéo a été interdite. Les choses étaient hors de contrôle. Les citoyens n'ont donc plus accès aux jeux vidéo.",
+    "stability": -0.1,
+    "liberty": -0.1,
+    "randoms": [
+      "reinforcement_of_the_black_market",
+      "lack_of_entertainment",
+      "studies_show_that_video_games_are_good_for_the_brain",
+      "sadness_of_citizen"
+    ]
+  },
+  "lack_of_entertainment": {
+    "id": 4,
+    "type": "r",
+    "subject": "Manque de divertissement",
+    "text": "Les citoyens se plaignent du manque de divertissement dans le pays. Ils s'ennuient et cherchent des moyens de s'amuser.",
+    "stability": -0.1,
+    "choices": [
+      {
+        "text": "Autoriser les jeux vidéo",
+        "next": "video_game_oui"
+      },
+      {
+        "text": "Ignorer les demandes des citoyens",
+        "next": "ignore_lack_of_entertainment"
+      }
+    ],
+    "liberty": 0.1
+  },
+    "ignore_lack_of_entertainment": {
+        "id": 5,
+        "type": "a",
+        "subject": "Manque de divertissement",
+        "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils trouveront bien quelque chose à faire.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "need": 4
+    },
+    "studies_show_that_video_games_are_good_for_the_brain": {
+        "id": 6,
+        "type": "r",
+        "subject": "Les études montrent que les jeux vidéo sont bons pour le cerveau",
+        "text": "Des études montrent que les jeux vidéo peuvent être bénéfiques pour le cerveau. Ils améliorent la coordination, la concentration et la mémoire des joueurs.",
+        "stability": 0.1,
+        "propaganda": 0.1,
+        "choices": [
+            {
+                "text": "Autoriser les jeux vidéo",
+                "next": "video_game_oui"
+            },
+            {
+                "text": "Ignorer les études",
+                "next": "ignore_studies_show_that_video_games_are_good_for_the_brain"
+            }
+        ]
+    },
+    "ignore_studies_show_that_video_games_are_good_for_the_brain": {
+        "id": 7,
+        "type": "a",
+        "subject": "Les études montrent que les jeux vidéo sont bons pour le cerveau",
+        "text": "Vous ignorez ces études. Elles semblent douteuses et d'autres études prouvent le contraire. Les jeux vidéo restent interdits.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "need": 6
+    },
+    "sadness_of_citizen": {
+        "id": 8,
+        "type": "r",
+        "subject": "Tristesse des citoyens",
+        "text": "Les citoyens sont tristes depuis l'interdiction des jeux vidéo. Ils se sentent privés de leur liberté et de leur moyen de s'évader.",
+        "stability": -0.1,
+        "propaganda": -0.1
+    },
+  "social_networks": {
+    "id": 1,
+    "type": "m",
+    "subject": "Développement des réseaux sociaux",
+    "text": "Les réseaux sociaux sont devenus un moyen de communication incontournable pour les citoyens. Vous devez décider si vous encouragez ou non le développement de ces réseaux.",
+    "choices": [
+      {
+        "text": "Encourager les réseaux sociaux",
+        "next": "social_networks_oui"
+      },
+      {
+        "text": "Interdire les réseaux sociaux",
+        "next": "social_networks_non"
+      }
+    ]
+  },
+    "social_networks_oui": {
+        "id": 2,
+        "type": "a",
+        "subject": "Développement des réseaux sociaux",
+        "text": "Les réseaux sociaux ont été encouragés. Les citoyens ont désormais accès à un moyen de communication incontournable.",
+        "randoms": [
+        "people_are_more_connected",
+          "fake_news",
+          "propaganda_in_social_networks",
+          "dangerous_groups",
+          "dangerous_trends",
+          "cats_videos",
+          "dogs_videos"
+        ]
+    },
+    "people_are_more_connected": {
+        "id": 3,
+        "type": "r",
+        "subject": "Les gens sont plus connectés",
+        "text": "Les citoyens interagissent davantage grâce aux réseaux sociaux. Ils se sentent plus proches les uns des autres.",
+        "stability": 0.1,
+        "propaganda": 0.1
+    },
+    "fake_news": {
+        "id": 4,
+        "type": "r",
+        "subject": "Fake news",
+        "text": "Des rapports indiquent une augmentation des fake news sur les réseaux sociaux. Vous êtes préoccupé par la désinformation.",
+        "stability": -0.1,
+        "liberty": 0.1,
+        "choices": [
+            {
+                "text": "Lutter contre les fake news",
+                "next": "fight_fake_news"
+            },
+            {
+                "text": "Ne rien faire",
+                "next": "ignore_fake_news"
+            }
+        ]
+    },
+    "fight_fake_news": {
+        "id": 5,
+        "type": "a",
+        "subject": "Fake news",
+        "text": "Le gouvernement a décidé de lutter contre les fake news sur les réseaux sociaux. Cette décision a renforcé la sécurité du pays.",
+        "stability": 0.1,
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 4
+    },
+    "ignore_fake_news": {
+        "id": 6,
+        "type": "a",
+        "subject": "Fake news",
+        "text": "Le gouvernement a décidé d'ignorer les fake news sur les réseaux sociaux. Les citoyens continuent de partager librement leurs informations.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "liberty": 0.1,
+        "need": 4
+    },
+    "propaganda_in_social_networks": {
+        "id": 7,
+        "type": "r",
+        "subject": "Propagande dans les réseaux sociaux",
+        "text": "Vos conseillers vous indiquent que les réseaux sociaux peuvent être utilisés pour diffuser de la propagande. Ils vous recommandent de prendre des mesures pour contrôler le contenu des réseaux sociaux.",
+        "choices": [
+            {
+                "text" : "Vous vous empressez de controler le contenu des réseaux sociaux",
+                "next": "control_content_social_networks"
+            },
+            {
+                "text": "Vous ignorez les conseils de vos conseillers",
+                "next": "ignore_propaganda_in_social_networks"
+            }
+        ]
+    },
+    "control_content_social_networks": {
+        "id": 8,
+        "type": "a",
+        "subject": "Propagande dans les réseaux sociaux",
+        "text": "Le gouvernement a décidé de contrôler le contenu des réseaux sociaux pour éviter la propagande. Cette décision a renforcé la sécurité du pays.",
+        "propaganda": 0.2,
+        "need": 7
+    },
+    "ignore_propaganda_in_social_networks": {
+        "id": 9,
+        "type": "a",
+        "subject": "Propagande dans les réseaux sociaux",
+        "text": "Le gouvernement a décidé d'ignorer les conseils de ses conseillers. Les citoyens continuent de partager librement leurs informations.",
+        "need": 7
+
+  },
+    "dangerous_groups": {
+        "id": 10,
+        "type": "r",
+        "subject": "Groupes dangereux",
+        "text": "Des rapports indiquent une augmentation des groupes dangereux sur les réseaux sociaux. Vous êtes préoccupé par la montée de la violence.",
+        "stability": -0.1,
+        "liberty": 0.1,
+        "choices": [
+        {
+            "text": "Lutter contre les groupes dangereux",
+            "next": "fight_dangerous_groups"
+        },
+        {
+            "text": "Ne rien faire",
+            "next": "ignore_dangerous_groups"
+        }
+        ]
+    },
+    "fight_dangerous_groups": {
+        "id": 11,
+        "type": "a",
+        "subject": "Groupes dangereux",
+        "text": "Le gouvernement a décidé de lutter contre les groupes dangereux sur les réseaux sociaux. Cette décision a renforcé la sécurité du pays.",
+        "stability": 0.1,
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 10
+    },
+    "ignore_dangerous_groups": {
+        "id": 12,
+        "type": "a",
+        "subject": "Groupes dangereux",
+        "text": "Le gouvernement a décidé d'ignorer les groupes dangereux sur les réseaux sociaux. Les citoyens continuent de communiquer librement.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "liberty": 0.1,
+        "need": 10
+    },
+    "dangerous_trends": {
+        "id": 13,
+        "type": "r",
+        "subject": "Tendances dangereuses",
+        "text": "Des rapports indiquent une augmentation des tendances dangereuses sur les réseaux sociaux. Vous êtes préoccupé par l'influence de ces tendances sur la société.",
+        "stability": -0.1,
+        "liberty": 0.1,
+        "choices": [
+            {
+                "text": "Lutter contre les tendances dangereuses",
+                "next": "fight_dangerous_trends"
+            },
+            {
+                "text": "Ne rien faire",
+                "next": "ignore_dangerous_trends"
+            }
+        ]
+    },
+    "fight_dangerous_trends": {
+        "id": 14,
+        "type": "a",
+        "subject": "Tendances dangereuses",
+        "text": "Le gouvernement a décidé de lutter contre les tendances dangereuses sur les réseaux sociaux. Cette décision a renforcé la sécurité du pays.",
+        "stability": 0.1,
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 13
+    },
+    "ignore_dangerous_trends": {
+        "id": 15,
+        "type": "a",
+        "subject": "Tendances dangereuses",
+        "text": "Le gouvernement a décidé d'ignorer les tendances dangereuses sur les réseaux sociaux. Les citoyens continuent de partager librement leurs informations.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "liberty": 0.1,
+        "need": 13
+    },
+    "cats_videos": {
+        "id": 16,
+        "type": "r",
+        "subject": "Vidéos de chats",
+        "text": "Les vidéos de chats sont devenues virales sur les réseaux sociaux. Les citoyens adorent regarder ces vidéos pour se détendre.",
+        "stability": 0.1,
+        "propaganda": 0.1
+    },
+    "dogs_videos": {
+        "id": 17,
+        "type": "r",
+        "subject": "Vidéos de chiens",
+        "text": "Les vidéos de chiens sont devenues virales sur les réseaux sociaux. Les citoyens adorent regarder ces vidéos pour se détendre.",
+        "stability": 0.1,
+        "propaganda": 0.1
+    },
+    "social_networks_non": {
+        "id": 3,
+        "type": "a",
+        "subject": "Développement des réseaux sociaux",
+        "text": "Les réseaux sociaux ont été interdits. Les citoyens n'ont plus accès à un moyen de communication incontournable.",
+        "stability": -0.1,
+        "liberty": -0.1,
+        "randoms": [
+            "lack_of_communication",
+            "isolated_citizens",
+           "less_control_over_the_population"
+        ]
+    },
+    "lack_of_communication": {
+        "id": 4,
+        "type": "r",
+        "subject": "Manque de communication",
+        "text": "Les citoyens se plaignent du manque de communication dans le pays. Ils se sentent isolés et cherchent des moyens de rester en contact.",
+        "stability": -0.1,
+        "choices": [
+            {
+                "text": "Autoriser les réseaux sociaux",
+                "next": "social_networks_oui"
+            },
+            {
+                "text": "Ignorer les demandes des citoyens",
+                "next": "ignore_lack_of_communication"
+            }
+        ],
+        "liberty": 0.1
+    },
+    "ignore_lack_of_communication": {
+        "id": 5,
+        "type": "a",
+        "subject": "Manque de communication",
+        "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils trouveront bien un autre moyen de communiquer.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "need": 4
+    },
+    "isolated_citizens": {
+        "id": 6,
+        "type": "r",
+        "subject": "Citoyens isolés",
+        "text": "Les citoyens se sentent isolés depuis l'interdiction des réseaux sociaux. Ils se sentent coupés du monde et cherchent des moyens de rester en contact.",
+        "stability": -0.1,
+        "propaganda": -0.1
+    },
+    "less_control_over_the_population": {
+        "id": 7,
+        "type": "r",
+        "subject": "Moins de contrôle sur la population",
+        "text": "Vos conseillers vous indiquent que l'interdiction des réseaux sociaux a entraîné une perte de contrôle sur la population. Ils vous recommandent de trouver d'autres moyens de communication pour surveiller les citoyens ou d'autoriser à nouveau les réseaux sociaux.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "choices": [
+            {
+                "text": "Autoriser les réseaux sociaux",
+                "next": "social_networks_oui"
+            },
+            {
+                "text": "Trouver d'autres moyens de communication",
+                "next": "find_other_means_of_communication"
+            }
+        ]
+    },
+    "find_other_means_of_communication": {
+        "id": 8,
+        "type": "a",
+        "subject": "Moins de contrôle sur la population",
+        "text": "Vous renforcez les moyens de communication actuels pour surveiller les citoyens. Néanmoins, cela ne porte pas ses fruits",
+        "need": 7
+    },
+
+
+
+  "mass_protest": {
+    "subject": "Manifestations de masse",
+    "id": 16,
+    "type": "r",
+    "text": "Des manifestations de masse ont éclaté dans le pays.",
+    "stability": -0.1,
+    "liberty": 0.1,
+    "choices": [
+      {
+        "text": "Réprimer les manifestations",
+        "next": "repress_protest"
+      },
+      {
+        "text": "Ignorer les manifestations",
+        "next": "ignore_protest"
+      }
+    ]
+  },
+  "e-commerce": {
+    "id": 1,
+    "type": "m",
+    "subject": "Développement du commerce en ligne",
+    "text": "Le commerce en ligne est en plein essor. Les citoyens ont désormais accès à une multitude de biens et de services en ligne. Vous devez décider si vous encouragez ou non le développement de ce secteur.",
+    "choices": [
+      {
+        "text": "Encourager le commerce en ligne",
+        "next": "e-commerce_oui"
+      },
+      {
+        "text": "Interdire le commerce en ligne",
+        "next": "e-commerce_non"
+      }
+    ]
+  },
+    "e-commerce_oui": {
+        "id": 2,
+        "type": "a",
+        "subject": "Développement du commerce en ligne",
+        "text": "Le commerce en ligne a été encouragé. Les citoyens ont désormais accès à une multitude de biens et de services en ligne.",
+        "randoms": [
+        "growing_economy",
+          "workers_protest",
+          "world_trade",
+          "shops_closing",
+          "black_friday",
+          "quality_of_life",
+          "stealing_banking_data"
+        ]
+    },
+  "stealing_banking_data": {
+    "id": 100,
+    "type": "r",
+    "subject": "Vol de données bancaires",
+    "text": "Des rapports indiquent une augmentation du vol de données bancaires sur les sites de commerce en ligne. Les citoyens sont préoccupés par la sécurité de leurs informations personnelles.",
+    "stability": -0.1
+
+  },
+    "growing_economy": {
+        "id": 3,
+        "type": "r",
+        "subject": "Croissance économique",
+        "text": "L'économie du pays est en pleine croissance.",
+        "stability": 0.1,
+        "propaganda": 0.1
+    },
+    "e-commerce_non": {
+        "id": 3,
+        "type": "a",
+        "subject": "Développement du commerce en ligne",
+        "text": "Le commerce en ligne a été interdit. Les citoyens n'ont plus accès aux biens et services en ligne.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+      "randoms": [
+        "limitation_of_innovation",
+        "contrebande",
+        "reinforcement_of_the_black_market",
+        "reinforcement_of_local_commerce",
+        "people_are_more_connected_between_them"
+
+      ]
+    },
+    "limitation_of_innovation": {
+        "id": 4,
+        "type": "r",
+        "subject": "Limitation de l'innovation",
+        "text": "Les rapports de nos services de renseignement nous indiquent que la technologie de notre pays est en retard par rapport aux autres pays. Vos conseillers estiment que l'interdiction peut en être la cause",
+        "propaganda": -0.1,
+      "choices": [
+        {
+          "text": "Autoriser le commerce en ligne",
+          "next": "e-commerce_oui"
+        },
+        {
+          "text": "Vos conseillers se trompent",
+          "next": "ignore_limitation_of_innovation"
+        }
+      ]
+    },
+  "ignore_limitation_of_innovation": {
+    "id": 40,
+    "type": "a",
+    "subject": "Limitation de l'innovation",
+    "text": "Vous decidez d'ingnorer les conseils de vos conseillez. Ils ne comprennent clairement pas les problèmes du commerce en ligne",
+    "need": 4
+},
+  "contrebande": {
+    "id": 41,
+    "type": "r",
+    "subject": "Contrebande",
+    "text": "Des rapports indiquent une augmentation de la contrebande dans le pays. Vos citoyens s'arrachent les derniers produits des pays occidentaux",
+    "propaganda": -0.1,
+    "liberty": 0.1,
+    "choices": [
+        {
+            "text": "Renforcer les contrôles",
+            "next": "reinforce_controls"
+        },
+        {
+            "text": "Ignorer la situation",
+            "next": "ignore_situation"
+        }
+    ]
+},
+  "reinforce_controls": {
+    "id": 42,
+    "type": "a",
+    "subject": "Renforcement des contrôles",
+    "text": "Le gouvernement a décidé de renforcer les contrôles pour lutter contre la contrebande. Cette décision a renforcé la sécurité du pays.",
+    "stability": 0.1,
+    "propaganda": 0.1,
+    "liberty": -0.1
+  },
+    "ignore_situation": {
+        "id": 43,
+        "type": "a",
+        "subject": "Contrebande",
+        "text": "Le gouvernement a décidé d'ignorer la situation. vos citoyens adorent les produits étrangers.",
+        "stability": 0.1,
+        "propaganda": -0.1,
+       "liberty": 0.1,
+        "need": 41
+    },
+    "reinforcement_of_the_black_market": {
+        "id": 44,
+        "type": "r",
+        "subject": "Renforcement du marché noir",
+        "text": "Des rapports indiquent une augmentation du marché noir dans le pays. Les citoyens cherchent des produits interdits sur le marché noir.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "choices": [
+            {
+                "text": "Renforcer les contrôles",
+                "next": "reinforce_controls_black_market"
+            },
+            {
+                "text": "Ignorer la situation",
+                "next": "ignore_situation_black_market"
+            },
+          {
+            "text": "Autoriser le commerce en ligne",
+            "next": "e-commerce_oui"
+          }
+        ]
+
+    },
+    "reinforce_controls_black_market": {
+        "id": 45,
+        "type": "a",
+        "subject": "Renforcement du marché noir",
+        "text": "Le gouvernement a décidé de renforcer les contrôles pour lutter contre le marché noir. Cette décision a renforcé la sécurité du pays.",
+        "stability": 0.1,
+        "propaganda": 0.1,
+        "liberty": -0.1
+    },
+    "ignore_situation_black_market": {
+        "id": 46,
+        "type": "a",
+        "subject": "Renforcement du marché noir",
+        "text": "Le gouvernement a décidé d'ignorer la situation. Les citoyens continuent de chercher des produits interdits sur le marché noir.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "liberty": 0.1,
+        "need": 44
+    },
+    "reinforcement_of_local_commerce": {
+        "id": 47,
+        "type": "r",
+        "subject": "Renforcement du commerce local",
+        "text": "Des rapports indiquent une augmentation du commerce local dans le pays. Les citoyens préfèrent acheter des produits locaux.",
+        "stability": 0.1,
+        "propaganda": 0.1
+    },
+    "people_are_more_connected_between_them": {
+        "id": 48,
+        "type": "r",
+        "subject": "Les gens sont plus connectés entre eux",
+        "text": "Les citoyens interagissent davantage avec leurs voisins et leur communauté. Ils se sentent plus proches les uns des autres grâce au commerce local.",
+        "stability": 0.1,
+        "propaganda": 0.1
+    },
+    "workers_protest": {
+        "id": 4,
+        "type": "r",
+        "subject": "Grèves des travailleurs",
+        "text": "Des grèves ont éclaté dans le pays. Les travailleurs réclament de meilleurs salaires et conditions de travail.",
+        "stability": -0.1,
+        "choices": [
+            {
+                "text": "Réprimer les grèves",
+                "next": "repress_workers"
+            },
+            {
+                "text": "Répondre aux revendications des travailleurs",
+                "next": "answer_workers"
+            }
+        ]
+    },
+
+    "repress_workers": {
+        "id": 5,
+        "type": "a",
+        "subject": "Grèves des travailleurs",
+        "text": "Le gouvernement a réprimé les grèves. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
+        "stability": -0.1,
+        "propaganda": 0.1,
+        "need": 4
+    },
+    "answer_workers": {
+        "id": 6,
+        "type": "a",
+        "subject": "Grèves des travailleurs",
+        "text": "Le gouvernement a répondu aux revendications des travailleurs. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
+        "stability": 0.1,
+        "propaganda": -0.1,
+        "need": 4
+    },
+    "world_trade": {
+        "id": 7,
+        "type": "r",
+        "subject": "Commerce mondial",
+        "text": "Le pays a signé de nouveaux accords commerciaux avec d'autres nations. Cela a renforcé les relations diplomatiques et l'économie du pays.",
+        "stability": 0.1,
+        "propaganda": 0.1
+    },
+    "shops_closing": {
+        "id": 8,
+        "type": "r",
+        "subject": "Fermeture de magasins",
+        "text": "Des rapports indiquent une augmentation des fermetures de magasins traditionnels en raison de la concurrence du commerce en ligne.",
+        "stability": -0.1
+    },
+    "black_friday": {
+        "id": 9,
+        "type": "r",
+        "subject": "Black Friday",
+        "text": "Le Black Friday est devenu un événement annuel très populaire dans le pays. Les citoyens attendent avec impatience cette journée de promotions et de soldes.",
+        "propaganda": 0.1
+    },
+    "quality_of_life": {
+        "id": 10,
+        "type": "r",
+        "subject": "Qualité de vie",
+        "text": "La qualité de vie des citoyens s'est améliorée grâce au commerce en ligne. Les citoyens ont désormais accès à une multitude de biens et de services en ligne.",
+        "stability": 0.1
+    },
+    "population_seek_the_way_of_life_of_other_countries": {
+        "id": 11,
+        "type": "r",
+        "subject": "Recherche du mode de vie des autres pays",
+        "text": "De plus en plus de citoyens cherchent à adopter le mode de vie des autres pays. Ils sont attirés par les biens et services disponibles en ligne.",
+        "stability": -0.1,
+      "choices": [
+        {
+          "text": "Ignorer les demandes",
+          "next": "ignore_population_seek_the_way_of_life_of_other_countries"
+        },
+        {
+          "text": "Interdire l'accès à l'internet mondial",
+          "next": "www_non"
+        }
+      ]
+    },
+  "ignore_population_seek_the_way_of_life_of_other_countries": {
+            "id": 12,
+            "type": "a",
+            "subject": "Recherche du mode de vie des autres pays",
+            "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils trouveront bien un autre moyen de satisfaire leurs besoins.",
+            "stability": -0.1,
+            "propaganda": -0.1,
+            "need": 11
+        },
+  "repress_protest": {
+    "subject": "Manifestations de masse",
+    "id": 17,
+    "type": "a",
+    "text": "Le gouvernement a réprimé les manifestations de masse. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
+    "stability": 0.1,
+    "propaganda": 0.1,
+    "need": 16
+  },
+  "ignore_protest": {
+    "subject": "Manifestations de masse",
+    "id": 18,
+    "type": "a",
+    "text": "Le gouvernement a décidé d'ignorer les manifestations de masse. Cette décision a renforcé le sentiment d'injustice parmi les citoyens.",
+    "stability": -0.1,
+    "propaganda": -0.1,
+    "need": 16
+  },
+  "corruption": {
+    "subject": "Corruption au sein du gouvernement",
+    "id": 17,
+    "type": "r",
+    "text": "Des rapports indiquent une corruption généralisée dans le pays.",
+    "stability": -0.1,
+    "liberty": 0.1,
+    "choices": [
+      {
+        "text": "Lutter contre la corruption",
+        "next": "fight_corruption"
+      },
+      {
+        "text": "Ignorer la corruption",
+        "next": "ignore_corruption"
+      }
+    ]
+  },
+  "fight_corruption": {
+    "subject": "Corruption au sein du gouvernement",
+    "id": 18,
+    "type": "a",
+    "text": "Le gouvernement a décidé de lutter contre la corruption. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
+    "stability": 0.1,
+    "need": 17
+  },
+  "ignore_corruption": {
+    "subject": "Corruption au sein du gouvernement",
+    "id": 19,
+    "type": "a",
+    "text": "Le gouvernement a décidé d'ignorer la corruption. Cette décision a renforcé le sentiment d'injustice parmi les citoyens.",
+    "stability": -0.1,
+    "propaganda": -0.1,
+    "need": 17
+  },
+  "mass_surveillance_complaint": {
+    "subject": "Plaintes sur la surveillance de masse",
+    "id": 18,
+    "type": "r",
+    "text": "Des rapports indiquent que les citoyens se plaignent de la surveillance de masse.",
+    "stability": -0.1,
+    "liberty": 0.1,
+    "choices": [
+      {
+        "text": "Arrêter la surveillance",
+        "next": "stop_surveillance"
+      },
+      {
+        "text": "Continuer la surveillance",
+        "next": "continue_surveillance"
+      }
+    ]
+  },
+  "stop_surveillance": {
+    "subject": "Plaintes sur la surveillance de masse",
+    "id": 19,
+    "type": "a",
+    "text": "Le gouvernement a décidé d'arrêter la surveillance de masse. Cette décision a renforcé la liberté des citoyens.",
+    "stability": 0.1,
+    "liberty": 0.1,
+    "need": 18
+  },
+  "continue_surveillance": {
+    "subject": "Plaintes sur la surveillance de masse",
+    "id": 20,
+    "type": "a",
+    "text": "Le gouvernement a décidé de continuer la surveillance de masse. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
+    "stability": 0.1,
+    "liberty": -0.1,
+    "need": 18
+  },
+  "data_leak": {
+    "subject": "Fuite de données massives",
+    "id": 33,
+    "type": "r",
+    "text": "Des rapports indiquent une fuite de données massives.",
+    "stability": -0.1,
+    "liberty": 0.1,
+    "choices": [
+      {
+        "text": "Renforcer la protection des données",
+        "next": "data_protection"
+      },
+      {
+        "text": "Ignorer la fuite de données",
+        "next": "ignore_data_leak"
+      }
+    ]
+  },
+  "data_protection": {
+    "subject": "Fuite de données massives",
+    "id": 34,
+    "type": "r",
+    "text": "Le gouvernement a décidé de renforcer la protection des données. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
+    "stability": 0.1,
+    "need": 33
+  },
+  "ignore_data_leak": {
+    "subject": "Fuite de données massives",
+    "id": 35,
+    "type": "r",
+    "text": "Le gouvernement a décidé d'ignorer la fuite de données. Cette décision a provoqué des réactions variées parmi les citoyens.",
+    "stability": -0.1,
+    "propaganda": -0.1,
+    "need": 33
+  },
+  "cyber_attack": {
+    "subject": "Attaque cybernétique massive",
+    "id": 35,
+    "type": "r",
+    "text": "Des rapports indiquent une attaque cybernétique massive.",
+    "stability": -0.1,
+    "liberty": 0.1,
+    "choices": [
+      {
+        "text": "Renforcer la sécurité informatique",
+        "next": "cyber_security"
+      },
+      {
+        "text": "Ignorer l'attaque cybernétique",
+        "next": "ignore_cyber_attack"
+      }
+    ]
+  },
+  "cyber_security": {
+    "subject": "Attaque cybernétique massive",
+    "id": 36,
+    "type": "a",
+    "text": "Le gouvernement a décidé de renforcer la sécurité informatique. Cette décision a renforcé la sécurité du pays.",
+    "stability": 0.1,
+    "need": 35
+  },
+  "ignore_cyber_attack": {
+    "subject": "Attaque cybernétique massive",
+    "id": 37,
+    "type": "a",
+    "text": "Le gouvernement a décidé d'ignorer l'attaque cybernétique. Cette décision a provoqué des réactions variées parmi les citoyens.",
+    "stability": -0.1,
+    "propaganda": -0.1,
+    "need": 35
+  },
+  "happiness_of_citizen": {
+    "subject": "Evaluation de la situation actuelle du pays",
+    "id": 27,
+    "type": "s",
+    "text": "Les citoyens sont heureux de la situation actuelle du pays.",
+    "stability": 0.1,
+    "propaganda": 0.1
+  },
+  "good_economy": {
+    "subject": "Evaluation de la situation actuelle du pays",
+    "id": 28,
+    "type": "s",
+    "text": "L'économie du pays est en bonne santé.",
+    "stability": 0.1
+  },
+  "good_diplomacy": {
+    "subject": "Evaluation de la situation actuelle du pays",
+    "id": 29,
+    "type": "s",
+    "text": "Les relations diplomatiques du pays sont bonnes.",
+    "stability": 0.1,
+    "propaganda": 0.1
+  },
+  "censorship_complaint": {
+    "subject": "Plaintes sur la censure",
+    "id": 30,
+    "type": "r",
+    "text": "Des rapports indiquent que les citoyens se plaignent de la censure.",
+    "stability": -0.1,
+    "liberty": -0.1,
+    "choices": [
+      {
+        "text": "Continuer la censure",
+        "next": "censorship"
+      },
+      {
+        "text": "Arrêter la censure",
+        "next": "stop_censorship"
+      }
+    ]
+  },
+  "censorship": {
+    "subject": "Plaintes sur la censure",
+    "id": 31,
+    "type": "a",
+    "text": "Le gouvernement a décidé de continuer la censure. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
+    "propaganda": 0.1,
+    "liberty": -0.1,
+    "need": 30
+  },
+  "stop_censorship": {
+    "subject": "Plaintes sur la censure",
+    "id": 32,
+    "type": "a",
+    "text": "Le gouvernement a décidé d'arrêter la censure. Cette décision a renforcé la liberté des citoyens.",
+    "propaganda": -0.1,
+    "liberty": 0.1,
+    "need": 30
+  },
+  "www": {
+    "subject": "Déploiement de l'internet mondial",
+    "id": 1,
+    "type": "m",
+    "text": "Des rumeurs circulent sur un nouveau réseau mondial d'information appelé World Wide Web ou internet mondial. Vous devez décider si vous autorisez ou non le déploiement de ce réseau.",
+    "choices": [
+      {
+        "text": "Autoriser le déploiement de l'internet mondial",
+        "next": "www_oui"
+      },
+      {
+        "text": "Interdire le déploiement de l'internet mondial",
+        "next": "www_non"
+      }
+    ]
+  },
+  "www_oui": {
+    "subject": "Déploiement de l'internet mondial",
+    "id": 2,
+    "type": "a",
+    "text": "L'internet mondial a été déployé. Les citoyens ont désormais accès à une quantité d'informations sans précédent.",
+    "removes": 13,
+    "randoms": [
+      "weapons_sales",
+      "organs_sales",
+      "children_sales",
+      "population_seek_the_way_of_life_of_other_countries"
+    ]
+  },
+  "weapons_sales": {
+    "subject": "Ventes d'armes en ligne",
+    "id": 3,
+    "type": "r",
+    "text": "Des rapports indiquent une augmentation des ventes d'armes en ligne.",
+    "need": 2,
+    "stability": -0.1,
+    "liberty": -0.05,
+    "propaganda": 0.1,
+    "choices": [
+      {
+        "text": "Interdire l'acces à l'internet mondial",
+        "next": "www_non"
+      },
+      {
+        "text": "Interdire les ventes d'armes en ligne",
+        "next": "dark_web"
+      },
+      {
+        "text": "Ne rien faire",
+        "next": "ignore_weapons_sales"
+      }
+    ]
+  },
+  "organs_sales": {
+    "subject": "Ventes d'organes en ligne",
+    "id": 4,
+    "type": "r",
+    "text": "Des rapports indiquent une augmentation des ventes d'organes en ligne.",
+    "need": 2,
+    "stability": -0.1,
+    "liberty": -0.05,
+    "propaganda": 0.1,
+    "choices": [
+      {
+        "text": "Interdire le World Wide Web",
+        "next": "www_non"
+      },
+      {
+        "text": "Interdire les ventes d'organes en ligne",
+        "next": "dark_web"
+      },
+      {
+        "text": "Ne rien faire",
+        "next": "ignore_organs_sales"
+      }
+    ]
+  },
+  "children_sales": {
+    "subject": "Ventes d'enfants en ligne",
+    "id": 5,
+    "type": "r",
+    "text": "Des rapports indiquent une augmentation des ventes d'enfants en ligne.",
+    "need": 2,
+    "stability": -0.1,
+    "choices": [
+      {
+        "text": "Interdire le World Wide Web",
+        "next": "www_non"
+      },
+      {
+        "text": "Interdire les ventes d'enfants en ligne",
+        "next": "dark_web"
+      },
+      {
+        "text": "Ne rien faire",
+        "next": "ignore_children_sales"
+      }
+    ]
+  },
+  "critique_du_gouvernement": {
+    "subject": "Evaluation de la situation actuelle du pays",
+    "id": 6,
+    "type": "s",
+    "text": "Le gouvernement est critiqué pour son système de surveillance par rapport aux autres pays.",
+    "stability": -0.1,
+    "liberty": 0.1,
+    "choices": [
+      {
+        "text": "Faire taire les critiques",
+        "next": "repression"
+      },
+      {
+        "text": "Ignorer les critiques"
+      }
+    ]
+  },
+  "dark_web": {
+    "subject": "Rumeurs sur le Dark Web",
+    "id": 7,
+    "liberty": 0.1,
+    "stability": -0.1,
+    "need": 2,
+    "type": "a",
+    "text": "Le Dark Web est créé.",
+    "choices": [
+      {
+        "text": "Interdire le World Wide Web",
+        "next": "www_non"
+      },
+      {
+        "text": "Laisser le Dark Web"
+      }
+    ]
+  },
+  "ouverture_sur_le_monde": {
+    "subject": "Ouverture sur le monde et accès à l'information",
+    "id": 8,
+    "type": "m",
+    "text": "Avec internet, les citoyens ont accès à une quantité d'informations sans précédent sur le monde entier et le monde entier a accès aux informations de votre pays.",
+    "choices": [
+      {
+        "text": "Filtrer les informations"
+      },
+      {
+        "text": "Ne pas filtrer les informations"
+      }
+    ]
+  },
+  "country_party": {
+    "subject": "Fête du pays",
+    "id": 9,
+    "type": "s",
+    "text": "C'est la fête du pays. Les citoyens attendent de vous que vous célébriez la fête avec eux.",
+    "choices": [
+      {
+        "text": "Célébrer la fête",
+        "next": "celebrate"
+      },
+      {
+        "text": "Ignorer la fête",
+        "next": "ignore_party"
+      }
+    ]
+  },
+  "celebrate": {
+    "subject": "Fête du pays",
+    "id": 10,
+    "type": "a",
+    "text": "La fête du pays a été célébrée avec grand enthousiasme. Les citoyens sont heureux et fiers de leur pays.",
+    "stability": 0.1,
+    "propaganda": 0.1,
+    "need": 9
+  },
+  "ignore_party": {
+    "subject": "Fête du pays",
+    "id": 11,
+    "type": "a",
+    "text": "La fête du pays a été ignorée. Les citoyens sont déçus et se sentent négligés.",
+    "stability": -0.1,
+    "propaganda": -0.1,
+    "need": 9
+  },
+  "ignore_weapons_sales": {
+    "subject": "Ventes d'armes en ligne",
+    "id": 12,
+    "type": "a",
+    "text": "Le gouvernement a décidé d'ignorer l'augmentation des ventes d'armes en ligne. Cette décision a provoqué un certain mécontentement parmi les citoyens.",
+    "stability": -0.1,
+    "propaganda": -0.1,
+    "liberty": 0.1,
+    "need": 3
+  },
+  "www_non": {
+    "subject": "Déploiement de l'internet mondial",
+    "id": 13,
+    "type": "a",
+    "text": "Le déploiement du World Wide Web a été interdit. Cette décision a limité l'accès à l'information pour les citoyens.",
+    "stability": 0.1,
+    "propaganda": 0.2,
+    "liberty": -0.1,
+    "removes": 1,
+    "randoms": [
+      "critique_du_gouvernement",
+      "plainte_scientifique",
+      "connexion_pirate",
+      "controle_des_medias"
+    ]
+  },
+  "connexion_pirate": {
+    "subject": "Connexions pirates à l'internet mondial",
+    "id": 21,
+    "type": "r",
+    "text": "Des rapports indique que les citoyens se connectent à l'internet mondial via des connexions pirates.",
+    "need": 13,
+    "choices": [
+      {
+        "text": "Ignorer les connexions pirates",
+        "next": "ignore_pirate_connection"
+      },
+      {
+        "text": "Bloquer les connexions pirates",
+        "next": "block_pirate_connection"
+      },
+      {
+        "text": "Ouvrir l'accès à l'internet mondial",
+        "next": "www_oui"
+      }
+    ]
+  },
+  "ignore_pirate_connection": {
+    "subject": "Connexions pirates à l'internet mondial",
+    "id": 22,
+    "type": "a",
+    "text": "Le gouvernement a décidé d'ignorer les connexions pirates à l'internet mondial. Cette décision a provoqué des réactions variées parmi les citoyens.",
+    "stability": -0.1,
+    "propaganda": -0.1,
+    "liberty": 0.1,
+    "need": 21
+  },
+  "block_pirate_connection": {
+    "subject": "Connexions pirates à l'internet mondial",
+    "id": 23,
+    "type": "a",
+    "text": "Le gouvernement a décidé de bloquer les connexions pirates à l'internet mondial. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
+    "stability": 0.1,
+    "propaganda": 0.1,
+    "liberty": -0.1,
+    "need": 21
+  },
+  "plainte_scientifique": {
+    "subject": "Plaintes des scientifiques",
+    "id": 14,
+    "type": "r",
+    "text": "Des scientifiques se plaignent de ne pas avoir accès à l'information.",
+    "stability": -0.1,
+    "liberty": -0.1,
+    "choices": [
+      {
+        "text": "Ignorer les plaintes",
+        "next": "ignore_scientist_complaint"
+      },
+      {
+        "text": "Ouvrir l'accès à l'information",
+        "next": "www_oui"
+      }
+    ]
+  },
+  "ignore_children_sales": {
+    "subject": "Ventes d'enfants en ligne",
+    "id": 19,
+    "type": "a",
+    "text": "Le gouvernement a décidé d'ignorer l'augmentation des ventes d'enfants en ligne. Cette décision a provoqué des maniferstations massive dans le pays.",
+    "stability": -0.3,
+    "liberty": 0.1,
+    "need": 5
+  },
+  "repression": {
+    "subject": "Evaluation de la situation actuelle du pays",
+    "id": 20,
+    "type": "a",
+    "text": "Le gouvernement a réprimé les critiques. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
+    "propaganda": 0.2,
+    "liberty": -0.2,
+    "need": 6
+  },
+  "ignore_scientist_complaint": {
+    "subject": "Plaintes des scientifiques",
+    "id": 15,
+    "type": "a",
+    "text": "Le gouvernement a décidé d'ignorer les plaintes des scientifiques. Une partie d'entre eux fuient le pays pour ne pas isolés des autres scientifiques.",
+    "stability": -0.1,
+    "propaganda": 0.1,
+    "need": 14
+  },
+  "controle_des_medias": {
+    "subject": "Evaluation de la situation actuelle du pays",
+    "id": 24,
+    "type": "r",
+    "text": "Vos conseillers vous conseillent de contrôler les médias pour garder la population sous contrôle.",
+    "need": 2,
+    "choices": [
+      {
+        "text": "Contrôler les médias",
+        "next": "control_medias"
+      },
+      {
+        "text": "Ne pas contrôler les médias",
+        "next": "ignore_medias"
+      }
+    ]
+  },
+  "control_medias": {
+    "subject": "Evaluation de la situation actuelle du pays",
+    "id": 25,
+    "type": "a",
+    "text": "Le gouvernement a décidé de contrôler les médias. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
+    "propaganda": 0.1,
+    "liberty": -0.1,
+    "need": 24
+  },
+  "ignore_medias": {
+    "subject": "Evaluation de la situation actuelle du pays",
+    "id": 26,
+    "type": "a",
+    "text": "Le gouvernement a décidé d'ignorer les conseils de contrôler les médias.",
+    "propaganda": -0.1,
+    "liberty": 0.1,
+    "need": 24
+  },
+  "end_of_the_game_fall": {
+    "id": 100,
+    "type": "e",
+    "subject": "Fin du jeu",
+    "text": "Votre règne a pris fin. Le Zalistan est tombé dans le chaos et la révolte. Votre nom est désormais synonyme de tyrannie et d'oppression. Les citoyens se sont soulevés contre vous, renversant votre régime et réclamant la liberté. Votre famille a été exilée et votre nom effacé de l'histoire du Zalistan. Votre règne est désormais une tache noire dans l'histoire du pays, un avertissement pour les générations futures."
+  },
+  "end_of_the_game_liberty": {
+    "id": 101,
+    "type": "e",
+    "subject": "Fin du jeu",
+    "text": "Votre règne a pris fin. Le Zalistan est devenu un bastion de liberté et de prospérité. Votre nom est désormais synonyme de paix et de progrès. Les citoyens se souviennent de vous comme d'un dirigeant sage et éclairé, qui a su guider le pays vers un avenir meilleur. Le Zalistan devient dersormais une jeune republique démocratique et prospère."
+  }
+}
