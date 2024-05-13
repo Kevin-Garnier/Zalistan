@@ -14,7 +14,8 @@ public class CheckEvent {
         Json json = new Json();
 
         try {
-            String jsonString = new String(Files.readAllBytes(Paths.get("assets/story/story-fr.json")));
+            System.out.println(Paths.get(".").toAbsolutePath());
+            String jsonString = new String(Files.readAllBytes(Paths.get("../assets/story/story-fr.json")));
             JsonValue jsonObject = json.fromJson(null, jsonString);
 
             jsonObject.remove("dates");

@@ -143,6 +143,7 @@ public class Controller {
         Model.Event current = getModel().getCurrentEvent();
         if (current.getType() == Model.EventTypes.ANSWER) {
             loadNewEvent();
+            ((GameView) getScreen()).updateBars();
         } else {
             nextYear();
         }

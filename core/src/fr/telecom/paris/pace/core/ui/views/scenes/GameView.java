@@ -1,20 +1,21 @@
 package fr.telecom.paris.pace.core.ui.views.scenes;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Camera;
-import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import fr.telecom.paris.pace.core.ui.Assets;
 import fr.telecom.paris.pace.core.ui.Controller;
 import fr.telecom.paris.pace.core.ui.Model;
 import fr.telecom.paris.pace.core.ui.PaceClient;
+import fr.telecom.paris.pace.core.ui.views.objects.HealthBar;
 import fr.telecom.paris.pace.core.ui.views.objects.SecretDocument;
 import fr.telecom.paris.pace.core.ui.views.objects.SecretDocumentDialog;
 
@@ -28,6 +29,10 @@ public class GameView extends View{
     private Camera camera;
 
     private SecretDocumentDialog documentDialog;
+
+    private ProgressBar stability;
+    private ProgressBar liberty;
+    private ProgressBar propaganda;
 
     public GameView(Controller controller, Model model, PaceClient pace) {
         super(controller, model, pace);
@@ -72,6 +77,18 @@ public class GameView extends View{
 
         // Attach years label to the top right of the screen
         table.add(years).top().right().expandX().pad(10);
+        table.row();
+        table.add();
+        stability = new HealthBar(100, 30, getModel().getOldStability(), getModel().getStability());
+        liberty = new HealthBar(100, 30, getModel().getOldLiberty(), getModel().getLiberty());
+        propaganda = new HealthBar(100, 30, getModel().getOldPropaganda(), getModel().getPropaganda());
+        table.add(stability).top().right().expandX().pad(10);
+        table.row();
+        table.add();
+        table.add(liberty).top().right().expandX().pad(10);
+        table.row();
+        table.add();
+        table.add(propaganda).top().right().expandX().pad(10);
 
         // Move to the next row and expand it to push the buttons to the top
         table.row().expand().fill();
@@ -110,7 +127,7 @@ public class GameView extends View{
         super.resize(width, height);
         table.setSize(width / 4.0f, height / 4.0f);
         for(Cell cell : table.getCells()) {
-            if (cell.getActor().getClass() == TextButton.class)
+            if (cell != null && cell.getActor() instanceof  TextButton)
                 ((TextButton) cell.getActor()).getLabel().setFontScale(table.getScaleX(), table.getScaleY());
         }
         years.setFontScale(table.getScaleX(), table.getScaleY());
@@ -122,5 +139,11 @@ public class GameView extends View{
     public void showDocument() {
         documentDialog = new SecretDocumentDialog(getController());
         documentDialog.show(getStage());
+    }
+
+    public void updateBars() {
+        stability.setValue(getModel().getStability());
+        liberty.setValue(getModel().getLiberty());
+        propaganda.setValue(getModel().getPropaganda());
     }
 }

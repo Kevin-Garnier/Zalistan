@@ -159,6 +159,18 @@ public class Model {
         }
     }
 
+    public float getLiberty() {
+        return liberty;
+    }
+
+    public float getPropaganda() {
+        return propaganda;
+    }
+
+    public float getStability() {
+        return stability;
+    }
+
     private void notify_country_status() {
         if (stability >= 1) {
             current_event.content += "\n"+Assets.getInstance().getText("stability_max");
@@ -312,6 +324,18 @@ public class Model {
         if (propaganda >= 1 && liberty >= 0.7) {
             paradox();
         }
+    }
+
+    public float getOldStability() {
+        return stability - current_event.stability;
+    }
+
+    public float getOldLiberty() {
+        return liberty - current_event.liberty;
+    }
+
+    public float getOldPropaganda() {
+        return propaganda - current_event.propaganda;
     }
 
     public class Event {

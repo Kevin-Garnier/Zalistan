@@ -19,6 +19,20 @@
     {
       "name": "social_networks",
       "year": "2000"
+    },
+    {
+      "name": "vod",
+        "year": "2005"
+    },
+
+    {
+      "name": "smartphone",
+      "year": "2007"
+    },
+
+    {
+      "name": "ai",
+      "year": "2010"
     }
   ],
   "introduction": {
@@ -39,6 +53,678 @@
       "cyber_attack"
     ]
   },
+  "smartphone": {
+    "id": 60,
+    "type": "m",
+    "subject": "Introduction du smartphone dans le pays",
+    "text": "Vos espions aux Etats-Unis vous font part d'une nouvelle invention qui fait un grand succès le smartphone. Commercialisé par Apple et Steve Jobs, ces appareils permettent non seulement de téléphoner mais aussi de surfer sur internet, de prendre des photos et de jouer à des jeux. Vous devez décider si vous souhaitez voir apparaître ces appareils au Zalistan.",
+    "choices": [
+      {
+        "text": "Encourager l'arrivée des smartphones",
+        "next": "smartphone_oui"
+      },
+      {
+        "text": "Interdire l'arrivée des smartphones",
+        "next": "smartphone_non"
+      }
+    ]
+  },
+    "smartphone_oui": {
+        "id": 61,
+        "type": "a",
+        "subject": "Introduction du smartphone dans le pays",
+        "text": "Les smartphones ont été encouragés. Les citoyens ont désormais accès à un nouvel outil de communication et de divertissement.",
+        "randoms": [
+        "people_are_happy",
+        "new_trend",
+        "new_app",
+        "new_social_network",
+        "complaints_of_censorship",
+        "complaints_of_mass_surveillance",
+          "people_are_dependant_on_smartphone",
+          "kids_are_addicted_to_smartphone"
+        ]
+    },
+  "complaint_of_censorship": {
+    "id": 62,
+    "type": "r",
+    "subject": "Plaintes de censure",
+    "text": "Les citoyens se plaignent de la censure exercée par le gouvernement. Ils réclament plus de liberté d'expression et de démocratie.",
+    "stability": -0.1,
+    "liberty": 0.1,
+    "choices": [
+      {
+        "text": "Ne rien faire, vous êtes le chef",
+        "next": "ignore_censorship"
+      },
+      {
+        "text": "Assouplir la censure, gardons le peuple heureux",
+        "next": "soften_censorship"
+      }
+    ]
+  },
+    "ignore_censorship": {
+        "id": 63,
+        "type": "a",
+        "subject": "Plaintes de censure",
+        "text": "Le gouvernement a décidé d'ignorer les plaintes de censure. Vous êtes le chef, vous savez ce qui est bon pour le peuple.",
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 62
+    },
+    "soften_censorship": {
+        "id": 64,
+        "type": "a",
+        "subject": "Plaintes de censure",
+        "text": "Le gouvernement a décidé d'assouplir la censure pour répondre aux demandes des citoyens. Cette décision a renforcé la liberté d'expression.",
+        "liberty": 0.1,
+        "propaganda": -0.1,
+        "need": 62
+    },
+    "complaint_of_mass_surveillance": {
+        "id": 65,
+        "type": "r",
+        "subject": "Plaintes de surveillance de masse",
+        "text": "Les citoyens se plaignent de la surveillance de masse exercée par le gouvernement. Ils réclament plus de respect de leur vie privée et de protection de leurs données.",
+        "choices": [
+            {
+                "text": "Ne rien faire, vous êtes le chef",
+                "next": "ignore_mass_surveillance"
+            },
+            {
+                "text": "Réduire la surveillance, il est inutile de tout savoir",
+                "next": "reduce_mass_surveillance"
+            }
+        ]
+    },
+    "ignore_mass_surveillance": {
+        "id": 66,
+        "type": "a",
+        "subject": "Plaintes de surveillance de masse",
+        "text": "Le gouvernement a décidé d'ignorer les plaintes de surveillance de masse. Vous êtes le chef, vous savez ce qui est bon pour le peuple.",
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 65
+    },
+    "reduce_mass_surveillance": {
+        "id": 67,
+        "type": "a",
+        "subject": "Plaintes de surveillance de masse",
+        "text": "Le gouvernement a décidé de réduire la surveillance de masse pour répondre aux demandes des citoyens. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
+        "liberty": 0.1,
+        "stability": 0.1,
+        "need": 65
+    },
+
+
+  "new_social_network": {
+    "id": 62,
+    "type": "r",
+    "subject": "Nouvelle application fait fureur chez les jeunes",
+    "text": "Une nouvelle application a été lancée sur les smartphones, Zalchat. Il s'agit d'une application où on peut envoyer des photos et les messages sont éphémères. C'est un grand succès chez les jeunes qui y passent des heures à jouer avec les différents filtres et à discuter avec leurs amis.",
+
+    "stability": 0.1,
+    "randoms": [
+      "harassment_on_zalchat",
+      "fake_news_on_zalchat"
+    ]
+  },
+    "harassment_on_zalchat": {
+        "id": 63,
+        "type": "r",
+        "subject": "Harcèlement sur Zalchat",
+        "text": "Des rapports indiquent une augmentation du harcèlement sur Zalchat. Les citoyens sont préoccupés par l'impact de cette application sur la société.",
+        "choices": [
+        {
+            "text": "Interdire Zalchat",
+            "next": "ban_zalchat"
+        },
+        {
+            "text": "Ne rien faire",
+            "next": "ignore_harassment_on_zalchat"
+        }
+        ]
+    },
+    "ban_zalchat": {
+        "id": 64,
+        "type": "a",
+        "subject": "Harcèlement sur Zalchat",
+        "text": "Le gouvernement a décidé d'interdire Zalchat. Les citoyens sont divisé face a cette décision. certains la trouvent justifiée, d'autre excessive.",
+        "stability": -0.1,
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 63
+    },
+    "ignore_harassment_on_zalchat": {
+        "id": 65,
+        "type": "a",
+        "subject": "Harcèlement sur Zalchat",
+        "text": "Le gouvernement a décidé d'ignorer le harcèlement sur Zalchat. Vous considerez que ca reste une minorité et que les gens finiront par s'en lasser.",
+        "propaganda": -0.1,
+        "liberty": 0.1,
+        "need": 63
+    },
+    "fake_news_on_zalchat": {
+        "id": 66,
+        "type": "r",
+        "subject": "Fake news sur Zalchat",
+        "text": "Des rapports indiquent une augmentation des fake news sur Zalchat. Les citoyens ont de plus en plus de difficulté de déméler le vrai du faux. Ils perdent peu a peu confiance aux informations données par le gouvernement.",
+        "choices": [
+        {
+            "text": "Interdire Zalchat",
+            "next": "ban_zalchat"
+        },
+        {
+            "text": "Ne rien faire",
+            "next": "ignore_fake_news_on_zalchat"
+        }
+        ]
+    },
+  "new_app": {
+    "id": 67,
+    "type": "r",
+    "subject": "Une Nouvelle application fait fureur chez les jeunes",
+    "text": "Une nouvelle application a été lancée sur les smartphones : Friandises Eclatante. Il s'agit d'un jeu de puzzle où les joueurs doivent aligner des bonbons pour les faire disparaître. C'est un grand succès chez l'ensemble des citoyens qui y passent des heures à jouer.",
+    "stability": 0.1
+  },
+
+  "vod" : {
+  "id": 70,
+    "type": "m",
+    "subject": "Développement des plateformes de vidéos à la demande",
+    "text": "Vos meilleurs espions vous informent d'une nouvelle tendance dans les pays occidentaux : les plateformes de vidéos à la demande. Les citoyens ainsi que vos espions sont captivé par ce nouveau moyen de consommer des films et des séries. Ils n'arrêtent pas de mentionner un certain Netflix en disant que ca deviendra le futur du cinema. Vous devez décider si vous souhaiter voir apparaître ces plateformes au Zalistan.",
+    "choices": [
+      {
+        "text": "Encourager le développement des plateformes de vidéos à la demande",
+        "next": "vod_oui"
+      },
+      {
+        "text": "Interdire le développement des plateformes de vidéos à la demande",
+        "next": "vod_non"
+      }
+    ]
+},
+  "ignore_fake_news_on_zalchat": {
+    "id": 67,
+    "type": "a",
+    "subject": "Fake news sur Zalchat",
+    "text": "Le gouvernement a décidé d'ignorer les fake news sur Zalchat. Vous considerez que vos citoyens vous font suffisament confiance pour qu'ils vous croient.",
+    "propaganda": -0.1,
+    "liberty": 0.1,
+    "need": 66
+  },
+  
+    "vod_oui": {
+        "id": 71,
+        "type": "a",
+        "subject": "Développement des plateformes de vidéos à la demande",
+        "text": "Les plateformes de vidéos à la demande ont été encouragées. Les citoyens ont désormais accès à un nouveau moyen de consommer des films et des séries.",
+        "randoms": [
+        "people_are_happy",
+        "new_trend",
+        "new_cinema",
+        "new_series",
+        "new_documentary",
+        "complaints_of_cinema_owners",
+        "complaints_of_tv_channels",
+          "protests_of_scriptwriters",
+          "lot_of_american_series"
+
+        ]
+    },
+    "people_are_happy": {
+        "id": 72,
+        "type": "r",
+        "subject": "Evaluation de la situation actuelle du pays",
+        "text": "Les citoyens sont ravis de l'arrivée des plateformes de vidéos à la demande. Ils apprécient la diversité des contenus proposés et la liberté de regarder ce qu'ils veulent, quand ils veulent.",
+        "stability": 0.1,
+        "propaganda": 0.1
+    },
+    "new_trend": {
+        "id": 73,
+        "type": "r",
+        "subject": "Nouvelle tendance",
+        "text": "Les plateformes de vidéos à la demande sont devenues une nouvelle tendance dans le pays. Les citoyens en parlent beaucoup et partagent leurs découvertes. Avez vous vu la dernière serie de Zatflix ? Stranger Zlings ?"
+    },
+    "new_cinema": {
+        "id": 74,
+        "type": "r",
+        "subject": "Nouveau cinéma",
+        "text": "Les plateformes de vidéos à la demande ont permis l'émergence d'un nouveau cinéma. Les réalisateurs ont plus de liberté pour créer des films originaux et innovants.",
+        "liberty": 0.1
+    },
+    "new_series": {
+        "id": 75,
+        "type": "r",
+        "subject": "Nouvelles séries",
+        "text": "Les plateformes de vidéos à la demande ont permis l'émergence de nouvelles séries. Les citoyens sont captivés par ces nouvelles histoires et attendent avec impatience la sortie des prochains épisodes.",
+      "liberty": 0.1
+    },
+    "new_documentary": {
+        "id": 76,
+        "type": "r",
+        "subject": "Nouveaux documentaires",
+        "text": "Les plateformes de vidéos à la demande ont permis l'émergence de nouveaux documentaires. Les citoyens sont fascinés par ces nouvelles découvertes et apprécient la diversité des sujets proposés.",
+        "propaganda": 0.1
+    },
+    "complaints_of_cinema_owners": {
+        "id": 77,
+        "type": "r",
+        "subject": "Plaintes des propriétaires de cinémas",
+        "text": "Les propriétaires de cinémas se plaignent de la concurrence des plateformes de vidéos à la demande. Ils craignent de perdre des spectateurs et de devoir fermer leurs salles.",
+        "choices": [
+            {
+                "text": "Aider les propriétaires de cinémas",
+                "next": "help_cinema_owners"
+            },
+            {
+                "text": "Ne rien faire",
+                "next": "ignore_cinema_owners"
+            },
+          {
+            "text": "Interdire les plateformes de VOD",
+            "next": "vod_non"
+          }
+        ]
+    },
+    "help_cinema_owners": {
+        "id": 78,
+        "type": "a",
+        "subject": "Plaintes des propriétaires de cinémas",
+        "text": "Le gouvernement a décidé d'aider les propriétaires de cinémas en leur accordant des subventions. Cette décision a renforcé l'économie du pays.",
+        "propaganda": 0.1,
+        "need": 77
+    },
+    "ignore_cinema_owners": {
+        "id": 79,
+        "type": "a",
+        "subject": "Plaintes des propriétaires de cinémas",
+        "text": "Le gouvernement a décidé d'ignorer les plaintes des propriétaires de cinémas. Ils doivent s'adapter à la concurrence des plateformes de vidéos à la demande.",
+        "propaganda": -0.1,
+        "need": 77
+    },
+    "complaints_of_tv_channels": {
+        "id": 80,
+        "type": "r",
+        "subject": "Plaintes des chaînes de télévision",
+        "text": "Les chaînes de télévision se plaignent de la concurrence des plateformes de vidéos à la demande. Elles craignent de perdre des téléspectateurs et de devoir fermer leurs antennes.",
+        "choices": [
+            {
+                "text": "Aider les chaînes de télévision",
+                "next": "help_tv_channels"
+            },
+            {
+                "text": "Ne rien faire",
+                "next": "ignore_tv_channels"
+            },
+          {
+            "text": "Interdire les plateformes de VOD",
+            "next": "vod_non"
+          }
+        ]
+    },
+    "help_tv_channels": {
+        "id": 81,
+        "type": "a",
+        "subject": "Plaintes des chaînes de télévision",
+        "text": "Le gouvernement a décidé d'aider les chaînes de télévision en leur accordant des subventions. Cette décision a renforcé l'économie du pays.",
+        "propaganda": 0.1,
+        "need": 80
+    },
+    "ignore_tv_channels": {
+        "id": 82,
+        "type": "a",
+        "subject": "Plaintes des chaînes de télévision",
+        "text": "Le gouvernement a décidé d'ignorer les plaintes des chaînes de télévision. Elles doivent s'adapter à la concurrence des plateformes de vidéos à la demande.",
+        "propaganda": -0.1,
+        "need": 80
+    },
+    "protests_of_scriptwriters": {
+        "id": 83,
+        "type": "r",
+        "subject": "Protestations des scénaristes",
+        "text": "Les scénaristes se plaignent des conditions de travail imposées par les plateformes de vidéos à la demande. Ils réclament de meilleures rémunérations et une meilleure protection sociale.",
+        "choices": [
+            {
+                "text": "Aider les scénaristes",
+                "next": "help_scriptwriters"
+            },
+            {
+                "text": "Ne rien faire",
+                "next": "ignore_scriptwriters"
+            },
+          {
+            "text": "Interdire les plateformes de VOD",
+            "next": "vod_non"
+          }
+        ]
+    },
+    "help_scriptwriters": {
+        "id": 84,
+        "type": "a",
+        "subject": "Protestations des scénaristes",
+        "text": "Le gouvernement a décidé d'écouter les scénaristes en reglementant la profession pour forcer les studios à accorder de meilleures rémunérations et une meilleure protection sociale",
+        "propaganda": 0.1,
+        "need": 83
+    },
+    "ignore_scriptwriters": {
+        "id": 85,
+        "type": "a",
+        "subject": "Protestations des scénaristes",
+        "text": "Le gouvernement a décidé d'ignorer les protestations des scénaristes. Ils doivent s'adapter aux conditions de travail imposées par les plateformes de vidéos à la demande. Les protestations se sont amplifiés avant s'être calmées par elles-mêmes.",
+        "stability": -0.1,
+        "need": 83
+    },
+    "lot_of_american_series": {
+        "id": 86,
+        "type": "r",
+        "subject": "Omniprésence des séries américaines",
+        "text": "Les plateformes de vidéos à la demande proposent de nombreuses séries américaines. Les citoyens sont captivés par ces nouvelles histoires. Vous vous demandez si cela ne risque pas de menacer la culture nationale.",
+        "choices": [
+            {
+                "text": "Promouvoir la culture nationale",
+                "next": "promote_national_culture"
+            },
+            {
+                "text": "Ne rien faire",
+                "next": "ignore_lot_of_american_series"
+            },
+          {
+            "text": "Interdire les series etrangeres",
+            "next": "ban_foreign_series"
+          },
+          {
+            "text" : "Interdire les plateformes de VOD"
+          }
+        ]
+    },
+    "promote_national_culture": {
+        "id": 87,
+        "type": "a",
+        "subject": "Omniprésence des séries américaines",
+        "text": "Le gouvernement a décidé de promouvoir la culture nationale en encourageant la production de séries locales. Cette décision a renforcé l'identité nationale.",
+        "propaganda": 0.1,
+        "need": 86
+    },
+    "ignore_lot_of_american_series": {
+        "id": 88,
+        "type": "a",
+        "subject": "Omniprésence des séries américaines",
+        "text": "Le gouvernement a décidé d'ignorer l'omniprésence des séries américaines. Les citoyens continuent de regarder des séries étrangères sans contrôle.",
+        "propaganda": -0.1,
+      "liberty": 0.1,
+        "need": 86,
+      "randoms": [
+        "critics_of_the_government",
+        "manifestations_for_democracy"
+      ]
+    },
+    "ban_foreign_series": {
+        "id": 89,
+        "type": "a",
+        "subject": "Omniprésence des séries étrangères",
+        "text": "Le gouvernement a décidé d'interdire les séries étrangères. Les citoyens n'ont plus accès aux séries américaines. Les citoyens sont furieux et se demandent si vous n'avez pas perdu la tête.",
+        "stability": -0.1,
+        "liberty": -0.1,
+        "need": 86
+    },
+  "critics_of_the_government": {
+    "id": 90,
+    "type": "r",
+    "subject": "Critiques du gouvernement",
+    "text": "Les citoyens critiquent le gouvernement pour son manque de vision et son autoritarisme. Ils réclament plus de liberté et de démocratie.",
+    "stability": -0.1,
+    "liberty": 0.1,
+    "choices": [
+      {
+        "text": "Réprimer les critiques",
+        "next": "repress_critics"
+      },
+      {
+        "text": "Écouter les critiques",
+        "next": "listen_critics"
+      }
+    ]
+  },
+    "repress_critics": {
+        "id": 91,
+        "type": "a",
+        "subject": "Critiques du gouvernement",
+        "text": "Le gouvernement a décidé de réprimer les critiques en arrêtant les opposants et en censurant les médias. Cette décision a renforcé la sécurité du pays.",
+        "stability": -0.1,
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 90
+    },
+    "listen_critics": {
+        "id": 92,
+        "type": "a",
+        "subject": "Critiques du gouvernement",
+        "text": "Le gouvernement a décidé d'écouter les critiques et de dialoguer avec les opposants. Cette décision a renforcé la démocratie du pays.",
+        "liberty": 0.1,
+      "propaganda": -0.1,
+        "need": 90
+    },
+    "manifestations_for_democracy": {
+        "id": 93,
+        "type": "r",
+        "subject": "Manifestations pour la démocratie",
+        "text": "Des manifestations pour la démocratie ont éclaté dans le pays. Les citoyens réclament plus de liberté et de démocratie. Vous devez décider comment réagir face à ces revendications.",
+        "stability": -0.1,
+        "choices": [
+            {
+                "text": "Réprimer les manifestations",
+                "next": "repress_manifestations"
+            },
+            {
+                "text": "Écouter les manifestants",
+                "next": "listen_manifestations"
+            }
+        ]
+    },
+    "repress_manifestations": {
+        "id": 94,
+        "type": "a",
+        "subject": "Manifestations pour la démocratie",
+        "text": "Le gouvernement a décidé de réprimer les manifestations pour la démocratie en arrêtant les manifestants et en censurant les médias.",
+        "stability": -0.1,
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 93
+    },
+    "listen_manifestations": {
+        "id": 95,
+        "type": "a",
+        "subject": "Manifestations pour la démocratie",
+        "text": "Le gouvernement a décidé d'écouter les manifestants et de dialoguer avec eux. Cette décision a renforcé la démocratie du pays.",
+        "liberty": 0.1,
+        "propaganda": -0.1,
+      "stability": -0.1,
+        "need": 93
+    },
+    "vod_non": {
+        "id": 96,
+        "type": "a",
+        "subject": "Développement des plateformes de vidéos à la demande",
+        "text": "Les plateformes de vidéos à la demande ont été interdites. Les citoyens n'ont plus accès à ce nouveau moyen de consommer des films et des séries.",
+        "stability": -0.1,
+        "liberty": -0.1,
+        "randoms": [
+          "people_are_bored",
+          "the_nationals_cinema_is_flourishing",
+          "reproduction_of_foreign_movies",
+          "circulation_of_foreign_movies_illegally",
+          "people_love_the_last_tv_show",
+          "complaints_of_people_about_watching_the_same_thing_everyday"
+        ]
+    },
+    "people_are_bored": {
+        "id": 97,
+        "type": "r",
+        "subject": "Ennui des citoyens",
+        "text": "Les citoyens s'ennuient depuis l'interdiction des plateformes de vidéos à la demande. Ils se plaignent du manque de divertissement et réclament des alternatives.",
+        "choices": [
+            {
+                "text": "Autoriser les plateformes de vidéos à la demande",
+                "next": "vod_oui"
+            },
+            {
+                "text": "Ignorer les demandes des citoyens",
+                "next": "ignore_people_are_bored"
+            }
+        ]
+    },
+    "ignore_people_are_bored": {
+        "id": 98,
+        "type": "a",
+        "subject": "Ennui des citoyens",
+        "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils trouveront bien quelque chose à faire.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "need": 97
+    },
+    "the_nationals_cinema_is_flourishing": {
+        "id": 99,
+        "type": "r",
+        "subject": "Floraison du cinéma national",
+        "text": "Depuis l'interdiction des plateformes de vidéos à la demande, le cinéma national a connu un essor. Les réalisateurs locaux ont plus de visibilité et les citoyens redécouvrent le cinéma national.",
+        "propaganda": 0.1
+    },
+    "reproduction_of_foreign_movies": {
+        "id": 100,
+        "type": "r",
+        "subject": "Reproduction de films étrangers",
+        "text": "En allant au cinéma, vous constatez que le film ressemble étrangement à un des film populaire décris par vos espions. Dans film d'action \"Les Chevaliers de la Galaxie : La Quête de l'Éclat Cosmique\", vous suivez les aventures de Luke Startracer, un jeune fermier qui découvre qu'il est l'élu destiné à sauver la galaxie. Il est approché par Obirin Kesnos, un vieux sage qui lui révèle qu'il est le dernier des Chevaliers de la Galaxie, une ancienne confrérie de guerriers chargée de protéger l'Éclat Cosmique, une mystérieuse relique aux pouvoirs illimités. Ensemble, ils partent à la recherche de l'Éclat Cosmique pour empêcher le Seigneur des Ombres Ecarlates, Ténébrion, de s'en emparer et de plonger la galaxie dans les ténèbres.",
+          "choices": [
+                {
+                    "text": "Féliciter le réalisateur pour son film exceptionnel",
+                    "next": "congratulate_director_star_wars"
+                },
+                {
+                    "text": "Condamner le réalisateur pour plagiat",
+                    "next": "condemn_director_star_wars"
+                },
+            {
+              "text": "Ne rien faire",
+                "next": "ignore_reproduction_of_foreign_movies"
+            },
+            {
+              "text": "Quitte à voir des nanars, autant autoriser les plateformes de VOD",
+                "next": "vod_oui"
+            }
+            ]
+    },
+    "congratulate_director_star_wars": {
+        "id": 101,
+        "type": "a",
+        "subject": "Reproduction de films étrangers",
+        "text": "Vous avez décidé de féliciter le réalisateur pour son film exceptionnel. Les citoyens s'enpressent de voir le film que vous plébiscitez tant.",
+        "liberty": 0.1,
+      "propaganda": 0.1,
+        "need": 100
+    },
+    "condemn_director_star_wars": {
+        "id": 102,
+        "type": "a",
+        "subject": "Reproduction de films étrangers",
+        "text": "Vous avez décidé de condamner le réalisateur pour plagiat d'un film étranger. Les citoyens sont choqués par votre décision et se demandent si vous n'avez pas perdu la tête de condamner un film si grandiose.",
+        "stability": -0.1,
+        "liberty": -0.1,
+        "need": 100
+    },
+    "ignore_reproduction_of_foreign_movies": {
+        "id": 103,
+        "type": "a",
+        "subject": "Reproduction de films étrangers",
+        "text": "Le gouvernement a décidé d'ignorer la reproduction de films étrangers. Vous considerez que ca reste une minorité et que ce n'est pas à vous de trancher sur la qualité des films.",
+        "propaganda": -0.1,
+        "liberty": 0.1,
+        "need": 100
+    },
+    "circulation_of_foreign_movies_illegally": {
+        "id": 101,
+        "type": "r",
+        "subject": "Circulation de films étrangers illégalement",
+        "text": "Des rapports indiquent que des films étrangers circulent illégalement dans le pays. Les citoyens contournent l'interdiction des plateformes de vidéos à la demande en se procurant des films étrangers par d'autres moyens.",
+        "stability": -0.1,
+        "liberty": 0.1,
+        "choices": [
+            {
+                "text": "Renforcer la lutte contre la piraterie",
+                "next": "fight_piracy"
+            },
+            {
+                "text": "Ne rien faire",
+                "next": "ignore_piracy"
+            },
+          {
+            "text": "Autoriser les plateformes de VOD"
+          }
+        ]
+    },
+    "fight_piracy": {
+        "id": 102,
+        "type": "a",
+        "subject": "Circulation de films étrangers illégalement",
+        "text": "Le gouvernement a décidé de renforcer la lutte contre la piraterie en arrêtant les contrevenants et en bloquant les sites de téléchargement illégaux. Vous decidez de lancer une campagne de sensibilisation avec le slogan suivant : \"Voler une voiure ? JAMAIS ! Voler un sac ? JAMAIS ! Voler une télé ? JAMAIS ! Le piratage c'est du VOL ! Le piratage est PUNI !\"",
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 101
+    },
+    "ignore_piracy": {
+        "id": 103,
+        "type": "a",
+        "subject": "Circulation de films étrangers illégalement",
+        "text": "Le gouvernement a décidé d'ignorer la circulation de films étrangers illégalement. Vous considerez que ca reste une minorité et qu'ils finiront tous par avoir des virus sur leurs ordinateurs.",
+        "propaganda": -0.1,
+        "liberty": 0.1,
+        "need": 101
+    },
+    "people_love_the_last_tv_show": {
+        "id": 104,
+        "type": "r",
+        "subject": "Engouement pour la dernière série",
+        "text": "Les citoyens sont captivés par la dernière série à succès. Tous vos cannaux d'écoute sont submergés par la mention d'une personne appelé \"la voix\".",
+        "propaganda": 0.1
+    },
+    "complaints_of_people_about_watching_the_same_thing_everyday": {
+        "id": 105,
+        "type": "r",
+        "subject": "Plaintes des citoyens",
+        "text": "Les citoyens se plaignent de devoir regarder la même chose tous les jours. Ils réclament plus de diversité dans les programmes télévisés.",
+        "choices": [
+          {
+            "text" : "Encourager les chaines de television a diversifier leurs programmes",
+            "next": "promote_diversity_in_tv_programs"
+          },
+
+            {
+                "text": "Ignorer les demandes des citoyens",
+                "next": "ignore_complaints_of_people_about_watching_the_same_thing_everyday"
+            },
+          {
+            "text": "Autoriser les plateformes de vidéos à la demande",
+            "next": "vod_oui"
+          }
+        ]
+    },
+    "ignore_complaints_of_people_about_watching_the_same_thing_everyday": {
+        "id": 106,
+        "type": "a",
+        "subject": "Plaintes des citoyens",
+        "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils trouveront bien quelque chose à faire.",
+        "propaganda": -0.1,
+        "need": 105
+    },
+    "promote_diversity_in_tv_programs": {
+        "id": 107,
+        "type": "a",
+        "subject": "Plaintes des citoyens",
+        "text": "Le gouvernement a décidé d'encourager les chaines de television a diversifier leurs programmes. Vous augmentez le nombre de scénaristes et de metteurs en scène des chaînes afin d'apporter un vent de fraicheur aux programmes. Les citoyens sont ravis de découvrir de nouveaux programmes et de nouvelles émissions.",
+        "propaganda": 0.1,
+        "need": 105
+    },
+
   "video_game":{
     "id": 1,
     "type": "m",
@@ -325,7 +1011,7 @@
     "studies_show_that_video_games_are_good_for_the_brain": {
         "id": 6,
         "type": "r",
-        "subject": "Les études montrent que les jeux vidéo sont bons pour le cerveau",
+        "subject": "Les jeux vidéo seraient bons pour le cerveau",
         "text": "Des études montrent que les jeux vidéo peuvent être bénéfiques pour le cerveau. Ils améliorent la coordination, la concentration et la mémoire des joueurs.",
         "stability": 0.1,
         "propaganda": 0.1,
@@ -343,7 +1029,7 @@
     "ignore_studies_show_that_video_games_are_good_for_the_brain": {
         "id": 7,
         "type": "a",
-        "subject": "Les études montrent que les jeux vidéo sont bons pour le cerveau",
+        "subject": "Les jeux vidéo seraient bons pour le cerveau",
         "text": "Vous ignorez ces études. Elles semblent douteuses et d'autres études prouvent le contraire. Les jeux vidéo restent interdits.",
         "stability": -0.1,
         "propaganda": -0.1,
