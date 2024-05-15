@@ -5,6 +5,7 @@ import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.utils.Timer;
+import fr.telecom.paris.pace.core.ui.views.objects.DialogWithCloseButton;
 import fr.telecom.paris.pace.core.ui.views.scenes.*;
 
 import static com.badlogic.gdx.scenes.scene2d.actions.Actions.fadeOut;
@@ -99,15 +100,26 @@ public class Controller {
     }
 
     public void nextYear() {
+        if (getModel().isGameOver()) {
+
+            setScreen(new GameOverScreen(this, getModel(), getClient()));
+            return;
+        }
         getModel().nextYear();
         switchScreen();
 
     }
 
     public void nextYear(Model.EventChoices choice) {
+        if (getModel().isGameOver()) {
+
+            setScreen(new GameOverScreen(this, getModel(), getClient()));
+            return;
+        }
         getModel().nextYear(choice);
         switchScreen();
     }
+
 
     private void switchScreen() {
         GameView gameView = (GameView) getScreen();
@@ -139,13 +151,20 @@ public class Controller {
         nextYear(choice);
     }
 
-    public void dialogClosed() {
+    public void dialogClosed(DialogWithCloseButton dialog) {
+
         Model.Event current = getModel().getCurrentEvent();
-        if (current.getType() == Model.EventTypes.ANSWER) {
-            loadNewEvent();
-            ((GameView) getScreen()).updateBars();
-        } else {
-            nextYear();
+        if (!current.hasChoices()) {
+            dialog.hide();
+            if (current.getType() == Model.EventTypes.ANSWER) {
+                loadNewEvent();
+                if (getModel().isGameOver()) {
+                    nextYear();
+                }
+                ((GameView) getScreen()).updateBars();
+            } else {
+                nextYear();
+            }
         }
     }
 

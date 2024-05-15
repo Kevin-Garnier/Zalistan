@@ -24,6 +24,7 @@ public abstract class DialogWithCloseButton extends Dialog {
     public DialogWithCloseButton(String title, Controller controller) {
         super("", Assets.getInstance().get(Assets.AssetDir.SKIN.path() + "ui.json", Skin.class));
         this.controller = controller;
+        DialogWithCloseButton dialog = this;
         exitBox = new CheckBox("", Assets.getInstance().get(Assets.AssetDir.SKIN.path() + "ui.json", Skin.class));
         setClip(false);
         setTransform(true);
@@ -34,8 +35,7 @@ public abstract class DialogWithCloseButton extends Dialog {
                     @Override
                     public void changed(ChangeEvent event, Actor actor) {
                         controller.playSound(Assets.getInstance().getSound());
-                        controller.dialogClosed();
-                        hide();
+                        controller.dialogClosed(dialog);
                         exitBox.setChecked(true);
                     }
                 });
@@ -43,8 +43,7 @@ public abstract class DialogWithCloseButton extends Dialog {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 if (x < 0 || y < 0 || x > getWidth() || y > getHeight()) {
-                    controller.dialogClosed();
-                    hide();
+                    controller.dialogClosed(dialog);
                     return true;
                 }
                 return false;

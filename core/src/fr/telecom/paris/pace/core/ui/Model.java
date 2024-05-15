@@ -11,6 +11,8 @@ public class Model {
 
     private int year;
 
+    private boolean game_over;
+
     private Event current_event;
 
     private ArrayList<Event> randoms;
@@ -39,6 +41,7 @@ public class Model {
         major_events_done = new HashSet<>();
         dates = new HashMap<>();
         rdDate = new RandomDateGenerator();
+        game_over = false;
     }
     public void dispose() {
     }
@@ -68,7 +71,10 @@ public class Model {
     }
 
     public String getYearString() {
+        if (game_over)
+            return "Fin";
         return Integer.toString(year);
+
     }
 
     public void nextYear() {
@@ -80,12 +86,19 @@ public class Model {
             Random random = new Random();
             current_event = randoms.get(random.nextInt(randoms.size()));
         }
-        stability += current_event.stability;
-        liberty += current_event.liberty;
-        propaganda += current_event.propaganda;
+        stability += current_event.stability*2;
+        liberty += current_event.liberty*2;
+        propaganda += current_event.propaganda*2;
         notify_country_status();
+        check_game_status();
+
+
+    }
+
+    private void check_game_status() {
         if (stability <= 0 || liberty >=1) {
             end_of_game();
+            return;
         }
         if (liberty <= 0) {
             end_of_liberty();
@@ -97,8 +110,6 @@ public class Model {
         if (propaganda >= 1 && liberty >= 0.7) {
             paradox();
         }
-
-
     }
 
     public void nextYear(EventChoices choice) {
@@ -108,19 +119,7 @@ public class Model {
         liberty += current_event.liberty;
         propaganda += current_event.propaganda;
         notify_country_status();
-        if (stability <= 0 || liberty >=1) {
-            end_of_game();
-        }
-        if (liberty <= 0) {
-            end_of_liberty();
-        }
-        if (propaganda <= 0) {
-            end_of_propaganda();
-        }
-
-        if (propaganda >= 1 && liberty >= 0.7) {
-            paradox();
-        }
+        check_game_status();
     }
 
     private void paradox() {
@@ -150,11 +149,13 @@ public class Model {
 
     private void end_of_game() {
         if (stability <= 0) {
-            loadEvent("end_of_game_stability");
+            loadEvent("end_of_the_game_fall");
+            game_over = true;
             return;
         }
         if (liberty >= 1) {
-            loadEvent("end_of_game_liberty");
+            loadEvent("end_of_the_game_liberty");
+            game_over = true;
             return;
         }
     }
@@ -338,6 +339,10 @@ public class Model {
         return propaganda - current_event.propaganda;
     }
 
+    public boolean isGameOver() {
+        return game_over;
+    }
+
     public class Event {
         private final String subject;
         private String content;
@@ -414,11 +419,19 @@ public class Model {
 
                 case 'a':
                     return EventTypes.ANSWER;
+                case 'i':
+                    return EventTypes.INTRODUCTION;
+                case 'e':
+                    return EventTypes.END;
                 default:
                     return null;
             }
 
 
+        }
+
+        public boolean hasChoices() {
+            return !choices.isEmpty();
         }
     }
 
@@ -440,6 +453,8 @@ public class Model {
         MAJOR,
         RANDOM,
         SPECIAL,
-        ANSWER
+        ANSWER,
+        END,
+        INTRODUCTION
     }
 }

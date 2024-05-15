@@ -137,6 +137,7 @@ public class SecretDocumentDialog extends DialogWithCloseButton {
         ArrayList<Model.EventChoices> choices = getController().getModel().getChoices();
         for (Model.EventChoices choice : choices) {
             TextButton button = new TextButton(choice.getText(), skin);
+            button.getLabel().setWrap(true);
             button.addListener(new ChangeListener() {
                 @Override
                 public void changed(ChangeEvent event, Actor actor) {

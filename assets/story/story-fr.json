@@ -37,7 +37,7 @@
   ],
   "introduction": {
     "id": 0,
-    "type": "m",
+    "type": "i",
     "subject": "La République Populaire de Zalistan",
     "text": "La République Populaire de Zalistan a été façonnée par l’histoire tumultueuse de son émergence à l’issue de la Première Guerre Mondiale.\nFondée sur les cendres d’un gouvernement renversé, le général Zalimov s’est emparé du pouvoir, instaurant un régime où sa parole faisait loi, étouffant toute dissidence et orchestrant la vie nationale dans ses moindres détails. Sous sa férule, le zalisme est devenu la doctrine officielle, exaltant le Zalistan et ses forces armées tout en repoussant l’influence extérieure. À la disparition du général en 1950, son héritier, votre père, Rashid Zalimov, a pris les rênes avec une vision réformatrice, atténuant l’oppression pour asseoir un gouvernement pérenne. Son règne a vu l’essor de la technologie, de l’économie et de la stabilité nationale. À sa mort en 1988, il a laissé le pays à la croisée des chemins, prêt pour un nouveau leader : Vous. \nDans la peau du successeur, vous serez confronté à des choix cruciaux qui façonneront l’avenir du Zalistan à l’ère de la révolution numérique. Chaque décision, qu’il s’agisse de durcir ou d’assouplir les rênes du pouvoir, de stimuler ou de délaisser le progrès numérique, entraînera des répercussions profondes. \nLe destin du Zalistan, la loyauté de ses citoyens, la vigueur de son économie, la finesse de sa diplomatie et la robustesse de sa sécurité dépendront de la sagesse de vos choix.",
     "randoms": [
@@ -50,11 +50,661 @@
       "mass_surveillance_complaint",
       "data_leak",
       "data_protection",
-      "cyber_attack"
+      "cyber_attack",
+      "country_party"
     ]
   },
+  "ai": {
+    "id": 1,
+    "type": "m",
+    "subject": "Développement de l'intelligence artificielle",
+    "text": "Vos espions vous informent d'une nouvelle tendance dans les pays occidentaux : le développement de l'intelligence artificielle. Les citoyens ainsi que vos espions sont captivés par cette nouvelle technologie qui promet de révolutionner le monde. Vous devez décider si vous souhaitez voir apparaître cette technologie au Zalistan.",
+    "choices": [
+      {
+        "text": "Encourager le développement de l'intelligence artificielle",
+        "next": "ai_oui"
+      },
+      {
+        "text": "Interdire le développement de l'intelligence artificielle",
+        "next": "ai_non"
+      }
+    ]
+  },
+    "ai_non": {
+        "id": 2,
+        "type": "a",
+      "removes": 1,
+        "subject": "Développement de l'intelligence artificielle",
+        "text": "Le développement de l'intelligence artificielle a été interdit. Les citoyens n'ont pas accès à cette nouvelle technologie qui promet de révolutionner le monde. Vous avez décidé de protéger le Zalistan de cette menace.",
+        "randoms": [
+          "ai_is_a_tool_of_control",
+          "companies_claim_ai_to_boost_economy",
+          "scientists_think_ai_is_the_future",
+          "spy_report_of_ai_benefits",
+          "congrats_from_artists",
+          "congrats_from_low_class",
+          "massive_transport_strike",
+          "protest_against_alienation"
+        ]
+    },
+    "companies_claim_ai_to_boost_economy": {
+        "id": 3,
+        "type": "r",
+        "need": 2,
+        "subject": "Les entreprises réclament l'intelligence artificielle",
+        "text": "Les entreprises réclament l'intelligence artificielle. Elles estiment que cette technologie peut booster l'économie du pays et améliorer leur compétitivité. Elles réclament des mesures pour encourager le développement de l'intelligence artificielle.",
+        "choices": [
+        {
+            "text": "Encourager le développement de l'intelligence artificielle",
+            "next": "ai_oui"
+        },
+        {
+            "text": "Ne rien faire, l'économie se portera bien sans l'intelligence artificielle",
+            "next": "ignore_companies_claim_ai_to_boost_economy"
+        }
+        ]
+    },
+    "ignore_companies_claim_ai_to_boost_economy": {
+        "id": 4,
+        "need": 3,
+      "stability": -0.1,
+        "type": "a",
+        "subject": "Les entreprises réclament l'intelligence artificielle",
+        "text": "Le gouvernement a décidé d'ignorer les demandes des entreprises. Vous considerez que l'intelligence artificielle n'est pas nécessaire pour booster l'économie du pays. Vous préférez vous concentrer sur d'autres priorités."
+    },
+    "scientists_think_ai_is_the_future": {
+        "id": 5,
+      "need": 2,
+        "type": "r",
+        "subject": "Les scientifiques pensent que l'intelligence artificielle est l'avenir",
+        "text": "Les scientifiques pensent que l'intelligence artificielle est l'avenir. Ils estiment que cette technologie peut révolutionner le monde et améliorer la vie des citoyens. Ils réclament des mesures pour encourager le développement de l'intelligence artificielle.",
+        "choices": [
+        {
+            "text": "Encourager le développement de l'intelligence artificielle",
+            "next": "ai_oui"
+        },
+        {
+            "text": "Ne rien faire, l'intelligence artificielle n'est pas une priorité",
+            "next": "ignore_scientists_think_ai_is_the_future"
+        }
+        ]
+    },
+    "ignore_scientists_think_ai_is_the_future": {
+        "id": 6,
+        "type": "a",
+      "stability": -0.1,
+        "subject": "Les scientifiques pensent que l'intelligence artificielle est l'avenir",
+        "text": "Le gouvernement a décidé d'ignorer les demandes des scientifiques. Vous considerez que l'intelligence artificielle n'est pas une priorité pour le pays. Vous préférez vous concentrer sur d'autres projets.",
+        "need": 5
+    },
+    "spy_report_of_ai_benefits": {
+        "id": 7,
+        "type": "r",
+        "need": 2,
+        "subject": "Rapport des espions sur les avantages de l'intelligence artificielle",
+        "text": "Vos espions vous informent des avantages de l'intelligence artificielle dans les pays étrangers. Ils estiment que cette technologie peut améliorer la sécurité du pays, booster l'économie et améliorer la vie des citoyens. Ils réclament des mesures pour encourager le développement de l'intelligence artificielle.",
+        "choices": [
+        {
+            "text": "Encourager le développement de l'intelligence artificielle",
+            "next": "ai_oui"
+        },
+        {
+            "text": "Ne rien faire, l'intelligence artificielle n'est pas une priorité",
+            "next": "ignore_spy_report_of_ai_benefits"
+        }
+        ]
+    },
+    "ignore_spy_report_of_ai_benefits": {
+        "id": 8,
+      "need": 7,
+        "type": "a",
+        "subject": "Rapport des espions sur les avantages de l'intelligence artificielle",
+        "text": "Le gouvernement a décidé d'ignorer les rapports des espions. Vous considerez que l'intelligence artificielle n'est pas une priorité pour le pays. Vous n'êtes pas obligé de suivre le development des autres pays.",
+        "propaganda": 0.1
+    },
+    "congrats_from_artists": {
+        "id": 9,
+      "need": 2,
+        "type": "r",
+        "subject": "Félicitations des artistes",
+        "text": "Les artistes félicitent le gouvernement pour son refus de développer l'intelligence artificielle. Ils estiment que cette technologie est une menace pour la créativité et l'expression artistique. Pour eux, l'ia signerait la fin de l'art.",
+        "stability": 0.1,
+        "liberty": 0.1
+    },
+    "congrats_from_low_class": {
+        "id": 10,
+        "need": 2,
+        "type": "r",
+        "subject": "Félicitations des classes populaires",
+        "text": "Les classes populaires félicitent le gouvernement pour son refus de développer l'intelligence artificielle. Elles estiment que cette technologie est une menace pour l'emploi et la sécurité de l'emploi. Pour elles, l'ia signerait le début de leur remplacement dans les usines et les bureaux par des robots.",
+        "stability": 0.1,
+        "liberty": 0.1
+    },
+    "massive_transport_strike": {
+        "id": 11,
+        "need": 2,
+        "type": "r",
+        "subject": "Grève massive des transports",
+        "text": "Les travailleurs des transports ont décidé de se mettre en grève pour protester sur leurs conditions de travail. Ils estiment que le gouvernement ne les écoute pas et qu'il ne prend pas en compte leurs intérêts. Ils ont donc décidé de bloquer tout le pays pour se faire entendre. Les bruits courent que grande partie de la population serait prête à installer des robots pour remplacer les grévistes.",
+        "choices": [
+        {
+            "text": "Ils ont raison, on ne peut pas bloquer le pays comme ça",
+            "next": "ai_oui"
+        },
+          {
+            "text": "Il faut améliorer les conditions de travail des travailleurs des transports",
+            "next": "improve_transport_worker_condition"
+          },
+          {
+            "text": "Reprimer la grève, les grevistes ne dicteront pas leur loi",
+            "next": "repress_massive_transport_strike"
+          },
+        {
+            "text": "Ne rien faire, ils finiront par se lasser. il ne peuvent pas bloquer le pays indéfiniment",
+            "next": "ignore_massive_transport_strike"
+        }
+        ]
+    },
+    "ignore_massive_transport_strike": {
+        "id": 12,
+        "type": "a",
+        "subject": "Grève massive des transports",
+        "text": "Le gouvernement a décidé d'ignorer la grève des transports. Vous considerez que les travailleurs finiront par se lasser et que le pays ne peut pas être bloqué indéfiniment. Vous ne pouvez pas céder à toutes les revendications.",
+        "propaganda": 0.1,
+      "stability": -0.1,
+        "need": 11
+    },
+    "improve_transport_worker_condition": {
+        "id": 13,
+        "type": "a",
+        "subject": "Grève massive des transports",
+        "text": "Le gouvernement a décidé d'améliorer les conditions de travail des travailleurs des transports pour répondre à leurs revendications, arrêtant ainsi la grève. Est-ce que cela ne va pas encourager d'autres secteurs à faire de même ?",
+        "stability": 0.1,
+        "need": 11,
+        "randoms": [
+          "massive_strike_of_office_worker",
+          "massive_strike_of_factory_worker"
+        ]
+    },
+    "repress_massive_transport_strike": {
+        "id": 14,
+        "type": "a",
+        "subject": "Grève massive des transports",
+        "text": "Le gouvernement a décidé de réprimer la grève des transports. Les travailleurs ont été arrêtés et les syndicats interdits. Vous ne pouvez pas céder à toutes les revendications et vous ne pouvez pas laisser les travailleurs dicter leur loi.",
+        "propaganda": 0.1,
+        "stability": 0.1,
+        "liberty": -0.1,
+        "need": 11
+    },
+    "protest_against_alienation": {
+        "id": 15,
+      "need": 2,
+        "type": "r",
+        "subject": "Manifestation contre l'aliénation",
+        "text": "Les citoyens ont manifesté contre l'aliénation qu'ils ressentent à leur travail. Ils estiment que l'intelligence artificielle permettrait de les libérer de tâches répétitives et ennuyeuses. Ils réclament des mesures pour encourager le développement de l'intelligence artificielle.",
+        "choices": [
+        {
+            "text": "Ils ont raison, automatisons les tâches répétitives",
+            "next": "ai_oui"
+        },
+        {
+            "text": "Ne rien faire, l'ia ne sera pas la solution à tous les problèmes",
+            "next": "ignore_protest_against_alienation"
+        }
+        ]
+    },
+    "ignore_protest_against_alienation": {
+        "id": 16,
+        "type": "a",
+        "subject": "Manifestation contre l'aliénation",
+        "text": "Le gouvernement a décidé d'ignorer les manifestations contre l'aliénation. Vous considerez que l'intelligence artificielle ne sera pas la solution à tous les problèmes. Vous ne pouvez pas céder à toutes les revendications.",
+        "propaganda": 0.1,
+        "stability": -0.1,
+        "need": 15
+    },
+  "massive_strike_of_office_worker": {
+    "id": 17,
+    "need": 2,
+    "type": "r",
+    "subject": "Grève massive des employés de bureau",
+    "text": "Les employés de bureau ont décidé de se mettre en grève pour protester sur leurs conditions de travail. Ils estiment que le gouvernement ne les écoute pas et qu'il ne prend pas en compte leurs intérêts. Ils ont donc décidé de bloquer tout le pays pour se faire entendre. Les chefs d'entreprises sont furieux et réclament des mesures pour mettre fin à la grève ou ils restructuront leur entreprise pour se passer de ces employés.",
+    "choices": [
+      {
+        "text": "Deployons l'ia pour améliorer les conditions de travail",
+        "next": "ai_oui"
+      },
+      {
+        "text": "Il faut améliorer les conditions de travail des employés de bureau",
+        "next": "improve_office_worker_condition"
+      },
+      {
+        "text": "Reprimer la grève, les grevistes ne dicteront pas leur loi",
+        "next": "repress_massive_strike_of_office_worker"
+      },
+      {
+        "text": "Ne rien faire, c'est aux entreprises de gérer leurs employés",
+        "next": "ignore_massive_strike_of_office_worker"
+      }
+    ]
+  },
+    "ignore_massive_strike_of_office_worker": {
+        "id": 18,
+        "type": "a",
+        "subject": "Grève massive des employés de bureau",
+        "text": "Le gouvernement a décidé d'ignorer la grève des employés de bureau. Les entreprises doivent gérer leurs employés et leurs revendications. Elles ont suffisament de moyens et de pouvoir pour gérer la situation.",
+        "stability": -0.1,
+        "need": 17
+    },
+    "improve_office_worker_condition": {
+        "id": 19,
+        "type": "a",
+        "subject": "Grève massive des employés de bureau",
+        "text": "Le gouvernement a décidé d'améliorer les conditions de travail des employés de bureau pour répondre à leurs revendications, arrêtant ainsi la grève. Est-ce que cela ne va pas encourager d'autres secteurs à faire de même ?",
+        "stability": 0.1,
+      "propaganda": -0.1,
+        "need": 17,
+        "randoms": [
+          "massive_strike_of_factory_worker",
+            "massive_transport_strike"
+        ]
+    },
+
+    "repress_massive_strike_of_office_worker": {
+        "id": 20,
+        "type": "a",
+        "subject": "Grève massive des employés de bureau",
+        "text": "Le gouvernement a décidé de réprimer la grève des employés de bureau. Les travailleurs ont été arrêtés et les syndicats interdits. Vous ne pouvez pas céder à toutes les revendications et vous ne pouvez pas laisser les travailleurs dicter leur loi.",
+        "propaganda": 0.1,
+        "stability": 0.1,
+        "liberty": -0.1,
+        "need": 17
+    },
+    "massive_strike_of_factory_worker": {
+        "id": 21,
+        "need": 2,
+        "type": "r",
+        "subject": "Grève massive des ouvriers d'usine",
+        "text": "Les ouvriers d'usine ont décidé de se mettre en grève pour protester sur leurs conditions de travail. Ils estiment que le gouvernement ne les écoute pas et qu'il ne prend pas en compte leurs intérêts. Ils ont donc décidé de bloquer tout le pays pour se faire entendre. Les chefs d'entreprises sont furieux et réclament des mesures pour mettre fin à la grève ou ils restructuront leur entreprise pour se passer de ces employés.",
+        "choices": [
+          {
+            "text": "Deployons l'ia pour les remplacer",
+            "next": "ai_oui"
+          },
+          {
+            "text": "Il faut améliorer les conditions de travail des ouvriers d'usine",
+            "next": "improve_factory_worker_condition"
+          },
+          {
+            "text": "Reprimer la grève, les grevistes ne dicteront pas leur loi",
+            "next": "repress_massive_strike_of_factory_worker"
+          },
+          {
+            "text": "Ne rien faire, c'est aux entreprises de gérer leurs employés",
+            "next": "ignore_massive_strike_of_factory_worker"
+          }
+        ]
+    },
+    "ignore_massive_strike_of_factory_worker": {
+        "id": 22,
+        "type": "a",
+        "subject": "Grève massive des ouvriers d'usine",
+        "text": "Le gouvernement a décidé d'ignorer la grève des ouvriers d'usine. Les entreprises doivent gérer leurs employés et leurs revendications. Elles ont suffisament de moyens et de pouvoir pour gérer la situation.",
+        "stability": -0.1,
+        "need": 21
+    },
+    "improve_factory_worker_condition": {
+        "id": 23,
+        "type": "a",
+        "subject": "Grève massive des ouvriers d'usine",
+        "text": "Le gouvernement a décidé d'améliorer les conditions de travail des ouvriers d'usine pour répondre à leurs revendications, arrêtant ainsi la grève.",
+        "stability": 0.1,
+        "propaganda": -0.1,
+        "need": 21
+    },
+    "repress_massive_strike_of_factory_worker": {
+        "id": 24,
+        "type": "a",
+        "subject": "Grève massive des ouvriers d'usine",
+        "text": "Le gouvernement a décidé de réprimer la grève des ouvriers d'usine. Les travailleurs ont été arrêtés et les syndicats interdits. Vous ne pouvez pas céder à toutes les revendications et vous ne pouvez pas laisser les travailleurs dicter leur loi.",
+        "propaganda": 0.1,
+        "stability": 0.1,
+        "liberty": -0.1,
+        "need": 21
+    },
+
+    "ai_oui": {
+        "id": 26,
+        "type": "a",
+        "subject": "Développement de l'intelligence artificielle",
+        "text": "Le développement de l'intelligence artificielle a été encouragé. Les citoyens ont désormais accès à une nouvelle technologie qui promet de révolutionner le monde.",
+        "randoms": [
+          "ai_is_a_tool_of_surveillance",
+          "ai_is_a_tool_of_war",
+          "ai_is_a_tool_of_manipulation",
+          "ai_is_a_threat",
+        "new_trend_ai",
+        "new_app_ai",
+          "ai_is_out_of_control",
+          "ai_is_unethical",
+          "ai_is_coming_too_fast",
+          "fear_of_ai",
+          "accident_of_auto_driving_car",
+          "data_leak_by_ai"
+        ]
+    },
+  "ai_is_a_threat": {
+    "id": 25,
+    "need": 26,
+    "type": "r",
+    "subject": "L'intelligence artificielle est une menace",
+    "text": "Les citoyens considèrent que l'intelligence artificielle est une menace pour la société. Ils craignent que cette technologie ne les remplace dans leur travail et ne les prive de leur liberté.",
+    "choices": [
+      {
+        "text": "Interdire l'intelligence artificielle",
+        "next": "ai_non"
+      },
+      {
+        "text": "Ne rien faire, c'est une opportunité pour le Zalistan",
+        "next": "ignore_ai_is_a_threat"
+      }
+    ]
+  },
+    "ignore_ai_is_a_threat": {
+        "id": 27,
+        "type": "a",
+        "subject": "L'intelligence artificielle est une menace",
+        "text": "Le gouvernement a décidé d'ignorer les craintes des citoyens. Vous considerez que l'intelligence artificielle est une opportunité pour le Zalistan.",
+        "propaganda": 0.1,
+        "need": 25
+    },
+    "ai_is_a_tool_of_control": {
+        "id": 28,
+      "need": 26,
+        "type": "r",
+        "subject": "L'intelligence artificielle est un outil de contrôle des gens",
+        "text": "Vos conseillers pensent que l'intelligence artificielle peut être un outil de contrôle des citoyens. Cela vous permettrait de surveiller leurs communications et leurs déplacements. Vous seriez en mesure de contrôler la population plus facilement et de réprimer toute dissidence.",
+        "choices": [
+        {
+            "text": "Autoriser l'intelligence artificielle, Vous voulez renforcer votre pouvoir",
+            "next": "ai_oui"
+        },
+        {
+            "text": "Nous avons des moyens plus efficaces pour contrôler la population",
+            "next": "ignore_ai_is_a_tool_of_control"
+        }
+        ]
+    },
+    "ignore_ai_is_a_tool_of_control": {
+        "id": 29,
+      "need": 28,
+        "type": "a",
+        "subject": "L'intelligence artificielle est un outil de contrôle des gens",
+        "text": "Le gouvernement a décidé d'ignorer l'avis de vos conseillers. Vous considerez que l'intelligence artificielle n'est pas un outil de contrôle des citoyens. Vous préférez utiliser d'autres moyens pour surveiller la population.",
+        "propaganda": -0.1,
+      "liberty": 0.1
+    },
+    "ai_is_a_tool_of_surveillance": {
+        "id": 30,
+      "need": 26,
+        "type": "r",
+        "subject": "L'intelligence artificielle est un outil de surveillance de masse",
+        "text": "Les citoyens se plaignent de la surveillance de masse exercée par le gouvernement. Ils réclament plus de respect de leur vie privée et de protection de leurs données.",
+        "choices": [
+        {
+            "text": "Ne rien faire, vous êtes le chef",
+            "next": "ignore_ai_is_a_tool_of_surveillance"
+        },
+        {
+            "text": "Réduire la surveillance, il est inutile de tout savoir",
+            "next": "reduce_ai_is_a_tool_of_surveillance"
+        },
+            {
+                "text": "Interdire l'intelligence artificielle",
+                "next": "ai_non"
+            }
+        ]
+    },
+    "ignore_ai_is_a_tool_of_surveillance": {
+        "id": 31,
+        "type": "a",
+        "subject": "L'intelligence artificielle est un outil de surveillance de masse",
+        "text": "Le gouvernement a décidé d'ignorer les plaintes de surveillance de masse. Vous êtes le chef, vous savez ce qui est bon pour le peuple.",
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 30
+    },
+    "reduce_ai_is_a_tool_of_surveillance": {
+        "id": 32,
+        "type": "a",
+        "subject": "L'intelligence artificielle est un outil de surveillance de masse",
+        "text": "Le gouvernement a décidé de réduire la surveillance de masse pour répondre aux demandes des citoyens. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
+        "liberty": 0.1,
+        "propaganda": -0.1,
+        "need": 30
+    },
+    "new_trend_ai": {
+        "id": 58,
+      "need": 26,
+        "type": "r",
+        "subject": "Nouvelle tendance",
+        "text": "L'intelligence artificielle est devenue une nouvelle tendance dans le pays. Les citoyens en parlent beaucoup et partagent leurs découvertes. Avez vous vu le dernier robot de Zalibaba ? Il est incroyable !",
+        "stability": 0.1
+    },
+    "new_app_ai": {
+        "id": 59,
+      "need": 26,
+        "type": "r",
+        "subject": "Nouvelle application de l'IA grand public",
+        "text": "Une nouvelle application de l'intelligence artificielle a été lancée : Zalgpt. Il s'agit d'un chatbot qui peut répondre à toutes vos questions. C'est un grand succès chez les citoyens qui y passent des heures à discuter avec lui.",
+        "stability": 0.1
+    },
+    "ai_is_a_tool_of_war": {
+        "id": 60,
+        "need": 26,
+        "type": "r",
+        "subject": "L'intelligence artificielle est un outil de guerre",
+        "text": "Les militaires se réjouissent de l'intelligence artificielle qui promet de révolutionner les opérations de guerre. Ils estiment que cette technologie leur permettra de gagner en efficacité et en précision.",
+        "stability": 0.1
+    },
+    "ai_is_a_tool_of_manipulation": {
+        "id": 61,
+        "need": 26,
+        "type": "r",
+        "subject": "L'intelligence artificielle est un outil de manipulation",
+        "text": "Les citoyens se plaignent de la manipulation exercée par l'intelligence artificielle. Ils craignent que cette technologie ne les influence dans leurs choix et ne les pousse à consommer des produits inutiles.",
+        "stability": -0.1,
+        "liberty": 0.1
+    },
+    "ai_is_out_of_control": {
+        "id": 62,
+      "need": 26,
+        "type": "r",
+        "subject": "L'intelligence artificielle est hors de contrôle",
+        "text": "Des rapports indiquent que l'intelligence artificielle est hors de contrôle. Les citoyens sont préoccupés par les conséquences de cette technologie qui pourrait les dépasser.",
+        "stability": -0.1
+    },
+    "ai_is_unethical": {
+        "id": 63,
+      "need": 26,
+        "type": "r",
+        "subject": "L'intelligence artificielle est éthiquement discutable",
+        "text": "Les scientifiques se posent des questions sur l'éthique de l'intelligence artificielle. Ils estiment que cette technologie soulève des problèmes moraux et qu'il est nécessaire de définir des règles pour son utilisation.",
+        "choices": [
+        {
+            "text": "Interdire l'intelligence artificielle",
+            "next": "ai_non"
+        },
+        {
+            "text": "Ne rien faire",
+            "next": "ignore_ai_is_unethical"
+        },
+          {
+            "text": "Reglementer partiellement l'intelligence artificielle",
+            "next": "regulate_ai"
+          }
+        ]
+    },
+    "ignore_ai_is_unethical": {
+        "id": 64,
+        "type": "a",
+        "subject": "L'intelligence artificielle est éthiquement discutable",
+        "text": "Le gouvernement a décidé d'ignorer les questions éthiques de l'intelligence artificielle. Vous considerez que les scientifiques exagèrent et que cette technologie est une opportunité pour le Zalistan.",
+        "propaganda": -0.1,
+        "need": 63
+    },
+    "regulate_ai": {
+        "id": 65,
+        "type": "a",
+        "subject": "L'intelligence artificielle est éthiquement discutable",
+        "text": "Le gouvernement a décidé de réglementer partiellement l'intelligence artificielle pour répondre aux questions éthiques des scientifiques. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
+        "liberty": 0.1,
+        "stability": 0.1,
+        "need": 63
+    },
+    "ai_is_coming_too_fast": {
+        "id": 66,
+        "type": "r",
+        "subject": "L'intelligence artificielle arrive trop vite",
+        "text": "Les entreprises se plaignent que l'intelligence artificielle arrive trop vite. Ils estiment que cette technologie évolue trop rapidement et qu'elles ne sont pas prêtes à l'accueillir.",
+      "choice": [
+        {
+          "text": "Ralentir le développement de l'intelligence artificielle",
+          "next": "slow_ai"
+        },
+        {
+          "text": "Ne rien faire",
+          "next": "ignore_ai_is_coming_too_fast"
+        }
+      ]
+    },
+    "ignore_ai_is_coming_too_fast": {
+        "id": 67,
+        "type": "a",
+        "subject": "L'intelligence artificielle arrive trop vite",
+        "text": "Le gouvernement a décidé d'ignorer les plaintes des entreprises. Vous considerez que l'intelligence artificielle est une opportunité pour le Zalistan et qu'il ne faut surtout pas la ralentir. Les entreprises devront s'adapter ou disparaître.",
+        "propaganda": -0.1,
+        "need": 66,
+      "randoms": [
+        "complaints_of_companies_ai"
+      ]
+    },
+    "slow_ai": {
+        "id": 68,
+        "type": "a",
+        "subject": "L'intelligence artificielle arrive trop vite",
+        "text": "Le gouvernement a décidé de ralentir le développement de l'intelligence artificielle pour répondre aux plaintes des entreprises. Cela ne sert pas de chercher à tout prix à être à la pointe de la technologie si cela doit mettre en danger l'économie du pays.",
+        "liberty": 0.1,
+        "stability": 0.1,
+        "need": 66,
+        "randoms": [
+          "complaints_of_scientists_ai"
+          ]
+    },
+    "fear_of_ai": {
+        "id": 69,
+        "type": "r",
+        "subject": "Peur de l'intelligence artificielle",
+        "text": "Les citoyens ont peur de l'intelligence artificielle. Ils craignent que cette technologie ne les remplace dans leur travail et ne les prive de leur liberté.",
+        "stability": -0.1
+    },
+    "accident_of_auto_driving_car": {
+        "id": 70,
+        "type": "r",
+        "subject": "Accident de voiture autonome",
+        "text": "Un accident de voiture autonome a eu lieu dans le pays. Les citoyens sont choqués par cette nouvelle technologie qui a causé la mort d'un passant. Ils réclament l'interdiction des voitures autonomes.",
+        "choices": [
+        {
+            "text": "Interdire les voitures autonomes",
+            "next": "ban_auto_driving_car"
+        },
+        {
+            "text": "Ne rien faire",
+            "next": "ignore_accident_of_auto_driving_car"
+        },
+          {
+            "text" : "Interdire l'intelligence artificielle, si elle est capable de tuer des gens",
+            "next": "ai_non"
+          }
+        ]
+    },
+    "ban_auto_driving_car": {
+        "id": 71,
+        "type": "a",
+        "subject": "Accident de voiture autonome",
+        "text": "Le gouvernement a décidé d'interdire les voitures autonomes. Les citoyens sont divisé face a cette décision. certains la trouvent justifiée, d'autre excessive.",
+        "propaganda": 0.1,
+        "liberty": -0.1,
+        "need": 70
+    },
+    "ignore_accident_of_auto_driving_car": {
+        "id": 72,
+        "type": "a",
+        "subject": "Accident de voiture autonome",
+        "text": "Le gouvernement a décidé d'ignorer l'accident de voiture autonome. Vous considerez que c'est arrivé une fois et que cela ne se reproduira pas. Les citoyens doivent apprendre à vivre avec cette nouvelle technologie.",
+        "propaganda": -0.1,
+        "liberty": 0.1,
+      "stability": -0.1,
+        "need": 70
+    },
+    "data_leak_by_ai": {
+        "id": 73,
+        "type": "r",
+        "subject": "Fuite de données par l'intelligence artificielle",
+        "text": "Une fuite de données a eu lieu dans le pays. Les citoyens sont préoccupés par la protection de leurs données personnelles et réclament plus de transparence de la part des entreprises.",
+        "choices": [
+        {
+            "text": "Ne rien faire, ce n'est pas si grave",
+            "next": "ignore_data_leak_by_ai"
+        },
+        {
+            "text": "Renforcer la protection des données, c'est une priorité",
+            "next": "protect_data"
+        }
+        ]
+    },
+    "ignore_data_leak_by_ai": {
+        "id": 74,
+        "type": "a",
+        "subject": "Fuite de données par l'intelligence artificielle",
+        "text": "Le gouvernement a décidé d'ignorer la fuite de données. Vous considerez que les citoyens exagèrent et que les entreprises sont suffisament responsables pour protéger leurs données.",
+        "propaganda": 0.1,
+        "liberty": -0.1,
+      "stability": -0.1,
+        "need": 73
+    },
+    "protect_data": {
+        "id": 75,
+        "type": "a",
+        "subject": "Fuite de données par l'intelligence artificielle",
+        "text": "Le gouvernement a décidé de renforcer la protection des données pour répondre aux demandes des citoyens. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
+        "stability": 0.1,
+        "need": 73
+    },
+    "complaints_of_companies_ai": {
+        "id": 76,
+      "need": 67,
+        "type": "r",
+        "subject": "Plaintes des entreprises",
+        "text": "Afin de montrer leur mécontentement, les entreprises ont décidé de se mettre en grève. Elles estiment que le gouvernement ne les écoute pas et qu'il ne prend pas en compte leurs intérêts. Elles ont donc completement gelé l'activité du pays durant quelques jours.",
+        "stability": -0.1,
+        "liberty": 0.1,
+        "propaganda": -0.1
+    },
+    "complaints_of_scientists_ai": {
+        "id": 77,
+      "need": 68,
+        "type": "r",
+        "subject": "Plaintes des scientifiques",
+        "text": "Les scientifiques se plaignent des restriction qu'on leur applique pour la recherche sur l'intelligence artificielle. Ils estiment que le gouvernement ne les écoute pas et qu'il ne prend pas en compte leurs intérêts. Il est pour eux impensable de ralentir la science pour que les entreprises puissent suivre, c'est à elles de s'adapter.",
+        "stability": -0.1,
+        "liberty": 0.1,
+        "propaganda": -0.1
+    },
+
+
+
   "smartphone": {
-    "id": 60,
+    "id": 78,
     "type": "m",
     "subject": "Introduction du smartphone dans le pays",
     "text": "Vos espions aux Etats-Unis vous font part d'une nouvelle invention qui fait un grand succès le smartphone. Commercialisé par Apple et Steve Jobs, ces appareils permettent non seulement de téléphoner mais aussi de surfer sur internet, de prendre des photos et de jouer à des jeux. Vous devez décider si vous souhaitez voir apparaître ces appareils au Zalistan.",
@@ -69,24 +719,166 @@
       }
     ]
   },
+    "smartphone_non": {
+        "id": 79,
+      "need": 78,
+      "removes": 87,
+        "type": "a",
+        "subject": "Introduction du smartphone dans le pays",
+        "text": "Les smartphones ont été interdits. Les citoyens n'ont pas accès à ce nouvel outil de communication et de divertissement. Un téléphone sert à téléphoner, point final.",
+        "randoms": [
+        "conselor_thinks_smartphone_is_a_tool_to_control_people",
+          "people_are_clamoring_for_smartphone",
+          "people_are_closed_to_each_other",
+          "black_market_of_smartphone"
+        ]
+    },
+    "black_market_of_smartphone": {
+        "id": 80,
+      "need": 79,
+        "type": "r",
+        "subject": "Marché noir des smartphones",
+        "text": "Un marché noir de smartphones s'est développé dans le pays. Les citoyens s'arrachent ces appareils interdits à prix d'or. Vous vous demandez si vous devez réprimer ce trafic ou le laisser prospérer.",
+        "choices": [
+          {
+            "text": "Réprimer le marché noir",
+            "next": "repress_black_market_of_smartphone"
+          },
+          {
+            "text": "Laisser prospérer le marché noir",
+            "next": "let_black_market_of_smartphone"
+          },
+            {
+                "text": "Autoriser les smartphones",
+                "next": "smartphone_oui"
+            }
+        ]
+    },
+    "repress_black_market_of_smartphone": {
+        "id": 81,
+        "type": "a",
+        "subject": "Marché noir des smartphones",
+        "text": "Le gouvernement a décidé de réprimer le marché noir des smartphones. Les citoyens sont furieux de cette décision. Ils estiment que vous les privez d'un outil indispensable à leur vie quotidienne.",
+        "stability": -0.1,
+        "liberty": -0.1,
+        "need": 80
+    },
+    "let_black_market_of_smartphone": {
+        "id": 82,
+        "type": "a",
+        "subject": "Marché noir des smartphones",
+        "text": "Le gouvernement a décidé de laisser prospérer le marché noir des smartphones. Les citoyens sont ravis de cette décision. Ils peuvent désormais accéder à ces appareils tant convoités. Ils restent une minorité de la population donc vous n'avez pas à vous en soucier.",
+        "stability": -0.1,
+        "liberty": 0.1,
+      "propaganda": -0.1,
+        "need": 80
+    },
+    "people_are_closed_to_each_other": {
+        "id": 83,
+      "need": 79,
+        "type": "r",
+        "subject": "Les citoyens sont plus proches les uns des autres",
+        "text": "Les citoyens sont plus proches les uns des autres depuis l'interdiction des smartphones. Ils passent plus de temps ensemble, discutent davantage et partagent des moments de qualité. Cependant il est plus difficile pour vous de contrôler les informations qui circulent.",
+        "stability": 0.1,
+      "propaganda": -0.1
+    },
+  "people_are_clamoring_for_smartphone": {
+    "id":84,
+    "need": 79,
+    "type": "r",
+    "subject": "Les citoyens réclament des smartphones",
+    "text": "Les citoyens réclament des smartphones. Ils sont fascinés par ces nouveaux appareils tant plébiscités à l'étranger et veulent en posséder un à tout prix. Vous vous demandez si vous devez écouter leurs demandes ou les ignorer.",
+    "choices": [
+      {
+        "text": "Leur donner des smartphones",
+        "next": "smartphone_oui"
+      },
+      {
+        "text": "Ils ont reussi sans, ils peuvent continuer sans",
+        "next": "ignore_people_are_clamoring_for_smartphone"
+      }
+    ]
+  },
+    "ignore_people_are_clamoring_for_smartphone": {
+        "id": 85,
+        "type": "a",
+        "subject": "Les citoyens réclament des smartphones",
+        "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils ont réussi sans smartphones jusqu'à présent, ils peuvent continuer sans. Vous considérez que les gens doivent apprendre à se passer de ces gadgets inutiles.",
+        "stability": -0.1,
+        "need": 84
+    },
+    "conselor_thinks_smartphone_is_a_tool_to_control_people": {
+        "id": 86,
+      "need": 79,
+        "type": "r",
+        "subject": "Les smartphones sont un outil de contrôle des gens",
+        "text": "Vos conseillers pensent que les smartphones peuvent être un outil de contrôle des citoyens. Cela vous permettrait de surveiller leurs communications et leurs déplacements. Vous seriez en mesure de contrôler la population plus facilement et de réprimer toute dissidence.",
+        "choices": [
+          {
+            "text": "Autoriser les smartphones, Vous voulez renforcer votre pouvoir",
+            "next": "smartphone_oui"
+          },
+          {
+            "text": "Nous avons des moyens plus efficaces pour contrôler la population",
+            "next": "ignore_conselor_thinks_smartphone_is_a_tool_to_control_people"
+          }
+        ]
+    },
+
     "smartphone_oui": {
-        "id": 61,
+        "id": 87,
+        "need": 78,
+      "removes": 79,
         "type": "a",
         "subject": "Introduction du smartphone dans le pays",
         "text": "Les smartphones ont été encouragés. Les citoyens ont désormais accès à un nouvel outil de communication et de divertissement.",
         "randoms": [
-        "people_are_happy",
         "new_trend",
         "new_app",
         "new_social_network",
         "complaints_of_censorship",
-        "complaints_of_mass_surveillance",
+        "complaints_of_mass_surveillance", 
           "people_are_dependant_on_smartphone",
           "kids_are_addicted_to_smartphone"
         ]
     },
-  "complaint_of_censorship": {
-    "id": 62,
+  "new_trend": {
+    "id": 88,
+    "need": 87,
+    "type": "r",
+    "subject": "Nouvelle tendance",
+    "text": "Les smartphones sont devenus une nouvelle tendance dans le pays. Les citoyens en parlent beaucoup et partagent leurs découvertes. Avez vous obtenu le dernier modèle du Zlaphone ? Il est incroyable !",
+    "stability": 0.1
+  },
+  "people_are_dependant_on_smartphone": {
+    "id": 89,
+    "need": 87,
+    "type": "r",
+    "subject": "Dépendance des citoyens aux smartphones",
+    "text": "Les citoyens sont devenus dépendants des smartphones. Ils passent des heures à consulter leurs écrans, à envoyer des messages et à jouer à des jeux. Vous vous demandez si cette dépendance n'est pas néfaste pour la société.",
+    "choices": [
+      {
+        "text": "Interdire les smartphones",
+        "next": "smartphone_non"
+      },
+      {
+        "text": "Ne rien faire",
+        "next": "ignore_people_are_dependant_on_smartphone"
+      }
+    ]
+  },
+  
+    "ignore_people_are_dependant_on_smartphone": {
+        "id": 90,
+        "type": "a",
+        "subject": "Dépendance des citoyens aux smartphones",
+        "text": "Le gouvernement a décidé d'ignorer la dépendance des citoyens aux smartphones. Vous considerez que les gens sont suffisament responsables pour savoir ce qui est bon pour eux.",
+        "liberty": 0.1,
+        "need": 89
+    },
+  "complaints_of_censorship": {
+    "id": 91,
+    "need": 87,
     "type": "r",
     "subject": "Plaintes de censure",
     "text": "Les citoyens se plaignent de la censure exercée par le gouvernement. Ils réclament plus de liberté d'expression et de démocratie.",
@@ -104,25 +896,26 @@
     ]
   },
     "ignore_censorship": {
-        "id": 63,
+        "id": 92,
         "type": "a",
         "subject": "Plaintes de censure",
         "text": "Le gouvernement a décidé d'ignorer les plaintes de censure. Vous êtes le chef, vous savez ce qui est bon pour le peuple.",
         "propaganda": 0.1,
         "liberty": -0.1,
-        "need": 62
+        "need": 91
     },
     "soften_censorship": {
-        "id": 64,
+        "id": 93,
         "type": "a",
         "subject": "Plaintes de censure",
         "text": "Le gouvernement a décidé d'assouplir la censure pour répondre aux demandes des citoyens. Cette décision a renforcé la liberté d'expression.",
         "liberty": 0.1,
         "propaganda": -0.1,
-        "need": 62
+        "need": 91
     },
-    "complaint_of_mass_surveillance": {
-        "id": 65,
+    "complaints_of_mass_surveillance": {
+        "id": 94,
+      "need": 87,
         "type": "r",
         "subject": "Plaintes de surveillance de masse",
         "text": "Les citoyens se plaignent de la surveillance de masse exercée par le gouvernement. Ils réclament plus de respect de leur vie privée et de protection de leurs données.",
@@ -138,27 +931,28 @@
         ]
     },
     "ignore_mass_surveillance": {
-        "id": 66,
+        "id": 95,
         "type": "a",
         "subject": "Plaintes de surveillance de masse",
         "text": "Le gouvernement a décidé d'ignorer les plaintes de surveillance de masse. Vous êtes le chef, vous savez ce qui est bon pour le peuple.",
         "propaganda": 0.1,
         "liberty": -0.1,
-        "need": 65
+        "need": 94
     },
     "reduce_mass_surveillance": {
-        "id": 67,
+        "id": 96,
         "type": "a",
         "subject": "Plaintes de surveillance de masse",
         "text": "Le gouvernement a décidé de réduire la surveillance de masse pour répondre aux demandes des citoyens. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
         "liberty": 0.1,
         "stability": 0.1,
-        "need": 65
+        "need": 94
     },
 
 
   "new_social_network": {
-    "id": 62,
+    "id": 97,
+    "need": 87,
     "type": "r",
     "subject": "Nouvelle application fait fureur chez les jeunes",
     "text": "Une nouvelle application a été lancée sur les smartphones, Zalchat. Il s'agit d'une application où on peut envoyer des photos et les messages sont éphémères. C'est un grand succès chez les jeunes qui y passent des heures à jouer avec les différents filtres et à discuter avec leurs amis.",
@@ -170,7 +964,8 @@
     ]
   },
     "harassment_on_zalchat": {
-        "id": 63,
+        "id": 98,
+      "need": 97,
         "type": "r",
         "subject": "Harcèlement sur Zalchat",
         "text": "Des rapports indiquent une augmentation du harcèlement sur Zalchat. Les citoyens sont préoccupés par l'impact de cette application sur la société.",
@@ -186,26 +981,28 @@
         ]
     },
     "ban_zalchat": {
-        "id": 64,
+        "id": 99,
+      "removes": 97,
         "type": "a",
         "subject": "Harcèlement sur Zalchat",
         "text": "Le gouvernement a décidé d'interdire Zalchat. Les citoyens sont divisé face a cette décision. certains la trouvent justifiée, d'autre excessive.",
         "stability": -0.1,
         "propaganda": 0.1,
         "liberty": -0.1,
-        "need": 63
+        "need": 98
     },
     "ignore_harassment_on_zalchat": {
-        "id": 65,
+        "id": 100,
         "type": "a",
         "subject": "Harcèlement sur Zalchat",
         "text": "Le gouvernement a décidé d'ignorer le harcèlement sur Zalchat. Vous considerez que ca reste une minorité et que les gens finiront par s'en lasser.",
         "propaganda": -0.1,
         "liberty": 0.1,
-        "need": 63
+        "need": 98
     },
     "fake_news_on_zalchat": {
-        "id": 66,
+        "id": 101,
+      "need": 97,
         "type": "r",
         "subject": "Fake news sur Zalchat",
         "text": "Des rapports indiquent une augmentation des fake news sur Zalchat. Les citoyens ont de plus en plus de difficulté de déméler le vrai du faux. Ils perdent peu a peu confiance aux informations données par le gouvernement.",
@@ -221,7 +1018,8 @@
         ]
     },
   "new_app": {
-    "id": 67,
+    "id": 102,
+    "need": 87,
     "type": "r",
     "subject": "Une Nouvelle application fait fureur chez les jeunes",
     "text": "Une nouvelle application a été lancée sur les smartphones : Friandises Eclatante. Il s'agit d'un jeu de puzzle où les joueurs doivent aligner des bonbons pour les faire disparaître. C'est un grand succès chez l'ensemble des citoyens qui y passent des heures à jouer.",
@@ -229,7 +1027,7 @@
   },
 
   "vod" : {
-  "id": 70,
+  "id": 103,
     "type": "m",
     "subject": "Développement des plateformes de vidéos à la demande",
     "text": "Vos meilleurs espions vous informent d'une nouvelle tendance dans les pays occidentaux : les plateformes de vidéos à la demande. Les citoyens ainsi que vos espions sont captivé par ce nouveau moyen de consommer des films et des séries. Ils n'arrêtent pas de mentionner un certain Netflix en disant que ca deviendra le futur du cinema. Vous devez décider si vous souhaiter voir apparaître ces plateformes au Zalistan.",
@@ -245,23 +1043,25 @@
     ]
 },
   "ignore_fake_news_on_zalchat": {
-    "id": 67,
+    "id": 104,
     "type": "a",
     "subject": "Fake news sur Zalchat",
     "text": "Le gouvernement a décidé d'ignorer les fake news sur Zalchat. Vous considerez que vos citoyens vous font suffisament confiance pour qu'ils vous croient.",
     "propaganda": -0.1,
     "liberty": 0.1,
-    "need": 66
+    "need": 101
   },
   
     "vod_oui": {
-        "id": 71,
+        "id": 105,
+        "need": 103,
+      "removes": 131,
         "type": "a",
         "subject": "Développement des plateformes de vidéos à la demande",
         "text": "Les plateformes de vidéos à la demande ont été encouragées. Les citoyens ont désormais accès à un nouveau moyen de consommer des films et des séries.",
         "randoms": [
         "people_are_happy",
-        "new_trend",
+        "new_trend_vod",
         "new_cinema",
         "new_series",
         "new_documentary",
@@ -272,43 +1072,57 @@
 
         ]
     },
+  "ignore_conselor_thinks_smartphone_is_a_tool_to_control_people": {
+    "id": 106,
+    "type": "a",
+    "subject": "Les smartphones sont un outil de contrôle des gens",
+    "text": "Le gouvernement a décidé d'ignorer l'avis de vos conseillers. Vous considérez que les smartphones ne sont pas un outil de contrôle des citoyens. Vous préférez utiliser d'autres moyens pour surveiller la population.",
+    "propaganda": -0.1,
+    "need": 86
+  },
     "people_are_happy": {
-        "id": 72,
+        "id": 107,
         "type": "r",
         "subject": "Evaluation de la situation actuelle du pays",
         "text": "Les citoyens sont ravis de l'arrivée des plateformes de vidéos à la demande. Ils apprécient la diversité des contenus proposés et la liberté de regarder ce qu'ils veulent, quand ils veulent.",
         "stability": 0.1,
-        "propaganda": 0.1
+        "propaganda": 0.1,
+      "need": 105
     },
-    "new_trend": {
-        "id": 73,
+    "new_trend_vod": {
+        "id": 108,
+      "need": 105,
         "type": "r",
         "subject": "Nouvelle tendance",
         "text": "Les plateformes de vidéos à la demande sont devenues une nouvelle tendance dans le pays. Les citoyens en parlent beaucoup et partagent leurs découvertes. Avez vous vu la dernière serie de Zatflix ? Stranger Zlings ?"
     },
     "new_cinema": {
-        "id": 74,
+        "id": 109,
+      "need": 105,
         "type": "r",
         "subject": "Nouveau cinéma",
         "text": "Les plateformes de vidéos à la demande ont permis l'émergence d'un nouveau cinéma. Les réalisateurs ont plus de liberté pour créer des films originaux et innovants.",
         "liberty": 0.1
     },
     "new_series": {
-        "id": 75,
+        "id": 110,
+        "need": 105,
         "type": "r",
         "subject": "Nouvelles séries",
         "text": "Les plateformes de vidéos à la demande ont permis l'émergence de nouvelles séries. Les citoyens sont captivés par ces nouvelles histoires et attendent avec impatience la sortie des prochains épisodes.",
       "liberty": 0.1
     },
     "new_documentary": {
-        "id": 76,
+        "id": 111,
+        "need": 105,
         "type": "r",
         "subject": "Nouveaux documentaires",
         "text": "Les plateformes de vidéos à la demande ont permis l'émergence de nouveaux documentaires. Les citoyens sont fascinés par ces nouvelles découvertes et apprécient la diversité des sujets proposés.",
         "propaganda": 0.1
     },
     "complaints_of_cinema_owners": {
-        "id": 77,
+        "id": 112,
+      "need": 105,
         "type": "r",
         "subject": "Plaintes des propriétaires de cinémas",
         "text": "Les propriétaires de cinémas se plaignent de la concurrence des plateformes de vidéos à la demande. Ils craignent de perdre des spectateurs et de devoir fermer leurs salles.",
@@ -328,23 +1142,24 @@
         ]
     },
     "help_cinema_owners": {
-        "id": 78,
+        "id": 113,
         "type": "a",
         "subject": "Plaintes des propriétaires de cinémas",
         "text": "Le gouvernement a décidé d'aider les propriétaires de cinémas en leur accordant des subventions. Cette décision a renforcé l'économie du pays.",
         "propaganda": 0.1,
-        "need": 77
+        "need": 112
     },
     "ignore_cinema_owners": {
-        "id": 79,
+        "id": 114,
         "type": "a",
         "subject": "Plaintes des propriétaires de cinémas",
         "text": "Le gouvernement a décidé d'ignorer les plaintes des propriétaires de cinémas. Ils doivent s'adapter à la concurrence des plateformes de vidéos à la demande.",
         "propaganda": -0.1,
-        "need": 77
+        "need": 112
     },
     "complaints_of_tv_channels": {
-        "id": 80,
+        "id": 115,
+        "need": 105,
         "type": "r",
         "subject": "Plaintes des chaînes de télévision",
         "text": "Les chaînes de télévision se plaignent de la concurrence des plateformes de vidéos à la demande. Elles craignent de perdre des téléspectateurs et de devoir fermer leurs antennes.",
@@ -364,23 +1179,24 @@
         ]
     },
     "help_tv_channels": {
-        "id": 81,
+        "id": 116,
         "type": "a",
         "subject": "Plaintes des chaînes de télévision",
         "text": "Le gouvernement a décidé d'aider les chaînes de télévision en leur accordant des subventions. Cette décision a renforcé l'économie du pays.",
         "propaganda": 0.1,
-        "need": 80
+        "need": 115
     },
     "ignore_tv_channels": {
-        "id": 82,
+        "id": 117,
         "type": "a",
         "subject": "Plaintes des chaînes de télévision",
         "text": "Le gouvernement a décidé d'ignorer les plaintes des chaînes de télévision. Elles doivent s'adapter à la concurrence des plateformes de vidéos à la demande.",
         "propaganda": -0.1,
-        "need": 80
+        "need": 115
     },
     "protests_of_scriptwriters": {
-        "id": 83,
+        "id": 118,
+        "need": 105,
         "type": "r",
         "subject": "Protestations des scénaristes",
         "text": "Les scénaristes se plaignent des conditions de travail imposées par les plateformes de vidéos à la demande. Ils réclament de meilleures rémunérations et une meilleure protection sociale.",
@@ -400,23 +1216,24 @@
         ]
     },
     "help_scriptwriters": {
-        "id": 84,
+        "id": 119,
         "type": "a",
         "subject": "Protestations des scénaristes",
         "text": "Le gouvernement a décidé d'écouter les scénaristes en reglementant la profession pour forcer les studios à accorder de meilleures rémunérations et une meilleure protection sociale",
         "propaganda": 0.1,
-        "need": 83
+        "need": 118
     },
     "ignore_scriptwriters": {
-        "id": 85,
+        "id": 120,
         "type": "a",
         "subject": "Protestations des scénaristes",
         "text": "Le gouvernement a décidé d'ignorer les protestations des scénaristes. Ils doivent s'adapter aux conditions de travail imposées par les plateformes de vidéos à la demande. Les protestations se sont amplifiés avant s'être calmées par elles-mêmes.",
         "stability": -0.1,
-        "need": 83
+        "need": 118
     },
     "lot_of_american_series": {
-        "id": 86,
+        "id": 121,
+        "need": 105,
         "type": "r",
         "subject": "Omniprésence des séries américaines",
         "text": "Les plateformes de vidéos à la demande proposent de nombreuses séries américaines. Les citoyens sont captivés par ces nouvelles histoires. Vous vous demandez si cela ne risque pas de menacer la culture nationale.",
@@ -434,47 +1251,47 @@
             "next": "ban_foreign_series"
           },
           {
-            "text" : "Interdire les plateformes de VOD"
+            "text" : "Interdire les plateformes de VOD",
+            "next": "vod_non"
           }
         ]
     },
     "promote_national_culture": {
-        "id": 87,
+        "id": 122,
         "type": "a",
         "subject": "Omniprésence des séries américaines",
         "text": "Le gouvernement a décidé de promouvoir la culture nationale en encourageant la production de séries locales. Cette décision a renforcé l'identité nationale.",
         "propaganda": 0.1,
-        "need": 86
+        "need": 121
     },
     "ignore_lot_of_american_series": {
-        "id": 88,
+        "id": 123,
         "type": "a",
         "subject": "Omniprésence des séries américaines",
         "text": "Le gouvernement a décidé d'ignorer l'omniprésence des séries américaines. Les citoyens continuent de regarder des séries étrangères sans contrôle.",
         "propaganda": -0.1,
       "liberty": 0.1,
-        "need": 86,
+        "need": 121,
       "randoms": [
         "critics_of_the_government",
         "manifestations_for_democracy"
       ]
     },
     "ban_foreign_series": {
-        "id": 89,
+        "id":   124,
         "type": "a",
         "subject": "Omniprésence des séries étrangères",
         "text": "Le gouvernement a décidé d'interdire les séries étrangères. Les citoyens n'ont plus accès aux séries américaines. Les citoyens sont furieux et se demandent si vous n'avez pas perdu la tête.",
         "stability": -0.1,
         "liberty": -0.1,
-        "need": 86
+        "need": 121
     },
   "critics_of_the_government": {
-    "id": 90,
+    "id": 125,
+    "need": 123,
     "type": "r",
     "subject": "Critiques du gouvernement",
     "text": "Les citoyens critiquent le gouvernement pour son manque de vision et son autoritarisme. Ils réclament plus de liberté et de démocratie.",
-    "stability": -0.1,
-    "liberty": 0.1,
     "choices": [
       {
         "text": "Réprimer les critiques",
@@ -487,30 +1304,30 @@
     ]
   },
     "repress_critics": {
-        "id": 91,
+        "id": 126,
         "type": "a",
         "subject": "Critiques du gouvernement",
         "text": "Le gouvernement a décidé de réprimer les critiques en arrêtant les opposants et en censurant les médias. Cette décision a renforcé la sécurité du pays.",
         "stability": -0.1,
         "propaganda": 0.1,
         "liberty": -0.1,
-        "need": 90
+        "need": 125
     },
     "listen_critics": {
-        "id": 92,
+        "id": 127,
         "type": "a",
         "subject": "Critiques du gouvernement",
         "text": "Le gouvernement a décidé d'écouter les critiques et de dialoguer avec les opposants. Cette décision a renforcé la démocratie du pays.",
         "liberty": 0.1,
       "propaganda": -0.1,
-        "need": 90
+        "need": 125
     },
     "manifestations_for_democracy": {
-        "id": 93,
+        "id": 128,
+        "need": 123,
         "type": "r",
         "subject": "Manifestations pour la démocratie",
         "text": "Des manifestations pour la démocratie ont éclaté dans le pays. Les citoyens réclament plus de liberté et de démocratie. Vous devez décider comment réagir face à ces revendications.",
-        "stability": -0.1,
         "choices": [
             {
                 "text": "Réprimer les manifestations",
@@ -523,27 +1340,29 @@
         ]
     },
     "repress_manifestations": {
-        "id": 94,
+        "id": 129,
         "type": "a",
         "subject": "Manifestations pour la démocratie",
         "text": "Le gouvernement a décidé de réprimer les manifestations pour la démocratie en arrêtant les manifestants et en censurant les médias.",
         "stability": -0.1,
         "propaganda": 0.1,
         "liberty": -0.1,
-        "need": 93
+        "need": 128
     },
     "listen_manifestations": {
-        "id": 95,
+        "id": 130,
         "type": "a",
         "subject": "Manifestations pour la démocratie",
         "text": "Le gouvernement a décidé d'écouter les manifestants et de dialoguer avec eux. Cette décision a renforcé la démocratie du pays.",
         "liberty": 0.1,
         "propaganda": -0.1,
       "stability": -0.1,
-        "need": 93
+        "need": 128
     },
     "vod_non": {
-        "id": 96,
+        "id": 131,
+        "need": 103,
+      "removes": 105,
         "type": "a",
         "subject": "Développement des plateformes de vidéos à la demande",
         "text": "Les plateformes de vidéos à la demande ont été interdites. Les citoyens n'ont plus accès à ce nouveau moyen de consommer des films et des séries.",
@@ -559,7 +1378,8 @@
         ]
     },
     "people_are_bored": {
-        "id": 97,
+        "id": 132,
+        "need": 131,
         "type": "r",
         "subject": "Ennui des citoyens",
         "text": "Les citoyens s'ennuient depuis l'interdiction des plateformes de vidéos à la demande. Ils se plaignent du manque de divertissement et réclament des alternatives.",
@@ -575,23 +1395,25 @@
         ]
     },
     "ignore_people_are_bored": {
-        "id": 98,
+        "id": 133,
         "type": "a",
         "subject": "Ennui des citoyens",
         "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils trouveront bien quelque chose à faire.",
         "stability": -0.1,
         "propaganda": -0.1,
-        "need": 97
+        "need": 132
     },
     "the_nationals_cinema_is_flourishing": {
-        "id": 99,
+        "id": 134,
+        "need": 131,
         "type": "r",
         "subject": "Floraison du cinéma national",
         "text": "Depuis l'interdiction des plateformes de vidéos à la demande, le cinéma national a connu un essor. Les réalisateurs locaux ont plus de visibilité et les citoyens redécouvrent le cinéma national.",
         "propaganda": 0.1
     },
     "reproduction_of_foreign_movies": {
-        "id": 100,
+        "id": 135,
+        "need": 131,
         "type": "r",
         "subject": "Reproduction de films étrangers",
         "text": "En allant au cinéma, vous constatez que le film ressemble étrangement à un des film populaire décris par vos espions. Dans film d'action \"Les Chevaliers de la Galaxie : La Quête de l'Éclat Cosmique\", vous suivez les aventures de Luke Startracer, un jeune fermier qui découvre qu'il est l'élu destiné à sauver la galaxie. Il est approché par Obirin Kesnos, un vieux sage qui lui révèle qu'il est le dernier des Chevaliers de la Galaxie, une ancienne confrérie de guerriers chargée de protéger l'Éclat Cosmique, une mystérieuse relique aux pouvoirs illimités. Ensemble, ils partent à la recherche de l'Éclat Cosmique pour empêcher le Seigneur des Ombres Ecarlates, Ténébrion, de s'en emparer et de plonger la galaxie dans les ténèbres.",
@@ -615,34 +1437,35 @@
             ]
     },
     "congratulate_director_star_wars": {
-        "id": 101,
+        "id": 136,
         "type": "a",
         "subject": "Reproduction de films étrangers",
         "text": "Vous avez décidé de féliciter le réalisateur pour son film exceptionnel. Les citoyens s'enpressent de voir le film que vous plébiscitez tant.",
         "liberty": 0.1,
       "propaganda": 0.1,
-        "need": 100
+        "need": 135
     },
     "condemn_director_star_wars": {
-        "id": 102,
+        "id": 137,
         "type": "a",
         "subject": "Reproduction de films étrangers",
         "text": "Vous avez décidé de condamner le réalisateur pour plagiat d'un film étranger. Les citoyens sont choqués par votre décision et se demandent si vous n'avez pas perdu la tête de condamner un film si grandiose.",
         "stability": -0.1,
         "liberty": -0.1,
-        "need": 100
+        "need": 135
     },
     "ignore_reproduction_of_foreign_movies": {
-        "id": 103,
+        "id": 138,
         "type": "a",
         "subject": "Reproduction de films étrangers",
         "text": "Le gouvernement a décidé d'ignorer la reproduction de films étrangers. Vous considerez que ca reste une minorité et que ce n'est pas à vous de trancher sur la qualité des films.",
         "propaganda": -0.1,
         "liberty": 0.1,
-        "need": 100
+        "need": 135
     },
     "circulation_of_foreign_movies_illegally": {
-        "id": 101,
+        "id": 139,
+        "need": 131,
         "type": "r",
         "subject": "Circulation de films étrangers illégalement",
         "text": "Des rapports indiquent que des films étrangers circulent illégalement dans le pays. Les citoyens contournent l'interdiction des plateformes de vidéos à la demande en se procurant des films étrangers par d'autres moyens.",
@@ -658,37 +1481,40 @@
                 "next": "ignore_piracy"
             },
           {
-            "text": "Autoriser les plateformes de VOD"
+            "text": "Autoriser les plateformes de VOD",
+            "next": "vod_oui"
           }
         ]
     },
     "fight_piracy": {
-        "id": 102,
+        "id": 140,
         "type": "a",
         "subject": "Circulation de films étrangers illégalement",
         "text": "Le gouvernement a décidé de renforcer la lutte contre la piraterie en arrêtant les contrevenants et en bloquant les sites de téléchargement illégaux. Vous decidez de lancer une campagne de sensibilisation avec le slogan suivant : \"Voler une voiure ? JAMAIS ! Voler un sac ? JAMAIS ! Voler une télé ? JAMAIS ! Le piratage c'est du VOL ! Le piratage est PUNI !\"",
         "propaganda": 0.1,
         "liberty": -0.1,
-        "need": 101
+        "need": 139
     },
     "ignore_piracy": {
-        "id": 103,
+        "id": 141,
         "type": "a",
         "subject": "Circulation de films étrangers illégalement",
         "text": "Le gouvernement a décidé d'ignorer la circulation de films étrangers illégalement. Vous considerez que ca reste une minorité et qu'ils finiront tous par avoir des virus sur leurs ordinateurs.",
         "propaganda": -0.1,
         "liberty": 0.1,
-        "need": 101
+        "need": 139
     },
     "people_love_the_last_tv_show": {
-        "id": 104,
+        "id": 142,
+        "need": 131,
         "type": "r",
         "subject": "Engouement pour la dernière série",
         "text": "Les citoyens sont captivés par la dernière série à succès. Tous vos cannaux d'écoute sont submergés par la mention d'une personne appelé \"la voix\".",
         "propaganda": 0.1
     },
     "complaints_of_people_about_watching_the_same_thing_everyday": {
-        "id": 105,
+        "id": 143,
+        "need": 131,
         "type": "r",
         "subject": "Plaintes des citoyens",
         "text": "Les citoyens se plaignent de devoir regarder la même chose tous les jours. Ils réclament plus de diversité dans les programmes télévisés.",
@@ -709,40 +1535,42 @@
         ]
     },
     "ignore_complaints_of_people_about_watching_the_same_thing_everyday": {
-        "id": 106,
+        "id": 144,
         "type": "a",
         "subject": "Plaintes des citoyens",
         "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils trouveront bien quelque chose à faire.",
         "propaganda": -0.1,
-        "need": 105
+        "need": 143
     },
     "promote_diversity_in_tv_programs": {
-        "id": 107,
+        "id": 145,
         "type": "a",
         "subject": "Plaintes des citoyens",
         "text": "Le gouvernement a décidé d'encourager les chaines de television a diversifier leurs programmes. Vous augmentez le nombre de scénaristes et de metteurs en scène des chaînes afin d'apporter un vent de fraicheur aux programmes. Les citoyens sont ravis de découvrir de nouveaux programmes et de nouvelles émissions.",
         "propaganda": 0.1,
-        "need": 105
+        "need": 143
     },
 
-  "video_game":{
-    "id": 1,
+  "video_games":{
+    "id": 146,
     "type": "m",
     "subject": "Développement de l'industrie du jeu vidéo",
     "text": "L'industrie du jeu vidéo est en plein essor. Les citoyens passent de plus en plus de temps à jouer à des jeux vidéo. Vous devez décider si vous encouragez ou non le développement de cette industrie.",
     "choices": [
       {
         "text": "Encourager l'industrie du jeu vidéo",
-        "next": "video_game_oui"
+        "next": "video_games_oui"
       },
       {
         "text": "Interdire l'industrie du jeu vidéo",
-        "next": "video_game_non"
+        "next": "video_games_non"
       }
     ]
   },
-    "video_game_oui": {
-        "id": 2,
+    "video_games_oui": {
+        "id": 147,
+        "need": 146,
+        "removes": 166,
         "type": "a",
         "subject": "Développement de l'industrie du jeu vidéo",
         "text": "L'industrie du jeu vidéo a été encouragée. Les citoyens passent de plus en plus de temps à jouer à des jeux vidéo.",
@@ -757,7 +1585,8 @@
         ]
     },
     "people_are_interested_in_new_technologies": {
-        "id": 3,
+        "id": 148,
+        "need": 147,
         "type": "r",
         "subject": "Les gens s'intéressent aux nouvelles technologies",
         "text": "Les citoyens s'intéressent de plus en plus aux nouvelles technologies. Ils sont curieux de découvrir les dernières innovations grâce jeux vidéo.",
@@ -765,7 +1594,8 @@
         "propaganda": 0.1
     },
   "violent_games": {
-    "id": 4,
+    "id": 149,
+    "need": 147,
     "type": "r",
     "subject": "Jeux violents",
     "text": "Des rapports indiquent une augmentation des jeux violents dans le pays. Les citoyens sont préoccupés par l'impact de ces jeux sur la société.",
@@ -783,27 +1613,28 @@
     ]
   },
     "ban_violent_games": {
-        "id": 5,
+        "id": 150,
         "type": "a",
         "subject": "Jeux violents",
         "text": "Le gouvernement a décidé d'interdire les jeux violents. Cette décision a renforcé la sécurité du pays.",
         "stability": 0.1,
         "propaganda": 0.1,
         "liberty": -0.1,
-        "need": 4
+        "need": 149
     },
     "ignore_violent_games": {
-        "id": 6,
+        "id": 151,
         "type": "a",
         "subject": "Jeux violents",
         "text": "Le gouvernement a décidé d'ignorer les jeux violents. Les citoyens continuent de jouer à des jeux violents.",
         "stability": -0.1,
         "propaganda": -0.1,
         "liberty": 0.1,
-        "need": 4
+        "need": 149
     },
     "gambling": {
-        "id": 7,
+        "id": 152,
+        "need": 147,
         "type": "r",
         "subject": "Jeux d'argent",
         "text": "Des rapports indiquent une augmentation des jeux d'argent dans le pays. Les citoyens dépensent de plus en plus d'argent dans les jeux d'argent.",
@@ -821,26 +1652,27 @@
         ]
     },
     "ban_gambling": {
-        "id": 8,
+        "id": 153,
         "type": "a",
         "subject": "Jeux d'argent",
         "text": "Le gouvernement a décidé d'interdire les jeux d'argent. Cette décision a renforcé la sécurité du pays.",
         "stability": 0.1,
         "propaganda": 0.1,
         "liberty": -0.1,
-        "need": 7
+        "need": 152
     },
     "ignore_gambling": {
-        "id": 9,
+        "id": 154,
         "type": "a",
         "subject": "Jeux d'argent",
         "text": "Le gouvernement a décidé d'ignorer les jeux d'argent. Les citoyens continuent de dépenser de l'argent dans les jeux d'argent.",
         "propaganda": -0.1,
         "liberty": 0.1,
-        "need": 7
+        "need": 152
     },
     "minor_protection": {
-        "id": 10,
+        "id": 155,
+        "need": 147,
         "type": "r",
         "subject": "Protection des mineurs",
         "text": "Des rapports indiquent que les mineurs sont exposés à des jeux inappropriés pour leur âge. Les citoyens réclament une meilleure protection des mineurs.",
@@ -862,33 +1694,34 @@
         ]
     },
     "ban_inappropriate_games": {
-        "id": 11,
+        "id": 156,
         "type": "a",
         "subject": "Protection des mineurs",
         "text": "Le gouvernement a décidé d'interdire les jeux inappropriés pour les mineurs. Cette décision a renforcé la sécurité du pays.",
         "propaganda": 0.1,
         "liberty": -0.1,
-        "need": 10
+        "need": 155
     },
     "ignore_minor_protection": {
-        "id": 12,
+        "id": 157,
         "type": "a",
         "subject": "Protection des mineurs",
         "text": "Le gouvernement a décidé d'ignorer la protection des mineurs. Les citoyens continuent de jouer à des jeux inappropriés pour leur âge.",
         "propaganda": -0.1,
         "liberty": 0.1,
-        "need": 10
+        "need": 155
     },
     "control_commission": {
-        "id": 13,
+        "id": 158,
         "type": "a",
         "subject": "Protection des mineurs",
         "text": "Le gouvernement a décidé de créer une commission de contrôle pour évaluer les jeux inappropriés pour les mineurs. Cette décision a renforcé la sécurité du pays.",
         "stability": 0.1,
-        "need": 10
+        "need": 155
     },
   "propaganda_in_video_games": {
-            "id": 14,
+            "id": 159,
+            "need": 147,
             "type": "r",
             "subject": "Propagande dans les jeux vidéo",
             "text": "Vos conseillers vous indiquent que les jeux vidéo peuvent être utilisés pour diffuser de la propagande. Ils vous recommandent de prendre des mesures pour contrôler le contenu des jeux vidéo.",
@@ -904,22 +1737,23 @@
             ]
         },
           "control_content_video_games": {
-                "id": 15,
+                "id": 160,
+                "need": 159,
                 "type": "a",
                 "subject": "Propagande dans les jeux vidéo",
                 "text": "Le gouvernement a décidé de contrôler le contenu des jeux vidéo pour éviter la propagande. Cette décision a renforcé la sécurité du pays.",
-                "propaganda": 0.2,
-                "need": 14
+                "propaganda": 0.2
             },
             "ignore_propaganda_in_video_games": {
-                "id": 16,
+                "id": 161,
                 "type": "a",
                 "subject": "Propagande dans les jeux vidéo",
                 "text": "Le gouvernement a décidé d'ignorer les conseils de ses conseillers. Les citoyens continuent de jouer à des jeux vidéo sans contrôle.",
-                "need": 14
+                "need": 159
             },
             "video_game_insults_the_government": {
-                "id": 17,
+                "id": 162,
+                "need": 147,
                 "type": "r",
                 "subject": "Insultes au gouvernement dans les jeux vidéo",
                 "text": "Des rapports indiquent que les jeux vidéo contiennent des insultes envers le gouvernement. Vous êtes choqué par ces nouvelles.",
@@ -941,25 +1775,26 @@
                 ]
             },
             "ban_insulting_games": {
-                "id": 18,
+                "id": 163,
                 "type": "a",
                 "subject": "Insultes au gouvernement dans les jeux vidéo",
                 "text": "Le gouvernement a décidé d'interdire les jeux insultants envers le gouvernement. Vous vous sentez soulagé.",
                 "propaganda": 0.1,
                 "liberty": -0.1,
-                "need": 17
+                "need": 162
             },
             "ignore_insulting_games": {
-                "id": 19,
+                "id": 164,
                 "type": "a",
                 "subject": "Insultes au gouvernement dans les jeux vidéo",
                 "text": "Le gouvernement a décidé d'ignorer les jeux insultants envers le gouvernement. Vous estimez que la liberté d'expression est importante et puis, quelques taquineries ne vous feront pas de mal.",
                 "propaganda": -0.1,
                 "liberty": 0.1,
-                "need": 17
+                "need": 162
             },
             "video_game_for_education": {
-                "id": 20,
+                "id": 165,
+                "need": 147,
                 "type": "r",
                 "subject": "Jeux vidéo pour l'éducation",
                 "text": "Des rapports indiquent que les jeux vidéo peuvent être utilisés pour l'éducation. Vous êtes impressionné par cette idée.",
@@ -967,8 +1802,10 @@
                 "liberty": 0.1,
                 "propaganda": 0.1
             },
-  "video_game_non": {
-    "id": 3,
+  "video_games_non": {
+    "id": 166,
+    "need": 146,
+    "removes": 147,
     "type": "a",
     "subject": "Développement de l'industrie du jeu vidéo",
     "text": "L'industrie du jeu vidéo a été interdite. Les choses étaient hors de contrôle. Les citoyens n'ont donc plus accès aux jeux vidéo.",
@@ -982,7 +1819,8 @@
     ]
   },
   "lack_of_entertainment": {
-    "id": 4,
+    "id": 167,
+    "need": 166,
     "type": "r",
     "subject": "Manque de divertissement",
     "text": "Les citoyens se plaignent du manque de divertissement dans le pays. Ils s'ennuient et cherchent des moyens de s'amuser.",
@@ -1000,16 +1838,17 @@
     "liberty": 0.1
   },
     "ignore_lack_of_entertainment": {
-        "id": 5,
+        "id": 168,
         "type": "a",
         "subject": "Manque de divertissement",
         "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils trouveront bien quelque chose à faire.",
         "stability": -0.1,
         "propaganda": -0.1,
-        "need": 4
+        "need": 167
     },
     "studies_show_that_video_games_are_good_for_the_brain": {
-        "id": 6,
+        "id": 169,
+        "need": 166,
         "type": "r",
         "subject": "Les jeux vidéo seraient bons pour le cerveau",
         "text": "Des études montrent que les jeux vidéo peuvent être bénéfiques pour le cerveau. Ils améliorent la coordination, la concentration et la mémoire des joueurs.",
@@ -1027,16 +1866,17 @@
         ]
     },
     "ignore_studies_show_that_video_games_are_good_for_the_brain": {
-        "id": 7,
+        "id": 170,
         "type": "a",
         "subject": "Les jeux vidéo seraient bons pour le cerveau",
         "text": "Vous ignorez ces études. Elles semblent douteuses et d'autres études prouvent le contraire. Les jeux vidéo restent interdits.",
         "stability": -0.1,
         "propaganda": -0.1,
-        "need": 6
+        "need": 169
     },
     "sadness_of_citizen": {
-        "id": 8,
+        "id": 171,
+        "need": 166,
         "type": "r",
         "subject": "Tristesse des citoyens",
         "text": "Les citoyens sont tristes depuis l'interdiction des jeux vidéo. Ils se sentent privés de leur liberté et de leur moyen de s'évader.",
@@ -1044,7 +1884,7 @@
         "propaganda": -0.1
     },
   "social_networks": {
-    "id": 1,
+    "id": 172,
     "type": "m",
     "subject": "Développement des réseaux sociaux",
     "text": "Les réseaux sociaux sont devenus un moyen de communication incontournable pour les citoyens. Vous devez décider si vous encouragez ou non le développement de ces réseaux.",
@@ -1060,7 +1900,9 @@
     ]
   },
     "social_networks_oui": {
-        "id": 2,
+        "id": 173,
+        "need": 172,
+        "removes": 189,
         "type": "a",
         "subject": "Développement des réseaux sociaux",
         "text": "Les réseaux sociaux ont été encouragés. Les citoyens ont désormais accès à un moyen de communication incontournable.",
@@ -1075,7 +1917,8 @@
         ]
     },
     "people_are_more_connected": {
-        "id": 3,
+        "id": 174,
+        "need": 173,
         "type": "r",
         "subject": "Les gens sont plus connectés",
         "text": "Les citoyens interagissent davantage grâce aux réseaux sociaux. Ils se sentent plus proches les uns des autres.",
@@ -1083,7 +1926,8 @@
         "propaganda": 0.1
     },
     "fake_news": {
-        "id": 4,
+        "id": 175,
+        "need": 173,
         "type": "r",
         "subject": "Fake news",
         "text": "Des rapports indiquent une augmentation des fake news sur les réseaux sociaux. Vous êtes préoccupé par la désinformation.",
@@ -1101,27 +1945,28 @@
         ]
     },
     "fight_fake_news": {
-        "id": 5,
+        "id": 176,
         "type": "a",
         "subject": "Fake news",
         "text": "Le gouvernement a décidé de lutter contre les fake news sur les réseaux sociaux. Cette décision a renforcé la sécurité du pays.",
         "stability": 0.1,
         "propaganda": 0.1,
         "liberty": -0.1,
-        "need": 4
+        "need": 175
     },
     "ignore_fake_news": {
-        "id": 6,
+        "id": 177,
         "type": "a",
         "subject": "Fake news",
         "text": "Le gouvernement a décidé d'ignorer les fake news sur les réseaux sociaux. Les citoyens continuent de partager librement leurs informations.",
         "stability": -0.1,
         "propaganda": -0.1,
         "liberty": 0.1,
-        "need": 4
+        "need": 175
     },
     "propaganda_in_social_networks": {
-        "id": 7,
+        "id": 178,
+        "need": 173,
         "type": "r",
         "subject": "Propagande dans les réseaux sociaux",
         "text": "Vos conseillers vous indiquent que les réseaux sociaux peuvent être utilisés pour diffuser de la propagande. Ils vous recommandent de prendre des mesures pour contrôler le contenu des réseaux sociaux.",
@@ -1137,23 +1982,24 @@
         ]
     },
     "control_content_social_networks": {
-        "id": 8,
+        "id": 179,
         "type": "a",
         "subject": "Propagande dans les réseaux sociaux",
         "text": "Le gouvernement a décidé de contrôler le contenu des réseaux sociaux pour éviter la propagande. Cette décision a renforcé la sécurité du pays.",
         "propaganda": 0.2,
-        "need": 7
+        "need": 178
     },
     "ignore_propaganda_in_social_networks": {
-        "id": 9,
+        "id": 180,
         "type": "a",
         "subject": "Propagande dans les réseaux sociaux",
         "text": "Le gouvernement a décidé d'ignorer les conseils de ses conseillers. Les citoyens continuent de partager librement leurs informations.",
-        "need": 7
+        "need": 178
 
   },
     "dangerous_groups": {
-        "id": 10,
+        "id": 181,
+        "need": 173,
         "type": "r",
         "subject": "Groupes dangereux",
         "text": "Des rapports indiquent une augmentation des groupes dangereux sur les réseaux sociaux. Vous êtes préoccupé par la montée de la violence.",
@@ -1171,27 +2017,28 @@
         ]
     },
     "fight_dangerous_groups": {
-        "id": 11,
+        "id": 182,
         "type": "a",
         "subject": "Groupes dangereux",
         "text": "Le gouvernement a décidé de lutter contre les groupes dangereux sur les réseaux sociaux. Cette décision a renforcé la sécurité du pays.",
         "stability": 0.1,
         "propaganda": 0.1,
         "liberty": -0.1,
-        "need": 10
+        "need": 181
     },
     "ignore_dangerous_groups": {
-        "id": 12,
+        "id": 183,
         "type": "a",
         "subject": "Groupes dangereux",
         "text": "Le gouvernement a décidé d'ignorer les groupes dangereux sur les réseaux sociaux. Les citoyens continuent de communiquer librement.",
         "stability": -0.1,
         "propaganda": -0.1,
         "liberty": 0.1,
-        "need": 10
+        "need": 181
     },
     "dangerous_trends": {
-        "id": 13,
+        "id": 184,
+        "need": 173,
         "type": "r",
         "subject": "Tendances dangereuses",
         "text": "Des rapports indiquent une augmentation des tendances dangereuses sur les réseaux sociaux. Vous êtes préoccupé par l'influence de ces tendances sur la société.",
@@ -1209,27 +2056,28 @@
         ]
     },
     "fight_dangerous_trends": {
-        "id": 14,
+        "id": 185,
         "type": "a",
         "subject": "Tendances dangereuses",
         "text": "Le gouvernement a décidé de lutter contre les tendances dangereuses sur les réseaux sociaux. Cette décision a renforcé la sécurité du pays.",
         "stability": 0.1,
         "propaganda": 0.1,
         "liberty": -0.1,
-        "need": 13
+        "need": 184
     },
     "ignore_dangerous_trends": {
-        "id": 15,
+        "id": 186,
         "type": "a",
         "subject": "Tendances dangereuses",
         "text": "Le gouvernement a décidé d'ignorer les tendances dangereuses sur les réseaux sociaux. Les citoyens continuent de partager librement leurs informations.",
         "stability": -0.1,
         "propaganda": -0.1,
         "liberty": 0.1,
-        "need": 13
+        "need": 184
     },
     "cats_videos": {
-        "id": 16,
+        "id": 187,
+        "need": 173,
         "type": "r",
         "subject": "Vidéos de chats",
         "text": "Les vidéos de chats sont devenues virales sur les réseaux sociaux. Les citoyens adorent regarder ces vidéos pour se détendre.",
@@ -1237,7 +2085,8 @@
         "propaganda": 0.1
     },
     "dogs_videos": {
-        "id": 17,
+        "id": 188,
+        "need": 173,
         "type": "r",
         "subject": "Vidéos de chiens",
         "text": "Les vidéos de chiens sont devenues virales sur les réseaux sociaux. Les citoyens adorent regarder ces vidéos pour se détendre.",
@@ -1245,7 +2094,9 @@
         "propaganda": 0.1
     },
     "social_networks_non": {
-        "id": 3,
+        "id": 189,
+        "need": 172,
+        "removes": 173,
         "type": "a",
         "subject": "Développement des réseaux sociaux",
         "text": "Les réseaux sociaux ont été interdits. Les citoyens n'ont plus accès à un moyen de communication incontournable.",
@@ -1258,7 +2109,8 @@
         ]
     },
     "lack_of_communication": {
-        "id": 4,
+        "id": 190,
+        "need": 189,
         "type": "r",
         "subject": "Manque de communication",
         "text": "Les citoyens se plaignent du manque de communication dans le pays. Ils se sentent isolés et cherchent des moyens de rester en contact.",
@@ -1276,16 +2128,17 @@
         "liberty": 0.1
     },
     "ignore_lack_of_communication": {
-        "id": 5,
+        "id": 191,
         "type": "a",
         "subject": "Manque de communication",
         "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils trouveront bien un autre moyen de communiquer.",
         "stability": -0.1,
         "propaganda": -0.1,
-        "need": 4
+        "need": 190
     },
     "isolated_citizens": {
-        "id": 6,
+        "id": 192,
+        "need": 189,
         "type": "r",
         "subject": "Citoyens isolés",
         "text": "Les citoyens se sentent isolés depuis l'interdiction des réseaux sociaux. Ils se sentent coupés du monde et cherchent des moyens de rester en contact.",
@@ -1293,7 +2146,8 @@
         "propaganda": -0.1
     },
     "less_control_over_the_population": {
-        "id": 7,
+        "id": 193,
+        "need": 189,
         "type": "r",
         "subject": "Moins de contrôle sur la population",
         "text": "Vos conseillers vous indiquent que l'interdiction des réseaux sociaux a entraîné une perte de contrôle sur la population. Ils vous recommandent de trouver d'autres moyens de communication pour surveiller les citoyens ou d'autoriser à nouveau les réseaux sociaux.",
@@ -1311,18 +2165,16 @@
         ]
     },
     "find_other_means_of_communication": {
-        "id": 8,
+        "id": 194,
         "type": "a",
         "subject": "Moins de contrôle sur la population",
         "text": "Vous renforcez les moyens de communication actuels pour surveiller les citoyens. Néanmoins, cela ne porte pas ses fruits",
-        "need": 7
+        "need": 193
     },
-
-
-
   "mass_protest": {
     "subject": "Manifestations de masse",
-    "id": 16,
+    "id": 195,
+    "need": 0,
     "type": "r",
     "text": "Des manifestations de masse ont éclaté dans le pays.",
     "stability": -0.1,
@@ -1339,7 +2191,7 @@
     ]
   },
   "e-commerce": {
-    "id": 1,
+    "id": 196,
     "type": "m",
     "subject": "Développement du commerce en ligne",
     "text": "Le commerce en ligne est en plein essor. Les citoyens ont désormais accès à une multitude de biens et de services en ligne. Vous devez décider si vous encouragez ou non le développement de ce secteur.",
@@ -1355,7 +2207,9 @@
     ]
   },
     "e-commerce_oui": {
-        "id": 2,
+        "id": 197,
+        "need": 196,
+        "removes": 200,
         "type": "a",
         "subject": "Développement du commerce en ligne",
         "text": "Le commerce en ligne a été encouragé. Les citoyens ont désormais accès à une multitude de biens et de services en ligne.",
@@ -1370,7 +2224,8 @@
         ]
     },
   "stealing_banking_data": {
-    "id": 100,
+    "id": 198,
+    "need": 197,
     "type": "r",
     "subject": "Vol de données bancaires",
     "text": "Des rapports indiquent une augmentation du vol de données bancaires sur les sites de commerce en ligne. Les citoyens sont préoccupés par la sécurité de leurs informations personnelles.",
@@ -1378,7 +2233,8 @@
 
   },
     "growing_economy": {
-        "id": 3,
+        "id": 199,
+        "need": 197,
         "type": "r",
         "subject": "Croissance économique",
         "text": "L'économie du pays est en pleine croissance.",
@@ -1386,7 +2242,9 @@
         "propaganda": 0.1
     },
     "e-commerce_non": {
-        "id": 3,
+        "id": 200,
+        "need": 196,
+        "removes": 197,
         "type": "a",
         "subject": "Développement du commerce en ligne",
         "text": "Le commerce en ligne a été interdit. Les citoyens n'ont plus accès aux biens et services en ligne.",
@@ -1402,7 +2260,8 @@
       ]
     },
     "limitation_of_innovation": {
-        "id": 4,
+        "id": 201,
+        "need": 200,
         "type": "r",
         "subject": "Limitation de l'innovation",
         "text": "Les rapports de nos services de renseignement nous indiquent que la technologie de notre pays est en retard par rapport aux autres pays. Vos conseillers estiment que l'interdiction peut en être la cause",
@@ -1419,14 +2278,15 @@
       ]
     },
   "ignore_limitation_of_innovation": {
-    "id": 40,
+    "id": 202,
     "type": "a",
     "subject": "Limitation de l'innovation",
     "text": "Vous decidez d'ingnorer les conseils de vos conseillez. Ils ne comprennent clairement pas les problèmes du commerce en ligne",
-    "need": 4
+    "need": 201
 },
   "contrebande": {
-    "id": 41,
+    "id": 203,
+    "need" : 200,
     "type": "r",
     "subject": "Contrebande",
     "text": "Des rapports indiquent une augmentation de la contrebande dans le pays. Vos citoyens s'arrachent les derniers produits des pays occidentaux",
@@ -1444,7 +2304,8 @@
     ]
 },
   "reinforce_controls": {
-    "id": 42,
+    "id": 204,
+    "need": 203,
     "type": "a",
     "subject": "Renforcement des contrôles",
     "text": "Le gouvernement a décidé de renforcer les contrôles pour lutter contre la contrebande. Cette décision a renforcé la sécurité du pays.",
@@ -1453,17 +2314,18 @@
     "liberty": -0.1
   },
     "ignore_situation": {
-        "id": 43,
+        "id": 205,
         "type": "a",
         "subject": "Contrebande",
         "text": "Le gouvernement a décidé d'ignorer la situation. vos citoyens adorent les produits étrangers.",
         "stability": 0.1,
         "propaganda": -0.1,
        "liberty": 0.1,
-        "need": 41
+        "need": 203
     },
     "reinforcement_of_the_black_market": {
-        "id": 44,
+        "id": 206,
+        "need": 200,
         "type": "r",
         "subject": "Renforcement du marché noir",
         "text": "Des rapports indiquent une augmentation du marché noir dans le pays. Les citoyens cherchent des produits interdits sur le marché noir.",
@@ -1486,7 +2348,8 @@
 
     },
     "reinforce_controls_black_market": {
-        "id": 45,
+        "id": 207,
+        "need": 206,
         "type": "a",
         "subject": "Renforcement du marché noir",
         "text": "Le gouvernement a décidé de renforcer les contrôles pour lutter contre le marché noir. Cette décision a renforcé la sécurité du pays.",
@@ -1495,17 +2358,18 @@
         "liberty": -0.1
     },
     "ignore_situation_black_market": {
-        "id": 46,
+        "id": 208,
         "type": "a",
         "subject": "Renforcement du marché noir",
         "text": "Le gouvernement a décidé d'ignorer la situation. Les citoyens continuent de chercher des produits interdits sur le marché noir.",
         "stability": -0.1,
         "propaganda": -0.1,
         "liberty": 0.1,
-        "need": 44
+        "need": 206
     },
     "reinforcement_of_local_commerce": {
-        "id": 47,
+        "id": 209,
+        "need": 200,
         "type": "r",
         "subject": "Renforcement du commerce local",
         "text": "Des rapports indiquent une augmentation du commerce local dans le pays. Les citoyens préfèrent acheter des produits locaux.",
@@ -1513,7 +2377,8 @@
         "propaganda": 0.1
     },
     "people_are_more_connected_between_them": {
-        "id": 48,
+        "id": 210,
+        "need": 209,
         "type": "r",
         "subject": "Les gens sont plus connectés entre eux",
         "text": "Les citoyens interagissent davantage avec leurs voisins et leur communauté. Ils se sentent plus proches les uns des autres grâce au commerce local.",
@@ -1521,7 +2386,8 @@
         "propaganda": 0.1
     },
     "workers_protest": {
-        "id": 4,
+        "id": 211,
+        "need": 197,
         "type": "r",
         "subject": "Grèves des travailleurs",
         "text": "Des grèves ont éclaté dans le pays. Les travailleurs réclament de meilleurs salaires et conditions de travail.",
@@ -1539,25 +2405,26 @@
     },
 
     "repress_workers": {
-        "id": 5,
+        "id": 212,
         "type": "a",
         "subject": "Grèves des travailleurs",
         "text": "Le gouvernement a réprimé les grèves. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
         "stability": -0.1,
         "propaganda": 0.1,
-        "need": 4
+        "need": 211
     },
     "answer_workers": {
-        "id": 6,
+        "id": 213,
         "type": "a",
         "subject": "Grèves des travailleurs",
         "text": "Le gouvernement a répondu aux revendications des travailleurs. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
         "stability": 0.1,
         "propaganda": -0.1,
-        "need": 4
+        "need": 211
     },
     "world_trade": {
-        "id": 7,
+        "id": 214,
+        "need": 197,
         "type": "r",
         "subject": "Commerce mondial",
         "text": "Le pays a signé de nouveaux accords commerciaux avec d'autres nations. Cela a renforcé les relations diplomatiques et l'économie du pays.",
@@ -1565,73 +2432,51 @@
         "propaganda": 0.1
     },
     "shops_closing": {
-        "id": 8,
+        "id": 215,
+        "need": 197,
         "type": "r",
         "subject": "Fermeture de magasins",
         "text": "Des rapports indiquent une augmentation des fermetures de magasins traditionnels en raison de la concurrence du commerce en ligne.",
         "stability": -0.1
     },
     "black_friday": {
-        "id": 9,
+        "id": 216,
+        "need": 197,
         "type": "r",
         "subject": "Black Friday",
         "text": "Le Black Friday est devenu un événement annuel très populaire dans le pays. Les citoyens attendent avec impatience cette journée de promotions et de soldes.",
         "propaganda": 0.1
     },
     "quality_of_life": {
-        "id": 10,
+        "id": 217,
+        "need": 197,
         "type": "r",
         "subject": "Qualité de vie",
         "text": "La qualité de vie des citoyens s'est améliorée grâce au commerce en ligne. Les citoyens ont désormais accès à une multitude de biens et de services en ligne.",
         "stability": 0.1
     },
-    "population_seek_the_way_of_life_of_other_countries": {
-        "id": 11,
-        "type": "r",
-        "subject": "Recherche du mode de vie des autres pays",
-        "text": "De plus en plus de citoyens cherchent à adopter le mode de vie des autres pays. Ils sont attirés par les biens et services disponibles en ligne.",
-        "stability": -0.1,
-      "choices": [
-        {
-          "text": "Ignorer les demandes",
-          "next": "ignore_population_seek_the_way_of_life_of_other_countries"
-        },
-        {
-          "text": "Interdire l'accès à l'internet mondial",
-          "next": "www_non"
-        }
-      ]
-    },
-  "ignore_population_seek_the_way_of_life_of_other_countries": {
-            "id": 12,
-            "type": "a",
-            "subject": "Recherche du mode de vie des autres pays",
-            "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils trouveront bien un autre moyen de satisfaire leurs besoins.",
-            "stability": -0.1,
-            "propaganda": -0.1,
-            "need": 11
-        },
+
   "repress_protest": {
     "subject": "Manifestations de masse",
-    "id": 17,
+    "id": 220,
     "type": "a",
     "text": "Le gouvernement a réprimé les manifestations de masse. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
     "stability": 0.1,
     "propaganda": 0.1,
-    "need": 16
+    "need": 195
   },
   "ignore_protest": {
     "subject": "Manifestations de masse",
-    "id": 18,
+    "id": 221,
     "type": "a",
     "text": "Le gouvernement a décidé d'ignorer les manifestations de masse. Cette décision a renforcé le sentiment d'injustice parmi les citoyens.",
     "stability": -0.1,
     "propaganda": -0.1,
-    "need": 16
+    "need": 195
   },
   "corruption": {
     "subject": "Corruption au sein du gouvernement",
-    "id": 17,
+    "id": 222,
     "type": "r",
     "text": "Des rapports indiquent une corruption généralisée dans le pays.",
     "stability": -0.1,
@@ -1649,24 +2494,24 @@
   },
   "fight_corruption": {
     "subject": "Corruption au sein du gouvernement",
-    "id": 18,
+    "id": 223,
     "type": "a",
     "text": "Le gouvernement a décidé de lutter contre la corruption. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
     "stability": 0.1,
-    "need": 17
+    "need": 222
   },
   "ignore_corruption": {
     "subject": "Corruption au sein du gouvernement",
-    "id": 19,
+    "id": 224,
     "type": "a",
     "text": "Le gouvernement a décidé d'ignorer la corruption. Cette décision a renforcé le sentiment d'injustice parmi les citoyens.",
     "stability": -0.1,
     "propaganda": -0.1,
-    "need": 17
+    "need": 222
   },
   "mass_surveillance_complaint": {
     "subject": "Plaintes sur la surveillance de masse",
-    "id": 18,
+    "id": 225,
     "type": "r",
     "text": "Des rapports indiquent que les citoyens se plaignent de la surveillance de masse.",
     "stability": -0.1,
@@ -1684,25 +2529,25 @@
   },
   "stop_surveillance": {
     "subject": "Plaintes sur la surveillance de masse",
-    "id": 19,
+    "id": 226,
     "type": "a",
     "text": "Le gouvernement a décidé d'arrêter la surveillance de masse. Cette décision a renforcé la liberté des citoyens.",
     "stability": 0.1,
     "liberty": 0.1,
-    "need": 18
+    "need": 225
   },
   "continue_surveillance": {
     "subject": "Plaintes sur la surveillance de masse",
-    "id": 20,
+    "id": 227,
     "type": "a",
     "text": "Le gouvernement a décidé de continuer la surveillance de masse. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
     "stability": 0.1,
     "liberty": -0.1,
-    "need": 18
+    "need": 225
   },
   "data_leak": {
     "subject": "Fuite de données massives",
-    "id": 33,
+    "id": 228,
     "type": "r",
     "text": "Des rapports indiquent une fuite de données massives.",
     "stability": -0.1,
@@ -1720,24 +2565,24 @@
   },
   "data_protection": {
     "subject": "Fuite de données massives",
-    "id": 34,
+    "id": 229,
     "type": "r",
     "text": "Le gouvernement a décidé de renforcer la protection des données. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
     "stability": 0.1,
-    "need": 33
+    "need": 228
   },
   "ignore_data_leak": {
     "subject": "Fuite de données massives",
-    "id": 35,
+    "id": 230,
     "type": "r",
     "text": "Le gouvernement a décidé d'ignorer la fuite de données. Cette décision a provoqué des réactions variées parmi les citoyens.",
     "stability": -0.1,
     "propaganda": -0.1,
-    "need": 33
+    "need": 228
   },
   "cyber_attack": {
     "subject": "Attaque cybernétique massive",
-    "id": 35,
+    "id": 231,
     "type": "r",
     "text": "Des rapports indiquent une attaque cybernétique massive.",
     "stability": -0.1,
@@ -1755,24 +2600,24 @@
   },
   "cyber_security": {
     "subject": "Attaque cybernétique massive",
-    "id": 36,
+    "id": 232,
     "type": "a",
     "text": "Le gouvernement a décidé de renforcer la sécurité informatique. Cette décision a renforcé la sécurité du pays.",
     "stability": 0.1,
-    "need": 35
+    "need": 231
   },
   "ignore_cyber_attack": {
     "subject": "Attaque cybernétique massive",
-    "id": 37,
+    "id": 233,
     "type": "a",
     "text": "Le gouvernement a décidé d'ignorer l'attaque cybernétique. Cette décision a provoqué des réactions variées parmi les citoyens.",
     "stability": -0.1,
     "propaganda": -0.1,
-    "need": 35
+    "need": 231
   },
   "happiness_of_citizen": {
     "subject": "Evaluation de la situation actuelle du pays",
-    "id": 27,
+    "id": 234,
     "type": "s",
     "text": "Les citoyens sont heureux de la situation actuelle du pays.",
     "stability": 0.1,
@@ -1780,14 +2625,14 @@
   },
   "good_economy": {
     "subject": "Evaluation de la situation actuelle du pays",
-    "id": 28,
+    "id": 235,
     "type": "s",
     "text": "L'économie du pays est en bonne santé.",
     "stability": 0.1
   },
   "good_diplomacy": {
     "subject": "Evaluation de la situation actuelle du pays",
-    "id": 29,
+    "id": 236,
     "type": "s",
     "text": "Les relations diplomatiques du pays sont bonnes.",
     "stability": 0.1,
@@ -1795,7 +2640,7 @@
   },
   "censorship_complaint": {
     "subject": "Plaintes sur la censure",
-    "id": 30,
+    "id": 237,
     "type": "r",
     "text": "Des rapports indiquent que les citoyens se plaignent de la censure.",
     "stability": -0.1,
@@ -1813,25 +2658,25 @@
   },
   "censorship": {
     "subject": "Plaintes sur la censure",
-    "id": 31,
+    "id": 238,
     "type": "a",
     "text": "Le gouvernement a décidé de continuer la censure. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
     "propaganda": 0.1,
     "liberty": -0.1,
-    "need": 30
+    "need": 237
   },
   "stop_censorship": {
     "subject": "Plaintes sur la censure",
-    "id": 32,
+    "id": 239,
     "type": "a",
     "text": "Le gouvernement a décidé d'arrêter la censure. Cette décision a renforcé la liberté des citoyens.",
     "propaganda": -0.1,
     "liberty": 0.1,
-    "need": 30
+    "need": 237
   },
   "www": {
     "subject": "Déploiement de l'internet mondial",
-    "id": 1,
+    "id": 240,
     "type": "m",
     "text": "Des rumeurs circulent sur un nouveau réseau mondial d'information appelé World Wide Web ou internet mondial. Vous devez décider si vous autorisez ou non le déploiement de ce réseau.",
     "choices": [
@@ -1847,10 +2692,10 @@
   },
   "www_oui": {
     "subject": "Déploiement de l'internet mondial",
-    "id": 2,
+    "id": 241,
     "type": "a",
     "text": "L'internet mondial a été déployé. Les citoyens ont désormais accès à une quantité d'informations sans précédent.",
-    "removes": 13,
+    "removes": 250,
     "randoms": [
       "weapons_sales",
       "organs_sales",
@@ -1858,12 +2703,39 @@
       "population_seek_the_way_of_life_of_other_countries"
     ]
   },
+  "population_seek_the_way_of_life_of_other_countries": {
+    "id": 242,
+    "need": 241,
+    "type": "r",
+    "subject": "Recherche du mode de vie des autres pays",
+    "text": "De plus en plus de citoyens cherchent à adopter le mode de vie des autres pays. Ils sont attirés par les biens et services disponibles en ligne.",
+    "stability": -0.1,
+    "choices": [
+      {
+        "text": "Ignorer les demandes",
+        "next": "ignore_population_seek_the_way_of_life_of_other_countries"
+      },
+      {
+        "text": "Interdire l'accès à l'internet mondial",
+        "next": "www_non"
+      }
+    ]
+  },
+  "ignore_population_seek_the_way_of_life_of_other_countries": {
+    "id": 243,
+    "type": "a",
+    "subject": "Recherche du mode de vie des autres pays",
+    "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils trouveront bien un autre moyen de satisfaire leurs besoins.",
+    "stability": -0.1,
+    "propaganda": -0.1,
+    "need": 242
+  },
   "weapons_sales": {
     "subject": "Ventes d'armes en ligne",
-    "id": 3,
+    "id": 244,
     "type": "r",
     "text": "Des rapports indiquent une augmentation des ventes d'armes en ligne.",
-    "need": 2,
+    "need": 241,
     "stability": -0.1,
     "liberty": -0.05,
     "propaganda": 0.1,
@@ -1884,10 +2756,10 @@
   },
   "organs_sales": {
     "subject": "Ventes d'organes en ligne",
-    "id": 4,
+    "id": 245,
     "type": "r",
     "text": "Des rapports indiquent une augmentation des ventes d'organes en ligne.",
-    "need": 2,
+    "need": 241,
     "stability": -0.1,
     "liberty": -0.05,
     "propaganda": 0.1,
@@ -1908,10 +2780,10 @@
   },
   "children_sales": {
     "subject": "Ventes d'enfants en ligne",
-    "id": 5,
+    "id": 246,
     "type": "r",
     "text": "Des rapports indiquent une augmentation des ventes d'enfants en ligne.",
-    "need": 2,
+    "need": 241,
     "stability": -0.1,
     "choices": [
       {
@@ -1928,29 +2800,13 @@
       }
     ]
   },
-  "critique_du_gouvernement": {
-    "subject": "Evaluation de la situation actuelle du pays",
-    "id": 6,
-    "type": "s",
-    "text": "Le gouvernement est critiqué pour son système de surveillance par rapport aux autres pays.",
-    "stability": -0.1,
-    "liberty": 0.1,
-    "choices": [
-      {
-        "text": "Faire taire les critiques",
-        "next": "repression"
-      },
-      {
-        "text": "Ignorer les critiques"
-      }
-    ]
-  },
+
   "dark_web": {
     "subject": "Rumeurs sur le Dark Web",
-    "id": 7,
+    "id": 248,
     "liberty": 0.1,
     "stability": -0.1,
-    "need": 2,
+    "need": 241,
     "type": "a",
     "text": "Le Dark Web est créé.",
     "choices": [
@@ -1959,27 +2815,31 @@
         "next": "www_non"
       },
       {
-        "text": "Laisser le Dark Web"
+        "text": "Laisser le Dark Web",
+        "next": "leave_dark_web"
       }
     ]
   },
   "ouverture_sur_le_monde": {
     "subject": "Ouverture sur le monde et accès à l'information",
-    "id": 8,
-    "type": "m",
+    "id": 249,
+    "need": 241,
+    "type": "r",
     "text": "Avec internet, les citoyens ont accès à une quantité d'informations sans précédent sur le monde entier et le monde entier a accès aux informations de votre pays.",
     "choices": [
       {
-        "text": "Filtrer les informations"
+        "text": "Filtrer les informations",
+        "next": "filtrer_les_informations"
       },
       {
-        "text": "Ne pas filtrer les informations"
+        "text": "Ne pas filtrer les informations",
+        "next": "ne_pas_filtrer_les_informations"
       }
     ]
   },
   "country_party": {
     "subject": "Fête du pays",
-    "id": 9,
+    "id": 250,
     "type": "s",
     "text": "C'est la fête du pays. Les citoyens attendent de vous que vous célébriez la fête avec eux.",
     "choices": [
@@ -1995,41 +2855,42 @@
   },
   "celebrate": {
     "subject": "Fête du pays",
-    "id": 10,
+    "id": 251,
     "type": "a",
     "text": "La fête du pays a été célébrée avec grand enthousiasme. Les citoyens sont heureux et fiers de leur pays.",
     "stability": 0.1,
     "propaganda": 0.1,
-    "need": 9
+    "need": 250
   },
   "ignore_party": {
     "subject": "Fête du pays",
-    "id": 11,
+    "id": 252,
     "type": "a",
     "text": "La fête du pays a été ignorée. Les citoyens sont déçus et se sentent négligés.",
     "stability": -0.1,
     "propaganda": -0.1,
-    "need": 9
+    "need": 250
   },
   "ignore_weapons_sales": {
     "subject": "Ventes d'armes en ligne",
-    "id": 12,
+    "id": 260,
     "type": "a",
     "text": "Le gouvernement a décidé d'ignorer l'augmentation des ventes d'armes en ligne. Cette décision a provoqué un certain mécontentement parmi les citoyens.",
     "stability": -0.1,
     "propaganda": -0.1,
     "liberty": 0.1,
-    "need": 3
+    "need": 244
   },
   "www_non": {
     "subject": "Déploiement de l'internet mondial",
-    "id": 13,
+    "id": 261,
+    "need": 240,
     "type": "a",
     "text": "Le déploiement du World Wide Web a été interdit. Cette décision a limité l'accès à l'information pour les citoyens.",
     "stability": 0.1,
     "propaganda": 0.2,
     "liberty": -0.1,
-    "removes": 1,
+    "removes": 241,
     "randoms": [
       "critique_du_gouvernement",
       "plainte_scientifique",
@@ -2037,12 +2898,31 @@
       "controle_des_medias"
     ]
   },
+  "critique_du_gouvernement": {
+    "subject": "Evaluation de la situation actuelle du pays",
+    "id": 262,
+    "need": 261,
+    "type": "s",
+    "text": "Le gouvernement est critiqué pour son système de surveillance par rapport aux autres pays.",
+    "stability": -0.1,
+    "liberty": 0.1,
+    "choices": [
+      {
+        "text": "Faire taire les critiques",
+        "next": "repression"
+      },
+      {
+        "text": "Ignorer les critiques",
+        "next": "ignore_critique"
+      }
+    ]
+  },
   "connexion_pirate": {
     "subject": "Connexions pirates à l'internet mondial",
-    "id": 21,
+    "id": 263,
     "type": "r",
     "text": "Des rapports indique que les citoyens se connectent à l'internet mondial via des connexions pirates.",
-    "need": 13,
+    "need": 261,
     "choices": [
       {
         "text": "Ignorer les connexions pirates",
@@ -2060,27 +2940,28 @@
   },
   "ignore_pirate_connection": {
     "subject": "Connexions pirates à l'internet mondial",
-    "id": 22,
+    "id": 264,
     "type": "a",
     "text": "Le gouvernement a décidé d'ignorer les connexions pirates à l'internet mondial. Cette décision a provoqué des réactions variées parmi les citoyens.",
     "stability": -0.1,
     "propaganda": -0.1,
     "liberty": 0.1,
-    "need": 21
+    "need": 263
   },
   "block_pirate_connection": {
     "subject": "Connexions pirates à l'internet mondial",
-    "id": 23,
+    "id": 265,
     "type": "a",
     "text": "Le gouvernement a décidé de bloquer les connexions pirates à l'internet mondial. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
     "stability": 0.1,
     "propaganda": 0.1,
     "liberty": -0.1,
-    "need": 21
+    "need": 263
   },
   "plainte_scientifique": {
     "subject": "Plaintes des scientifiques",
-    "id": 14,
+    "id": 266,
+    "need": 261,
     "type": "r",
     "text": "Des scientifiques se plaignent de ne pas avoir accès à l'information.",
     "stability": -0.1,
@@ -2098,37 +2979,37 @@
   },
   "ignore_children_sales": {
     "subject": "Ventes d'enfants en ligne",
-    "id": 19,
+    "id": 267,
     "type": "a",
     "text": "Le gouvernement a décidé d'ignorer l'augmentation des ventes d'enfants en ligne. Cette décision a provoqué des maniferstations massive dans le pays.",
     "stability": -0.3,
     "liberty": 0.1,
-    "need": 5
+    "need": 246
   },
   "repression": {
     "subject": "Evaluation de la situation actuelle du pays",
-    "id": 20,
+    "id": 268,
     "type": "a",
     "text": "Le gouvernement a réprimé les critiques. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
     "propaganda": 0.2,
     "liberty": -0.2,
-    "need": 6
+    "need": 262
   },
   "ignore_scientist_complaint": {
     "subject": "Plaintes des scientifiques",
-    "id": 15,
+    "id": 269,
     "type": "a",
     "text": "Le gouvernement a décidé d'ignorer les plaintes des scientifiques. Une partie d'entre eux fuient le pays pour ne pas isolés des autres scientifiques.",
     "stability": -0.1,
     "propaganda": 0.1,
-    "need": 14
+    "need": 266
   },
   "controle_des_medias": {
     "subject": "Evaluation de la situation actuelle du pays",
-    "id": 24,
+    "id": 270,
     "type": "r",
     "text": "Vos conseillers vous conseillent de contrôler les médias pour garder la population sous contrôle.",
-    "need": 2,
+    "need": 261,
     "choices": [
       {
         "text": "Contrôler les médias",
@@ -2142,32 +3023,138 @@
   },
   "control_medias": {
     "subject": "Evaluation de la situation actuelle du pays",
-    "id": 25,
+    "id": 271,
     "type": "a",
     "text": "Le gouvernement a décidé de contrôler les médias. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
     "propaganda": 0.1,
     "liberty": -0.1,
-    "need": 24
+    "need": 270
   },
   "ignore_medias": {
     "subject": "Evaluation de la situation actuelle du pays",
-    "id": 26,
+    "id": 272,
     "type": "a",
     "text": "Le gouvernement a décidé d'ignorer les conseils de contrôler les médias.",
     "propaganda": -0.1,
     "liberty": 0.1,
-    "need": 24
+    "need": 270
   },
   "end_of_the_game_fall": {
-    "id": 100,
+    "id": 273,
     "type": "e",
     "subject": "Fin du jeu",
     "text": "Votre règne a pris fin. Le Zalistan est tombé dans le chaos et la révolte. Votre nom est désormais synonyme de tyrannie et d'oppression. Les citoyens se sont soulevés contre vous, renversant votre régime et réclamant la liberté. Votre famille a été exilée et votre nom effacé de l'histoire du Zalistan. Votre règne est désormais une tache noire dans l'histoire du pays, un avertissement pour les générations futures."
   },
   "end_of_the_game_liberty": {
-    "id": 101,
+    "id": 274,
     "type": "e",
     "subject": "Fin du jeu",
     "text": "Votre règne a pris fin. Le Zalistan est devenu un bastion de liberté et de prospérité. Votre nom est désormais synonyme de paix et de progrès. Les citoyens se souviennent de vous comme d'un dirigeant sage et éclairé, qui a su guider le pays vers un avenir meilleur. Le Zalistan devient dersormais une jeune republique démocratique et prospère."
+  },
+
+  "kids_are_addicted_to_smartphone": {
+    "id": 275,
+    "need": 87,
+    "type": "r",
+    "subject": "Les enfants sont accros aux smartphones",
+    "text": "Des rapports indiquent que de plus en plus d'enfants sont accros aux smartphones. Ils passent des heures à jouer à des jeux en ligne et à regarder des vidéos sur internet.",
+    "stability": -0.1,
+    "choices": [
+      {
+        "text": "Interdire les smartphones pour les enfants",
+        "next": "ban_smartphones_for_kids"
+      },
+      {
+        "text": "Les parent sont aussi accros aux smartphones",
+        "next": "smartphone_non"
+      },
+      {
+        "text": "C'est notre devoir de protéger les enfants",
+        "next": "limit_screen_time"
+      },
+      {
+        "text": "Les parents sont responsables de l'éducation de leurs enfants",
+        "next": "ignore_kids_are_addicted_to_smartphone"
+      }
+    ]
+  },
+    "ban_smartphones_for_kids": {
+        "id": 276,
+        "need": 275,
+        "type": "a",
+        "subject": "Interdiction des smartphones pour les enfants",
+        "text": "Le gouvernement a décidé d'interdire les smartphones pour les enfants. Il faut prendre des mesures fortes pour protéger les enfants et donc protéger l'avenir du pays.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "liberty": -0.1
+    },
+  "limit_screen_time": {
+    "id": 277,
+    "need": 275,
+    "type": "a",
+    "subject": "Limite de temps d'écran",
+    "text": "Le gouvernement a décidé de limiter le temps d'écran pour les enfants. Il est important de protéger les enfants et de les encourager à passer du temps à l'extérieur et à interagir avec les autres.",
+    "stability": 0.1,
+    "propaganda": 0.1,
+    "liberty": -0.1
+  },
+  "ignore_kids_are_addicted_to_smartphone": {
+    "id": 278,
+    "type": "a",
+    "subject": "Les enfants sont accros aux smartphones",
+    "text": "Le gouvernement a décidé d'ignorer le problème. Les parents sont responsables de l'éducation de leurs enfants et doivent prendre des mesures pour limiter leur temps d'écran.",
+    "stability": -0.1,
+    "propaganda": -0.1,
+    "liberty": 0.1,
+    "need": 275
+  },
+  "ignore_critique": {
+    "subject": "Evaluation de la situation actuelle du pays",
+    "id": 279,
+    "type": "a",
+    "text": "Le gouvernement a décidé d'ignorer les critiques. Les citoyens sont libres de s'exprimer et de critiquer le gouvernement.",
+    "stability": -0.1,
+    "propaganda": -0.1,
+    "liberty": 0.1,
+    "need": 262
+  },
+
+    "leave_dark_web": {
+        "subject": "Rumeurs sur le Dark Web",
+        "id": 280,
+        "type": "a",
+        "text": "Le gouvernement a décidé de laisser le Dark Web. Nous avons d'autres priorités à gérer. Laissons les citoyens s'occuper de leurs affaires.",
+        "propaganda": -0.1,
+        "liberty": 0.1,
+        "need": 248
+    },
+    "ignore_organs_sales": {
+        "subject": "Ventes d'organes en ligne",
+        "id": 281,
+        "type": "a",
+        "text": "Le gouvernement a décidé d'ignorer l'augmentation des ventes d'organes en ligne. Cette décision a provoqué des réactions variées parmi les citoyens.",
+        "stability": -0.1,
+        "propaganda": -0.1,
+        "liberty": 0.1,
+        "need": 245
+    },
+
+  "filtrer_les_informations": {
+    "subject": "Ouverture sur le monde et accès à l'information",
+    "id": 282,
+    "type": "a",
+    "text": "Le gouvernement a décidé de filtrer les informations. Cette décision a renforcé le contrôle du gouvernement sur les citoyens.",
+    "stability": 0.1,
+    "propaganda": 0.1,
+    "need": 249
+  },
+  "ne_pas_filtrer_les_informations": {
+    "subject": "Ouverture sur le monde et accès à l'information",
+    "id": 283,
+    "type": "a",
+    "text": "Le gouvernement a décidé de ne pas filtrer les informations. Cette décision a renforcé la liberté des citoyens.",
+    "stability": -0.1,
+    "propaganda": -0.1,
+    "need": 249
   }
 }

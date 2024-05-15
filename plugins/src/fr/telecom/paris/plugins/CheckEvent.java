@@ -58,7 +58,7 @@ public class CheckEvent {
                 ids.add(id);
 
                 // Check if type is valid
-                if (!type.matches("[mrsa]")) {
+                if (!type.matches("[mrsaei]")) {
                     System.out.println("Event "+eventName+" with id " + id + " has invalid type.");
                 }
 
