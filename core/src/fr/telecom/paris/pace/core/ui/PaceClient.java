@@ -248,6 +248,7 @@ public class PaceClient extends Game {
         if (music != null) {
             music.setVolume(volume);
         }
+        settings.flush();
     }
 
     /**
@@ -267,6 +268,7 @@ public class PaceClient extends Game {
     public void setSoundVolume(float volume) {
         volume = Math.max(0, Math.min(1, volume));
         settings.putFloat(Settings.SOUND_VOLUME.name(), volume);
+        settings.flush();
     }
 
     /**
@@ -290,6 +292,7 @@ public class PaceClient extends Game {
         } else {
             Gdx.graphics.setWindowedMode(800, 600);
         }
+        settings.flush();
     }
 
     private enum Settings {

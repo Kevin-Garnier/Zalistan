@@ -47,6 +47,9 @@ public class Settings extends ViewWithPrevious {
         soundVolume = new Slider(0, 100, 10, false, skin);
         fullScreenLabel = new Label(Assets.getInstance().getText("fullscreen"), skin);
         fullScreen = new CheckBox("", skin);
+        fullScreen.setChecked(getClient().isFullScreen());
+        musicVolume.setValue(getClient().getMusicVolume() * 100);
+        soundVolume.setValue(getClient().getSoundVolume() * 100);
         pane = new ScrollPane(null, skin);
 
     }

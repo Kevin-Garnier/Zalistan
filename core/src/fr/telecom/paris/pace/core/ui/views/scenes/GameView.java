@@ -1,10 +1,13 @@
 package fr.telecom.paris.pace.core.ui.views.scenes;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
@@ -55,6 +58,18 @@ public class GameView extends View{
                 getController().openInGameMenu();
             }
         });
+        menuButton.addListener(new InputListener(){
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                if (x < menuButton.getX() || y < menuButton.getY() || x > menuButton.getX() + menuButton.getWidth() || y > menuButton.getY() + menuButton.getHeight()) {
+                    getController().playSound(Assets.getInstance().getSound());
+                    getController().openInGameMenu();
+                    System.out.println("x: " + x + " y: " + y + " button: " + button + " pointer: " + pointer + " menuButton: " + menuButton.getX() + " " + menuButton.getY() + " " + menuButton.getWidth() + " " + menuButton.getHeight());
+                    return true;
+                }
+                return false;
+
+            }
+        });
     }
 
     private void initGameViewUI() {
@@ -65,7 +80,6 @@ public class GameView extends View{
 
 
         Viewport viewport = new ScreenViewport(camera);
-        setStage(viewport);
         setStage(viewport);
         table = new Table();
         table.setFillParent(true);
@@ -99,9 +113,10 @@ public class GameView extends View{
 
         addActor(table);
         addInput(getStage());
-
+        InputMultiplexer input = getInputs();
         documentDialog = new SecretDocumentDialog(getController());
         documentDialog.show(getStage());
+        addInput(menuButton.getStage());
 
     }
 
@@ -145,5 +160,9 @@ public class GameView extends View{
         stability.setValue(getModel().getStability());
         liberty.setValue(getModel().getLiberty());
         propaganda.setValue(getModel().getPropaganda());
+    }
+
+    public TextButton getMenuButton() {
+        return menuButton;
     }
 }

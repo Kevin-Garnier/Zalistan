@@ -143,7 +143,7 @@ public class Controller {
         Preferences prefs = Gdx.app.getPreferences("pace");
         Json json = new Json();
         this.model = json.fromJson(Model.class, prefs.getString("game"));
-        getModel().startGame();
+        getModel().load_story();
         GameView view = new GameView(this, getModel(), getClient());
         setScreen(view);
     }

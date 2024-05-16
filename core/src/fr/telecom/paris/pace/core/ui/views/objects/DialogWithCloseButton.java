@@ -6,10 +6,12 @@ import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
 import com.badlogic.gdx.scenes.scene2d.ui.Dialog;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import fr.telecom.paris.pace.core.ui.Assets;
 import fr.telecom.paris.pace.core.ui.Controller;
 import fr.telecom.paris.pace.core.ui.Model;
+import fr.telecom.paris.pace.core.ui.views.scenes.GameView;
 
 public abstract class DialogWithCloseButton extends Dialog {
     private final CheckBox exitBox;
@@ -42,7 +44,16 @@ public abstract class DialogWithCloseButton extends Dialog {
         this.addListener(new InputListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                TextButton menuButton = ((GameView) controller.getScreen()).getMenuButton();
+                int fix_y = 50;
+                System.out.println("x: " + x + " y: " + y + "\n x_min: " + (menuButton.getX() - dialog.getX()) + " y_min: " + (menuButton.getY() - menuButton.getHeight() - getY() + fix_y) + " x_max: " + (menuButton.getX() + menuButton.getWidth() - dialog.getX()) + " y_max: " + (menuButton.getY() - getY() + 50));
+                if (x >= menuButton.getX() - getX() && y >= menuButton.getY() - menuButton.getHeight() - getY() + fix_y && x <= menuButton.getX() + menuButton.getWidth() - dialog.getX() && y <= menuButton.getY() - getY() + fix_y) {
+                    menuButton.setChecked(true);
+                    System.out.println("x: " + x + " y: " + y + " button: " + button + " pointer: " + pointer + " menuButton: " + menuButton.getX() + " " + menuButton.getY() + " " + menuButton.getWidth() + " " + menuButton.getHeight());
+                    return true;
+                }
                 if (x < 0 || y < 0 || x > getWidth() || y > getHeight()) {
+                    System.out.println("x: " + x + " y: " + y);
                     controller.dialogClosed(dialog);
                     return true;
                 }

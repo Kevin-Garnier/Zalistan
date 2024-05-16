@@ -367,7 +367,7 @@ public class Model implements Json.Serializable {
         load_story();
     }
 
-    public class Event {
+    public static class Event {
         private final String subject;
         private String content;
 
@@ -386,7 +386,20 @@ public class Model implements Json.Serializable {
 
         private final EventTypes type;
 
-        private Event(int id, int need, String subject, String content, float stability, float liberty, float propaganda, String next, ArrayList<EventChoices> choices, char type) {
+        public Event() {
+            this.subject = "";
+            this.content = "";
+            this.stability = 0;
+            this.liberty = 0;
+            this.propaganda = 0;
+            this.id = 0;
+            this.need = 0;
+            this.next = "";
+            this.choices = new ArrayList<>();
+            this.type = EventTypes.MAJOR;
+        }
+
+        public Event(int id, int need, String subject, String content, float stability, float liberty, float propaganda, String next, ArrayList<EventChoices> choices, char type) {
             this.subject = subject;
             this.content = content + "\n";
             this.stability = stability;
@@ -459,9 +472,14 @@ public class Model implements Json.Serializable {
         }
     }
 
-    public class EventChoices {
+    public static class EventChoices {
         private final String text;
         private final String event_name;
+
+        private EventChoices() {
+            this.text = "";
+            this.event_name = "";
+        }
 
         private EventChoices(String text, String event_name) {
             this.text = text;
