@@ -114,6 +114,7 @@ public class MainMenu extends View {
                     @Override
                     public void changed(ChangeEvent event, Actor actor) {
                         getController().playSound(Assets.getInstance().getSound());
+                        getController().showLoadScreen();
                     }
                 }
         );
@@ -124,6 +125,7 @@ public class MainMenu extends View {
                     @Override
                     public void changed(ChangeEvent event, Actor actor) {
                         getController().playSound(Assets.getInstance().getSound());
+                        getController().openSettings();
                     }
                 }
         );

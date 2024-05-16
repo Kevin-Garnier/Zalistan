@@ -22,6 +22,8 @@
     "sound_volume": "Volume des effets sonores",
     "back": "Retour",
     "save": "Sauvegarder",
-  "fullscreen": "Plein écran"
+  "fullscreen": "Plein écran",
+  "no_game_loaded": "Aucune partie sauvegardée n'a été trouvée."
+
 
 }

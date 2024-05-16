@@ -2,7 +2,9 @@ package fr.telecom.paris.pace.core.ui.views.scenes;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Sound;
-import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Camera;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
@@ -29,6 +31,10 @@ public class Settings extends ViewWithPrevious {
 
     private final CheckBox fullScreen;
 
+    private Camera camera;
+
+    private Table table;
+
     private final ScrollPane pane;
     public Settings(View previous, Controller controller, Model model, PaceClient pace) {
         super(previous, controller, model, pace);
@@ -47,26 +53,74 @@ public class Settings extends ViewWithPrevious {
 
     @Override
     public void init() {
-        Viewport viewport = new ScreenViewport();
+        setBackground(new Texture(Gdx.files.internal("background/doors.jpeg")));
+        camera = new OrthographicCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        Viewport viewport = new ScreenViewport(camera);
         viewport.apply();
         initListener();
         setStage(viewport);
-        pane.setActor(drawTable());
-        pane.setColor(Color.BLACK);
-        pane.setScrollingDisabled(true, false);
-        pane.setScrollbarsVisible(true);
-        pane.setCancelTouchFocus(false);
-        pane.setSmoothScrolling(true);
-        Table table = new Table();
+        table = new Table();
+        table.add(drawTable()).expand().center();
+        table.row();
+        table.add(back).expandX().center().pad(30);
         table.setFillParent(true);
-        table.add(pane).expand().fill();
         addActor(table);
         Gdx.input.setInputProcessor(getStage());
     }
 
     @Override
-    public void draw(float delta) {
+    public void resize(int width, int height) {
+        super.resize(width, height);
+        camera.update();
+        getBackground().setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        table.setSize(width / 4.0f, height / 4.0f);
+        resizeTable(table, width, height);
+    }
 
+    private void resizeTable(Table table, int width, int height) {
+        table.setSize(width / 4.0f, height / 4.0f);
+        for (Cell cell : table.getCells()) {
+            cell.size(table.getWidth(), table.getHeight() / 4.0f);
+            if (cell.getActor() instanceof TextButton) {
+                ((TextButton) cell.getActor()).getLabel().setFontScale(table.getScaleX(), table.getScaleY());
+            }
+            if (cell.getActor() instanceof Label) {
+//                ((Label) cell.getActor()).setFontScale(table.getScaleX(), table.getScaleY());
+            }
+            if(cell.getActor() instanceof Image)
+                cell.size(width / 4.0f, height / 4.0f);
+            if(cell.getActor() instanceof Table) {
+                resizeNestedTable(table, (Table) cell.getActor(), width, height);
+            }
+        }
+    }
+
+    private void resizeNestedTable(Table parent, Table table, int width, int height) {
+        for (Cell cell : table.getCells()) {
+            cell.size(parent.getWidth(), parent.getHeight() / 4.0f);
+            if (cell.getActor() instanceof TextButton) {
+                ((TextButton) cell.getActor()).getLabel().setFontScale(parent.getScaleX(), parent.getScaleY());
+            }
+            if (cell.getActor() instanceof Label) {
+                ((Label) cell.getActor()).setFontScale(parent.getScaleX(), parent.getScaleY());
+                cell.size(width/1.5f, height / 4.0f);
+            }
+            if (cell.getActor() instanceof Image)
+                cell.size(width / 4.0f, height / 4.0f);
+        }
+    }
+
+    @Override
+    public void draw(float delta) {
+        getBatch().setTransformMatrix(camera.view);
+        getBatch().setProjectionMatrix(camera.projection);
+        getBatch().begin();
+//        getBatch().setColor(0.5f,0.5f, 0.5f, 1f);
+        getBackground().setColor(0.2f, 0.2f, 0.2f, 1f);
+        getBackground().draw(getBatch());
+//        getBatch().setColor(1,1,1, 1f);
+        getBatch().end();
+        getStage().draw();
     }
 
     private Table drawTable() {
@@ -77,8 +131,6 @@ public class Settings extends ViewWithPrevious {
         Label empty = new Label(
                 "", Assets.getInstance().getSkin()
         );
-
-        table.setFillParent(true);
         table.add(fullScreenLabel).padRight(padR).left();
         table.add(fullScreen).center().pad(padC);
         table.row();
@@ -87,12 +139,6 @@ public class Settings extends ViewWithPrevious {
         table.row();
         table.add(soundVolumeLabel).padRight(padR).left();
         table.add(soundVolume).center().pad(padC);
-        table.row();
-        table.add(back);
-        table.row();
-        table.add(empty);
-        table.row();
-        table.add(empty);
 
         return table;
     }
@@ -107,7 +153,7 @@ public class Settings extends ViewWithPrevious {
                     public void changed(ChangeEvent event, Actor actor) {
                         getController().playSound(buttonSound);
                         getController().back(getPrevious());
-                        pane.cancel();
+
                     }
                 }
         );
@@ -117,7 +163,7 @@ public class Settings extends ViewWithPrevious {
             public void changed(ChangeEvent event, Actor actor) {
                 getController().playSound(buttonSound);
                 getClient().setMusicVolume(musicVolume.getValue() / 100);
-                pane.cancel();
+
             }
         });
         soundVolume.addListener(new ChangeListener() {
@@ -125,7 +171,7 @@ public class Settings extends ViewWithPrevious {
             public void changed(ChangeEvent event, Actor actor) {
                 getController().playSound(buttonSound);
                 getClient().setSoundVolume(soundVolume.getValue() / 100);
-                pane.cancel();
+
             }
         });
 
@@ -134,7 +180,7 @@ public class Settings extends ViewWithPrevious {
             public void changed(ChangeEvent event, Actor actor) {
                 getController().playSound(buttonSound);
                 getClient().setFullScreen(fullScreen.isChecked());
-                pane.cancel();
+
             }
         });
     }

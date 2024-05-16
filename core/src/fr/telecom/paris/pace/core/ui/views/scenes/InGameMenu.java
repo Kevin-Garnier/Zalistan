@@ -95,7 +95,7 @@ public class InGameMenu extends ViewWithPrevious {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 getController().playSound(Assets.getInstance().getSound());
-                getController().stopGame();
+                getController().stopGame(true);
                 getController().openMainMenu();
             }
         });

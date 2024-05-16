@@ -52,7 +52,7 @@ public class GameView extends View{
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 getController().playSound(Assets.getInstance().getSound());
-                getController().nextYear();
+                getController().openInGameMenu();
             }
         });
     }

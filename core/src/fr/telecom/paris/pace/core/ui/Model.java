@@ -1,12 +1,13 @@
 package fr.telecom.paris.pace.core.ui;
 
+import com.badlogic.gdx.utils.Json;
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.JsonValue;
 import fr.telecom.paris.pace.core.utils.RandomDateGenerator;
 
 import java.util.*;
 
-public class Model {
+public class Model implements Json.Serializable {
     JsonValue story;
 
     private int year;
@@ -203,7 +204,6 @@ public class Model {
 
     public void load_story() {
         // Load the story
-        JsonReader reader = new JsonReader();
         story = Assets.getInstance().getStory();
         for (JsonValue event : story.get("dates")) {
             dates.put(event.getInt("year"), event.getString("name"));
@@ -341,6 +341,30 @@ public class Model {
 
     public boolean isGameOver() {
         return game_over;
+    }
+
+    @Override
+    public void write(Json json) {
+        json.writeValue("year", year);
+        json.writeValue("stability", stability);
+        json.writeValue("liberty", liberty);
+        json.writeValue("propaganda", propaganda);
+        json.writeValue("current_event", current_event);
+        json.writeValue("randoms", randoms);
+        json.writeValue("randoms_ids_done", randoms_ids_done);
+    }
+
+    @Override
+    public void read(Json json, JsonValue jsonData) {
+        year = jsonData.getInt("year");
+        stability = jsonData.getFloat("stability");
+        liberty = jsonData.getFloat("liberty");
+        propaganda = jsonData.getFloat("propaganda");
+        current_event = json.readValue(Event.class, jsonData.get("current_event"));
+        randoms = json.readValue(ArrayList.class, jsonData.get("randoms"));
+        randoms_ids_done = json.readValue(HashSet.class, jsonData.get("randoms_ids_done"));
+        dates = new HashMap<>();
+        load_story();
     }
 
     public class Event {

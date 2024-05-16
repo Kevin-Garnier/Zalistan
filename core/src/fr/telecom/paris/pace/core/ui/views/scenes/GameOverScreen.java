@@ -1,4 +1,4 @@
-package fr.telecom.paris.pace.core.ui;
+package fr.telecom.paris.pace.core.ui.views.scenes;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Camera;
@@ -11,6 +11,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import fr.telecom.paris.pace.core.ui.Assets;
+import fr.telecom.paris.pace.core.ui.Controller;
+import fr.telecom.paris.pace.core.ui.Model;
+import fr.telecom.paris.pace.core.ui.PaceClient;
 import fr.telecom.paris.pace.core.ui.views.scenes.MainMenu;
 import fr.telecom.paris.pace.core.ui.views.scenes.View;
 
@@ -63,7 +67,7 @@ next.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 getController().playSound(Assets.getInstance().getSound());
-                getController().stopGame();
+                getController().stopGame(false);
                 getController().openMainMenu();
             }
         });

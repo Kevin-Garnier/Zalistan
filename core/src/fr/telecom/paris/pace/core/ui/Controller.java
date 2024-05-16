@@ -1,12 +1,17 @@
 package fr.telecom.paris.pace.core.ui;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Interpolation;
+import com.badlogic.gdx.utils.Json;
 import com.badlogic.gdx.utils.Timer;
 import fr.telecom.paris.pace.core.ui.views.objects.DialogWithCloseButton;
 import fr.telecom.paris.pace.core.ui.views.scenes.*;
+
+import java.util.Calendar;
+import java.util.GregorianCalendar;
 
 import static com.badlogic.gdx.scenes.scene2d.actions.Actions.fadeOut;
 
@@ -44,7 +49,7 @@ public class Controller {
     public void openSettings() {
         Model model = getModel();
         getClient().getAssets().load();
-//        setScreen(new Settings(getScreen(), this, model, getClient()));
+        setScreen(new Settings(getScreen(), this, model, getClient()));
     }
 
     public void back(View previous) {
@@ -84,7 +89,9 @@ public class Controller {
     /**
      * Stop the game.
      */
-    public void stopGame() {
+    public void stopGame(boolean save) {
+        if (save)
+            saveGame();
         getModel().dispose();
     }
 
@@ -101,7 +108,7 @@ public class Controller {
 
     public void nextYear() {
         if (getModel().isGameOver()) {
-
+            destroySave();
             setScreen(new GameOverScreen(this, getModel(), getClient()));
             return;
         }
@@ -118,6 +125,35 @@ public class Controller {
         }
         getModel().nextYear(choice);
         switchScreen();
+    }
+
+    public void saveGame() {
+        Preferences prefs = Gdx.app.getPreferences("pace");
+        Json json = new Json();
+        prefs.putString("game", json.toJson(getModel()));
+        prefs.putInteger("year", getModel().getYear());
+        GregorianCalendar gc = new GregorianCalendar();
+        String date = gc.get(Calendar.DAY_OF_MONTH) + "/" + (gc.get(Calendar.MONTH) + 1) + "/" + gc.get(Calendar.YEAR);
+        prefs.putString("date", date);
+        prefs.flush();
+
+    }
+
+    public void loadGame() {
+        Preferences prefs = Gdx.app.getPreferences("pace");
+        Json json = new Json();
+        this.model = json.fromJson(Model.class, prefs.getString("game"));
+        getModel().startGame();
+        GameView view = new GameView(this, getModel(), getClient());
+        setScreen(view);
+    }
+
+    public void sendDataToServer() {
+        // TODO
+    }
+
+    public void receiveDataFromServer() {
+        // TODO
     }
 
 
@@ -171,5 +207,24 @@ public class Controller {
     private void loadNewEvent() {
         getModel().loadNewEvent();
         ((GameView)getScreen()).showDocument();
+    }
+
+    public void showLoadScreen() {
+        Preferences prefs = Gdx.app.getPreferences("pace");
+        if (prefs.contains("game") && prefs.contains("year") && prefs.contains("date")){
+            String date = prefs.getString("date");
+            int year = prefs.getInteger("year");
+            setScreen(new LoadScreen(this, getModel(), getClient(), true, date, year));
+        } else {
+            setScreen(new LoadScreen(this, getModel(), getClient()));
+        }
+    }
+
+    private void destroySave() {
+        Preferences prefs = Gdx.app.getPreferences("pace");
+        prefs.remove("game");
+        prefs.remove("year");
+        prefs.remove("date");
+        prefs.flush();
     }
 }
