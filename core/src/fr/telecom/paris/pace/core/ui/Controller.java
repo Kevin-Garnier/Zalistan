@@ -6,12 +6,15 @@ import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.utils.Json;
+import com.badlogic.gdx.utils.JsonValue;
 import com.badlogic.gdx.utils.Timer;
 import fr.telecom.paris.pace.core.ui.views.objects.DialogWithCloseButton;
 import fr.telecom.paris.pace.core.ui.views.scenes.*;
 
-import java.util.Calendar;
-import java.util.GregorianCalendar;
+import java.util.ArrayList;
+import java.util.Date;
+
+import fr.telecom.paris.pace.core.utils.NetUtils;
 
 import static com.badlogic.gdx.scenes.scene2d.actions.Actions.fadeOut;
 
@@ -110,6 +113,7 @@ public class Controller {
         if (getModel().isGameOver()) {
             destroySave();
             setScreen(new GameOverScreen(this, getModel(), getClient()));
+            sendDataToServer(getModel().getPlayerEndState());
             return;
         }
         getModel().nextYear();
@@ -119,8 +123,9 @@ public class Controller {
 
     public void nextYear(Model.EventChoices choice) {
         if (getModel().isGameOver()) {
-
+            destroySave();
             setScreen(new GameOverScreen(this, getModel(), getClient()));
+            sendDataToServer(getModel().getPlayerEndState());
             return;
         }
         getModel().nextYear(choice);
@@ -132,9 +137,9 @@ public class Controller {
         Json json = new Json();
         prefs.putString("game", json.toJson(getModel()));
         prefs.putInteger("year", getModel().getYear());
-        GregorianCalendar gc = new GregorianCalendar();
-        String date = gc.get(Calendar.DAY_OF_MONTH) + "/" + (gc.get(Calendar.MONTH) + 1) + "/" + gc.get(Calendar.YEAR);
-        prefs.putString("date", date);
+        Date date = new Date();
+    String dateString = date.getDate() + "/" + (date.getMonth() + 1) + "/" + date.getYear();
+        prefs.putString("date", dateString);
         prefs.flush();
 
     }
@@ -148,8 +153,25 @@ public class Controller {
         setScreen(view);
     }
 
-    public void sendDataToServer() {
-        // TODO
+    public void sendDataToServer(int playerEndState) {
+        // Create a new JsonValue
+        JsonValue jsonValue = new JsonValue(JsonValue.ValueType.object);
+
+        // Convert ArrayList to JsonValue array and add randomIds and majorIds from the Model to the JsonValue;
+        jsonValue.addChild("ids", convertListToJsonValueArray(new ArrayList<>(model.getEventsDone())));
+        // Add playerEndState to the JsonValue
+        jsonValue.addChild("end_state", new JsonValue(playerEndState));
+
+        // Send the JsonValue to the server
+        NetUtils.sendJsonToServer(jsonValue);
+    }
+
+    private JsonValue convertListToJsonValueArray(ArrayList<Integer> list) {
+        JsonValue array = new JsonValue(JsonValue.ValueType.array);
+        for (Integer item : list) {
+            array.addChild(new JsonValue(item));
+        }
+        return array;
     }
 
     public void receiveDataFromServer() {
@@ -197,7 +219,8 @@ public class Controller {
                 if (getModel().isGameOver()) {
                     nextYear();
                 }
-                ((GameView) getScreen()).updateBars();
+                if (getScreen() instanceof GameView)
+                    ((GameView) getScreen()).updateBars();
             } else {
                 nextYear();
             }

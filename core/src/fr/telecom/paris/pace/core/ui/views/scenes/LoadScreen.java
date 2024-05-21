@@ -88,17 +88,18 @@ public class LoadScreen extends View {
         table.setFillParent(true);
         Table loadingTable = new Table();
         if (this.hasGameLoaded) {
-            Texture texture = new Texture(Gdx.files.internal("background/dictator_office.jpeg"));
+
+            Texture texture = Assets.getInstance().get(Assets.AssetDir.BACKGROUND.path() + "dictator_office.jpeg", Texture.class);
             Image mini = new Image(texture);
             Label yearLabel = new Label(Integer.toString(year), Assets.getInstance().getSkin());
+            yearLabel.setAlignment(1);
             Label dateLabel = new Label(date, Assets.getInstance().getSkin());
-            loadingTable.add(mini).pad(10).center();
-            loadingTable.add(yearLabel).pad(10);
+            dateLabel.setAlignment(1);
+            loadingTable.add(mini).expand().pad(10);
+            loadingTable.add(yearLabel).expand().pad(10);
             loadingTable.row();
-            loadingTable.add();
-            loadingTable.add();
-            loadingTable.add();
-            loadingTable.add(dateLabel).right().expand().fill().pad(10);
+            loadingTable.add().expand().pad(10);
+            loadingTable.add(dateLabel).expand().pad(10);
 
         } else {
             TextButton loading = new TextButton(Assets.getInstance().getText("no_game_loaded"), Assets.getInstance().getSkin());
@@ -112,7 +113,7 @@ public class LoadScreen extends View {
             buttons.add(load).expand().pad(10).fill();
         }
 
-        table.add(loadingTable).expand().center().fillX().pad(10);
+        table.add(loadingTable).center().expand().pad(10);
         table.row().bottom();
         table.add(buttons).expand().center().fillX().pad(10);
 
@@ -151,7 +152,7 @@ public class LoadScreen extends View {
                 ((TextButton) cell.getActor()).getLabel().setFontScale(table.getScaleX(), table.getScaleY());
                 }
             if (cell.getActor() instanceof Label) {
-//                ((Label) cell.getActor()).setFontScale(table.getScaleX(), table.getScaleY());
+                ((Label) cell.getActor()).setFontScale(table.getScaleX(), table.getScaleY());
             }
             if(cell.getActor() instanceof Image)
                 cell.size(width / 4.0f, height / 4.0f);

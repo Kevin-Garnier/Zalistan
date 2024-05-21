@@ -24,9 +24,6 @@ public class GameOverScreen extends View {
     }
 
     private TextButton mainMenu;
-
-    private TextButton next;
-
     private Camera camera;
 
     private Table table;
@@ -40,29 +37,20 @@ public class GameOverScreen extends View {
         Skin skin = Assets.getInstance().getSkin();
         camera = new OrthographicCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         setStage(new ScreenViewport(camera));
-        next = new TextButton("Suivant", skin);
         mainMenu = new TextButton("Main Menu", skin);
         addActor(initTable());
         initListener();
-        setBackground(new Texture(Gdx.files.internal("background/dictator_office.jpeg")));
+        setBackground(Assets.getInstance().get(Assets.AssetDir.BACKGROUND.path() + "dictator_office.jpeg", Texture.class));
     }
 
     private Table initTable() {
         table = new Table();
         table.setFillParent(true);
         table.add(mainMenu).expand();
-        table.row();
-        table.add(next).expand();
         return table;
     }
 
     private void initListener() {
-next.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                getController().playSound(Assets.getInstance().getSound());
-            }
-        });
         mainMenu.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {

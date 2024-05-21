@@ -52,6 +52,7 @@ public class MainMenu extends View {
         backgroundSprite.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
         setBackground(backgroundSprite);
+        setBackground(Assets.getInstance().get(Assets.AssetDir.BACKGROUND.path() + "doors.jpeg", Texture.class));
 
         setStage(viewport);
         addActor(drawTable());

@@ -57,6 +57,7 @@ public class Settings extends ViewWithPrevious {
     @Override
     public void init() {
         setBackground(new Texture(Gdx.files.internal("background/doors.jpeg")));
+        setBackground(Assets.getInstance().get(Assets.AssetDir.BACKGROUND.path() + "doors.jpeg", Texture.class));
         camera = new OrthographicCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         Viewport viewport = new ScreenViewport(camera);
         viewport.apply();
@@ -137,9 +138,9 @@ public class Settings extends ViewWithPrevious {
         table.add(fullScreenLabel).padRight(padR).left();
         table.add(fullScreen).center().pad(padC);
         table.row();
-        table.add(musicVolumeLabel).padRight(padR).left();
-        table.add(musicVolume).center().pad(padC);
-        table.row();
+//        table.add(musicVolumeLabel).padRight(padR).left();
+//        table.add(musicVolume).center().pad(padC);
+//        table.row();
         table.add(soundVolumeLabel).padRight(padR).left();
         table.add(soundVolume).center().pad(padC);
 

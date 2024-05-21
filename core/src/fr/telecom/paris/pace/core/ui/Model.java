@@ -1,7 +1,6 @@
 package fr.telecom.paris.pace.core.ui;
 
 import com.badlogic.gdx.utils.Json;
-import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.JsonValue;
 import fr.telecom.paris.pace.core.utils.RandomDateGenerator;
 
@@ -12,15 +11,13 @@ public class Model implements Json.Serializable {
 
     private int year;
 
-    private boolean game_over;
+    private boolean gameOver;
 
-    private Event current_event;
+    private Event currentEvent;
 
     private ArrayList<Event> randoms;
 
-    private HashSet<Integer> randoms_ids_done;
-
-    private HashSet<Integer> major_events_done;
+    private HashSet<Integer> eventsDone;
 
     private float stability;
 
@@ -32,17 +29,22 @@ public class Model implements Json.Serializable {
 
     private RandomDateGenerator rdDate;
 
+    private PlayerEndState playerEndState;
+
+    private static final int END_YEAR = 2024;
+
+    private int difficulty = 2;
+
     public Model() {
         this.stability = -1;
         this.liberty = -1;
         this.year = -1;
         this.propaganda = -1;
         randoms = new ArrayList<>();
-        randoms_ids_done = new HashSet<>();
-        major_events_done = new HashSet<>();
+        eventsDone = new HashSet<>();
         dates = new HashMap<>();
         rdDate = new RandomDateGenerator();
-        game_over = false;
+        gameOver = false;
     }
     public void dispose() {
     }
@@ -72,7 +74,7 @@ public class Model implements Json.Serializable {
     }
 
     public String getYearString() {
-        if (game_over)
+        if (gameOver)
             return "Fin";
         return Integer.toString(year);
 
@@ -85,18 +87,18 @@ public class Model implements Json.Serializable {
             loadEvent(event_name);
         } else {
             Random random = new Random();
-            current_event = randoms.get(random.nextInt(randoms.size()));
+            currentEvent = randoms.get(random.nextInt(randoms.size()));
         }
-        stability += current_event.stability*2;
-        liberty += current_event.liberty*2;
-        propaganda += current_event.propaganda*2;
-        notify_country_status();
-        check_game_status();
+        stability += currentEvent.stability* difficulty;
+        liberty += currentEvent.liberty*difficulty;
+        propaganda += currentEvent.propaganda*difficulty;
+        notifyCountryStatus();
+        checkGameStatus();
 
 
     }
 
-    private void check_game_status() {
+    private void checkGameStatus() {
         if (stability <= 0 || liberty >=1) {
             end_of_game();
             return;
@@ -116,34 +118,48 @@ public class Model implements Json.Serializable {
     public void nextYear(EventChoices choice) {
         year++;
         loadEvent(choice.event_name);
-        stability += current_event.stability;
-        liberty += current_event.liberty;
-        propaganda += current_event.propaganda;
-        notify_country_status();
-        check_game_status();
+        eventsDone.add(currentEvent.id);
+        stability += currentEvent.stability;
+        liberty += currentEvent.liberty;
+        propaganda += currentEvent.propaganda;
+        notifyCountryStatus();
+        checkGameStatus();
+        cleanEvents();
+    }
+
+    private void cleanEvents() {
+        for (Integer remove : currentEvent.removes) {
+            eventsDone.remove(remove);
+        }
+        for (Event random : randoms) {
+            if (!eventsDone.contains(random.need) && random.need != -1){
+                eventsDone.remove(random.id);
+            }
+        }
+        randoms.removeIf(event -> !eventsDone.contains(event.need) && event.need != -1);
     }
 
     private void paradox() {
-        current_event.content += "\n"+Assets.getInstance().getText("paradox");
+        currentEvent.content += "\n"+Assets.getInstance().getText("paradox");
         if (stability <= 0.3) {
             stability -= 0.5f;
-            current_event.content += "\n"+Assets.getInstance().getText("stability_down");
+            currentEvent.content += "\n"+Assets.getInstance().getText("stability_down");
         }
     }
 
     private void end_of_propaganda() {
-        current_event.content += "\n"+Assets.getInstance().getText("end_of_propaganda");
+        currentEvent.content += "\n"+Assets.getInstance().getText("end_of_propaganda");
         if (liberty <= 0.3) {
             stability -= 0.5f;
-            current_event.content += "\n"+Assets.getInstance().getText("stability_down");
+            currentEvent.content += "\n"+Assets.getInstance().getText("stability_down");
         }
     }
 
     private void end_of_liberty() {
-        current_event.content += "\n"+Assets.getInstance().getText("end_of_liberty");
+        currentEvent.content += "\n"+Assets.getInstance().getText("end_of_liberty");
         if (propaganda <= 0.8) {
             stability -= 0.5f;
-            current_event.content += "\n"+Assets.getInstance().getText("stability_down");
+            currentEvent.content += "\n"+Assets.getInstance().getText("stability_down");
         }
 
     }
@@ -151,13 +167,20 @@ public class Model implements Json.Serializable {
     private void end_of_game() {
         if (stability <= 0) {
             loadEvent("end_of_the_game_fall");
-            game_over = true;
+            playerEndState = PlayerEndState.LOSE_STABILITY;
+            gameOver = true;
             return;
         }
         if (liberty >= 1) {
             loadEvent("end_of_the_game_liberty");
-            game_over = true;
+            playerEndState = PlayerEndState.LOSE_LIBERTY;
+            gameOver = true;
             return;
+        }
+        if (year == END_YEAR) {
+            loadEvent("end_of_the_game_time");
+            playerEndState = PlayerEndState.WIN;
+            gameOver = true;
         }
     }
 
@@ -173,24 +196,24 @@ public class Model implements Json.Serializable {
         return stability;
     }
 
-    private void notify_country_status() {
+    private void notifyCountryStatus() {
         if (stability >= 1) {
-            current_event.content += "\n"+Assets.getInstance().getText("stability_max");
+            currentEvent.content += "\n"+Assets.getInstance().getText("stability_max");
         }
         if (stability <= 0) {
-            current_event.content += "\n"+Assets.getInstance().getText("stability_min");
+            currentEvent.content += "\n"+Assets.getInstance().getText("stability_min");
         }
         if (liberty >= 1) {
-            current_event.content += "\n"+Assets.getInstance().getText("liberty_max");
+            currentEvent.content += "\n"+Assets.getInstance().getText("liberty_max");
         }
         if (liberty <= 0) {
-            current_event.content += "\n"+Assets.getInstance().getText("liberty_min");
+            currentEvent.content += "\n"+Assets.getInstance().getText("liberty_min");
         }
         if (propaganda >= 1) {
-            current_event.content += "\n"+Assets.getInstance().getText("propaganda_max");
+            currentEvent.content += "\n"+Assets.getInstance().getText("propaganda_max");
         }
         if (propaganda <= 0) {
-            current_event.content += "\n"+Assets.getInstance().getText("propaganda_min");
+            currentEvent.content += "\n"+Assets.getInstance().getText("propaganda_min");
         }
     }
 
@@ -213,19 +236,7 @@ public class Model implements Json.Serializable {
 
     public void loadEvent(String event) {
         JsonValue event_json = story.get(event);
-        current_event = loadEvent(event_json);
-
-        if (event_json.has("removes")) {
-            for (JsonValue remove : event_json.get("removes")) {
-                randoms_ids_done.remove(remove.getInt("id"));
-                major_events_done.remove(remove.getInt("id"));
-            }
-            for (Event random : randoms) {
-                if (!major_events_done.contains(random.need)) {
-                    randoms_ids_done.remove(random.id);
-                }
-            }
-        }
+        currentEvent = loadEvent(event_json);
     }
 
     public Event loadEvent(JsonValue event) {
@@ -235,6 +246,7 @@ public class Model implements Json.Serializable {
         float liberty = 0;
         float propaganda = 0;
         ArrayList<EventChoices> choices = new ArrayList<>();
+        ArrayList<Integer> removes = new ArrayList<>();
         int id = event.getInt("id");
         String next = null;
         if (event.has("next")) {
@@ -245,17 +257,6 @@ public class Model implements Json.Serializable {
             need = event.getInt("need");
         }
         char type = event.getChar("type");
-        switch (type) {
-            case 'm':
-                major_events_done.add(event.getInt("id"));
-                dates.remove(year);
-                break;
-            case 'r':
-                randoms_ids_done.add(event.getInt("id"));
-                break;
-            default:
-                break;
-        }
         if (event.has("choices")) {
             for (JsonValue choice : event.get("choices")) {
                 choices.add(new EventChoices(choice.getString("text"), choice.getString("next", "")));
@@ -276,11 +277,16 @@ public class Model implements Json.Serializable {
                 randoms.add(loadEvent(random_event));
             }
         }
-        return new Event(id, need, subject, content, stability, liberty, propaganda, next, choices, type);
+        if (event.has("removes")) {
+            for (JsonValue remove : event.get("removes")) {
+                removes.add(remove.asInt());
+            }
+        }
+        return new Event(id, need, subject, content, stability, liberty, propaganda, next, choices, type, removes);
     }
 
     public String getContent() {
-        return current_event.getContent();
+        return currentEvent.getContent();
     }
 
     public String getDate() {
@@ -289,15 +295,15 @@ public class Model implements Json.Serializable {
     }
 
     public ArrayList<EventChoices> getChoices() {
-        return current_event.choices;
+        return currentEvent.choices;
     }
 
     public String getSubject() {
-        return current_event.getSubject();
+        return currentEvent.getSubject();
     }
 
     public Event getCurrentEvent() {
-        return current_event;
+        return currentEvent;
     }
 
     public void loadNewEvent() {
@@ -306,12 +312,12 @@ public class Model implements Json.Serializable {
             loadEvent(event_name);
         } else {
             Random random = new Random();
-            current_event = randoms.get(random.nextInt(randoms.size()));
+            currentEvent = randoms.get(random.nextInt(randoms.size()));
         }
-        stability += current_event.stability;
-        liberty += current_event.liberty;
-        propaganda += current_event.propaganda;
-        notify_country_status();
+        stability += currentEvent.stability * difficulty;
+        liberty += currentEvent.liberty * difficulty;
+        propaganda += currentEvent.propaganda * difficulty;
+        notifyCountryStatus();
         if (stability <= 0 || liberty >=1) {
             end_of_game();
         }
@@ -327,20 +333,25 @@ public class Model implements Json.Serializable {
         }
     }
 
+
+    public HashSet<Integer> getEventsDone() {
+        return eventsDone;
+    }
+
     public float getOldStability() {
-        return stability - current_event.stability;
+        return stability - currentEvent.stability;
     }
 
     public float getOldLiberty() {
-        return liberty - current_event.liberty;
+        return liberty - currentEvent.liberty;
     }
 
     public float getOldPropaganda() {
-        return propaganda - current_event.propaganda;
+        return propaganda - currentEvent.propaganda;
     }
 
     public boolean isGameOver() {
-        return game_over;
+        return gameOver;
     }
 
     @Override
@@ -349,9 +360,9 @@ public class Model implements Json.Serializable {
         json.writeValue("stability", stability);
         json.writeValue("liberty", liberty);
         json.writeValue("propaganda", propaganda);
-        json.writeValue("current_event", current_event);
+        json.writeValue("current_event", currentEvent);
         json.writeValue("randoms", randoms);
-        json.writeValue("randoms_ids_done", randoms_ids_done);
+        json.writeValue("events_done", eventsDone);
     }
 
     @Override
@@ -360,11 +371,24 @@ public class Model implements Json.Serializable {
         stability = jsonData.getFloat("stability");
         liberty = jsonData.getFloat("liberty");
         propaganda = jsonData.getFloat("propaganda");
-        current_event = json.readValue(Event.class, jsonData.get("current_event"));
+        currentEvent = json.readValue(Event.class, jsonData.get("current_event"));
         randoms = json.readValue(ArrayList.class, jsonData.get("randoms"));
-        randoms_ids_done = json.readValue(HashSet.class, jsonData.get("randoms_ids_done"));
+        eventsDone = json.readValue(HashSet.class, jsonData.get("events_done"));
         dates = new HashMap<>();
         load_story();
+    }
+
+    public int getPlayerEndState() {
+        switch (playerEndState) {
+            case LOSE_LIBERTY:
+                return 1;
+            case LOSE_STABILITY:
+                return 2;
+            case WIN:
+                return 3;
+            default:
+                return 0;
+        }
     }
 
     public static class Event {
@@ -386,6 +410,8 @@ public class Model implements Json.Serializable {
 
         private final EventTypes type;
 
+        private ArrayList<Integer> removes;
+
         public Event() {
             this.subject = "";
             this.content = "";
@@ -397,9 +423,10 @@ public class Model implements Json.Serializable {
             this.next = "";
             this.choices = new ArrayList<>();
             this.type = EventTypes.MAJOR;
+            this.removes = new ArrayList<>();
         }
 
-        public Event(int id, int need, String subject, String content, float stability, float liberty, float propaganda, String next, ArrayList<EventChoices> choices, char type) {
+        public Event(int id, int need, String subject, String content, float stability, float liberty, float propaganda, String next, ArrayList<EventChoices> choices, char type, ArrayList<Integer> removes) {
             this.subject = subject;
             this.content = content + "\n";
             this.stability = stability;
@@ -410,6 +437,7 @@ public class Model implements Json.Serializable {
             this.next = next;
             this.choices = choices;
             this.type = compute_type(type);
+            this.removes = removes;
             notify_modifications();
         }
 
@@ -498,5 +526,12 @@ public class Model implements Json.Serializable {
         ANSWER,
         END,
         INTRODUCTION
+    }
+
+    public enum PlayerEndState {
+        WIN,
+        LOSE_LIBERTY,
+        LOSE_STABILITY,
+
     }
 }

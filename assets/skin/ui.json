@@ -1,16 +1,25 @@
 {
-"BitmapFont": {
+"com.badlogic.gdx.graphics.g2d.BitmapFont": {
 	"font-export": {
-		"file": "font-export.fnt"
+		"file": "font-export.fnt",
+		"scaledSize": -1,
+		"markupEnabled": false,
+		"flip": false
 	},
 	"font": {
-		"file": "font-export.fnt"
+		"file": "font-export.fnt",
+		"scaledSize": -1,
+		"markupEnabled": false,
+		"flip": false
 	},
 	"title": {
-		"file": "font-title-export.fnt"
+		"file": "font-title-export.fnt",
+		"scaledSize": -1,
+		"markupEnabled": false,
+		"flip": false
 	}
 },
-"Color": {
+"com.badlogic.gdx.graphics.Color": {
 	"RGBA_0_0_0_255": {
 		"r": 0,
 		"g": 0,
@@ -36,7 +45,7 @@
 		"a": 1
 	}
 },
-"TintedDrawable": {
+"com.badlogic.gdx.scenes.scene2d.ui.Skin$TintedDrawable": {
 	"tan": {
 		"name": "white",
 		"color": {
@@ -74,13 +83,13 @@
 		}
 	}
 },
-"ButtonStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.Button$ButtonStyle": {
 	"default": {
 		"up": "button",
 		"down": "button-pressed"
 	}
 },
-"CheckBoxStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.CheckBox$CheckBoxStyle": {
 	"default": {
 		"checkboxOn": "checkbox-pressed",
 		"checkboxOff": "checkbox",
@@ -94,13 +103,13 @@
 		"fontColor": "black"
 	}
 },
-"ImageButtonStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.ImageButton$ImageButtonStyle": {
 	"default": {
 		"up": "button",
 		"down": "button-pressed"
 	}
 },
-"ImageTextButtonStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.ImageTextButton$ImageTextButtonStyle": {
 	"default": {
 		"font": "font",
 		"fontColor": "black",
@@ -108,7 +117,7 @@
 		"down": "button-pressed"
 	}
 },
-"LabelStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.Label$LabelStyle": {
 	"default": {
 		"font": "font",
 		"fontColor": "white"
@@ -121,7 +130,7 @@
 		"fontColor": "black"
 	}
 },
-"ListStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.List$ListStyle": {
 	"default": {
 		"font": "font",
 		"fontColorSelected": "black",
@@ -130,7 +139,7 @@
 		"background": "list"
 	}
 },
-"ProgressBarStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.ProgressBar$ProgressBarStyle": {
 	"default-horizontal": {
 		"background": "progress-bar-horizontal",
 		"knobBefore": "progress-bar-knob-horizontal"
@@ -140,7 +149,7 @@
 		"knobBefore": "progress-bar-knob-vertical"
 	}
 },
-"ScrollPaneStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.ScrollPane$ScrollPaneStyle": {
 	"default": {
 		"hScrollKnob": "hscroll",
 		"vScrollKnob": "scrollbar-knob-vertical"
@@ -149,7 +158,7 @@
 		"background": "clear"
 	}
 },
-"SelectBoxStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.SelectBox$SelectBoxStyle": {
 	"default": {
 		"font": "font",
 		"fontColor": "black",
@@ -158,7 +167,7 @@
 		"listStyle": "default"
 	}
 },
-"SliderStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.Slider$SliderStyle": {
 	"default-horizontal": {
 		"background": "slider-horizontal",
 		"knob": "slider-knob-horizontal"
@@ -168,7 +177,7 @@
 		"knob": "slider-knob-vertical"
 	}
 },
-"SplitPaneStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.SplitPane$SplitPaneStyle": {
 	"default-horizontal": {
 		"handle": "splitpane-horizontal"
 	},
@@ -176,7 +185,7 @@
 		"handle": "splitpane-vertical"
 	}
 },
-"TextButtonStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.TextButton$TextButtonStyle": {
 	"default": {
 		"font": "font",
 		"fontColor": "black",
@@ -184,7 +193,7 @@
 		"down": "button-pressed"
 	}
 },
-"TextFieldStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.TextField$TextFieldStyle": {
 	"default": {
 		"font": "font",
 		"fontColor": "black",
@@ -193,30 +202,30 @@
 		"selection": "tan"
 	}
 },
-"TextTooltipStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.TextTooltip$TextTooltipStyle": {
 	"default": {
 		"label": "default"
 	}
 },
-"TreeStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.Tree$TreeStyle": {
 	"default": {
 		"plus": "plus",
 		"minus": "minus",
 		"selection": "tan"
 	}
 },
-"WindowStyle": {
+"com.badlogic.gdx.scenes.scene2d.ui.Window$WindowStyle": {
 	"default": {
-		"background": "window",
-		"titleFont": "font"
-		"titleFontColor": black
+		"background": "document_empty",
+		"titleFont": "font",
+		"titleFontColor": "black"
 	},
 	"empty": {
 		"background": "clear",
 		"titleFont": "font"
 	},
 	"dialog": {
-		"background": "window",
+		"background": "document_640",
 		"titleFont": "font",
 		"stageBackground": "dialog-bg"
 	},

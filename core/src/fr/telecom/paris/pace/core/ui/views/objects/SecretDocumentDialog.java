@@ -46,7 +46,8 @@ public class SecretDocumentDialog extends DialogWithCloseButton {
         getContentTable().row();
         getContentTable().add(create_buttons()).expand().fill();
 //        document.update(getController().getModel());
-        setSize(Gdx.graphics.getWidth()/1.5f, Gdx.graphics.getHeight());
+        getBackground().setMinWidth(0);
+        setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         this.setSkin(Assets.getInstance().get(Assets.AssetDir.SKIN.path() + "ui.json", Skin.class));
     }
 
@@ -66,18 +67,20 @@ public class SecretDocumentDialog extends DialogWithCloseButton {
     private Table createTable() {
         Skin skin = Assets.getInstance().getSkin();
 
-        title = new Label("Top Secret Document", skin);
-        subject = new Label("Subject: ", skin);
-        date = new Label("Date: ", skin);
-        content = new Label("Content: ", skin);
+        title = new Label(Assets.getInstance().getText("document_title"), skin);
+        subject = new Label(Assets.getInstance().getText("document_subject") + " : ", skin);
+        date = new Label(Assets.getInstance().getText("document_date") + " : ", skin);
+        content = new Label(Assets.getInstance().getText("document_content") + " : ", skin);
         content.setWrap(true);
         subject.setWrap(true);
         // Underline the subject
         subject.getStyle().font.getData().markupEnabled = true;
-        date.setColor(0,0,0,1);
-        content.setColor(0,0,0,1);
-        title.setColor(0,0,0,1);
-        subject.setColor(0,0,0,1);
+        date.setColor(0, 0, 0, 1);
+        content.setColor(0, 0, 0, 1);
+        title.setColor(200, 0, 0, 1);
+        subject.setColor(0, 0, 0, 1);
+
+
 
         table = new Table();
 
@@ -92,12 +95,23 @@ public class SecretDocumentDialog extends DialogWithCloseButton {
         table.row();
 
         table.add(content).expandX().fill().pad(10).top();
+
+        float fontScale = 1.5f;
+        float titleScale = 1.2f;
+        if (Gdx.graphics.getWidth() / 800 > 2 || Gdx.graphics.getWidth() / 600 > 2) {
+            fontScale = 1.2f;
+            titleScale = 1;
+        }
+        title.setFontScale( table.getScaleX() / titleScale,table.getScaleY()/ titleScale);
+        subject.setFontScale( table.getScaleX()/ fontScale,table.getScaleY()/ fontScale);
+        date.setFontScale(table.getScaleX()/ fontScale,table.getScaleY()/ fontScale);
+        content.setFontScale(table.getScaleX()/ fontScale,table.getScaleY()/ fontScale);
         return table;
     }
 
     public void update() {
-        subject.setText("Subject: " + getController().getModel().getSubject());
-        date.setText("Date: " + getController().getModel().getDate());
+        subject.setText(Assets.getInstance().getText("document_subject") + " : " + getController().getModel().getSubject());
+        date.setText(Assets.getInstance().getText("document_date")+ " : " + getController().getModel().getDate());
         content.setText(getController().getModel().getContent());
     }
 
@@ -123,8 +137,14 @@ public class SecretDocumentDialog extends DialogWithCloseButton {
         setSize(width/scaleX, height/scaleY);
         setPosition(width /2f - getWidth()/2f ,height/2f - getHeight()/2f);
         float fontScale = 1.5f;
-        title.setFontScale(table.getScaleX() / fontScale,table.getScaleY()/ fontScale);
-        subject.setFontScale(table.getScaleX()/ fontScale,table.getScaleY()/ fontScale);
+        float titleScale = 1.2f;
+        if (Gdx.graphics.getWidth() / 800 > 2 || Gdx.graphics.getWidth() / 600 > 2) {
+            fontScale = 1.2f;
+            titleScale = 1;
+        }
+
+        title.setFontScale( table.getScaleX() / titleScale,table.getScaleY()/ titleScale);
+        subject.setFontScale( table.getScaleX()/ fontScale,table.getScaleY()/ fontScale);
         date.setFontScale(table.getScaleX()/ fontScale,table.getScaleY()/ fontScale);
         content.setFontScale(table.getScaleX()/ fontScale,table.getScaleY()/ fontScale);
 

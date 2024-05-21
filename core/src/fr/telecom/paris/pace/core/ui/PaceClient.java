@@ -17,7 +17,7 @@ public class PaceClient extends Game {
     /**
      * Indicate if the client is in debug mode.
      */
-    private final boolean debug = true;
+    private final boolean debug = false;
     Texture img;
     /**
      * The drawing tool.
@@ -51,7 +51,9 @@ public class PaceClient extends Game {
         assets.load(Assets.AssetDir.SKIN);
         assets.load(Assets.AssetDir.SOUND);
         assets.load(Assets.AssetDir.BACKGROUND);
+        assets.load(Assets.AssetDir.ICONS);
         assets.loadString();
+        assets.waitLoading();
         settings = Gdx.app.getPreferences("settings");
         batch = new SpriteBatch();
         loadSettings();

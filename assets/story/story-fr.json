@@ -58,7 +58,7 @@
     "id": 1,
     "type": "m",
     "subject": "Développement de l'intelligence artificielle",
-    "text": "Vos espions vous informent d'une nouvelle tendance dans les pays occidentaux : le développement de l'intelligence artificielle. Les citoyens ainsi que vos espions sont captivés par cette nouvelle technologie qui promet de révolutionner le monde. Vous devez décider si vous souhaitez voir apparaître cette technologie au Zalistan.",
+    "text" : "Vos espions vous informent d'une nouvelle tendance émergente dans les pays occidentaux : le développement de l'intelligence artificielle. Cette technologie promet de révolutionner le monde, captivant citoyens et agents. Elle offre des avancées en automatisation, santé et productivité, mais soulève aussi des questions sur l'emploi et la sécurité.\n\nEn tant que leader du Zalistan, vous devez décider : introduire l'intelligence artificielle dans votre pays et embrasser cette révolution technologique, ou rester prudent et éviter les risques potentiels ?",
     "choices": [
       {
         "text": "Encourager le développement de l'intelligence artificielle",
@@ -75,7 +75,7 @@
         "type": "a",
       "removes": 1,
         "subject": "Développement de l'intelligence artificielle",
-        "text": "Le développement de l'intelligence artificielle a été interdit. Les citoyens n'ont pas accès à cette nouvelle technologie qui promet de révolutionner le monde. Vous avez décidé de protéger le Zalistan de cette menace.",
+      "text" : "Le développement de l'intelligence artificielle a été interdit. Les citoyens du Zalistan n'ont pas accès à cette technologie révolutionnaire. Vous avez pris la décision de protéger le pays de ce que vous percevez comme une menace potentielle",
         "randoms": [
           "ai_is_a_tool_of_control",
           "companies_claim_ai_to_boost_economy",
@@ -87,190 +87,190 @@
           "protest_against_alienation"
         ]
     },
-    "companies_claim_ai_to_boost_economy": {
-        "id": 3,
-        "type": "r",
-        "need": 2,
-        "subject": "Les entreprises réclament l'intelligence artificielle",
-        "text": "Les entreprises réclament l'intelligence artificielle. Elles estiment que cette technologie peut booster l'économie du pays et améliorer leur compétitivité. Elles réclament des mesures pour encourager le développement de l'intelligence artificielle.",
-        "choices": [
-        {
-            "text": "Encourager le développement de l'intelligence artificielle",
-            "next": "ai_oui"
-        },
-        {
-            "text": "Ne rien faire, l'économie se portera bien sans l'intelligence artificielle",
-            "next": "ignore_companies_claim_ai_to_boost_economy"
-        }
-        ]
-    },
-    "ignore_companies_claim_ai_to_boost_economy": {
-        "id": 4,
-        "need": 3,
-      "stability": -0.1,
-        "type": "a",
-        "subject": "Les entreprises réclament l'intelligence artificielle",
-        "text": "Le gouvernement a décidé d'ignorer les demandes des entreprises. Vous considerez que l'intelligence artificielle n'est pas nécessaire pour booster l'économie du pays. Vous préférez vous concentrer sur d'autres priorités."
-    },
-    "scientists_think_ai_is_the_future": {
-        "id": 5,
-      "need": 2,
-        "type": "r",
-        "subject": "Les scientifiques pensent que l'intelligence artificielle est l'avenir",
-        "text": "Les scientifiques pensent que l'intelligence artificielle est l'avenir. Ils estiment que cette technologie peut révolutionner le monde et améliorer la vie des citoyens. Ils réclament des mesures pour encourager le développement de l'intelligence artificielle.",
-        "choices": [
-        {
-            "text": "Encourager le développement de l'intelligence artificielle",
-            "next": "ai_oui"
-        },
-        {
-            "text": "Ne rien faire, l'intelligence artificielle n'est pas une priorité",
-            "next": "ignore_scientists_think_ai_is_the_future"
-        }
-        ]
-    },
-    "ignore_scientists_think_ai_is_the_future": {
-        "id": 6,
-        "type": "a",
-      "stability": -0.1,
-        "subject": "Les scientifiques pensent que l'intelligence artificielle est l'avenir",
-        "text": "Le gouvernement a décidé d'ignorer les demandes des scientifiques. Vous considerez que l'intelligence artificielle n'est pas une priorité pour le pays. Vous préférez vous concentrer sur d'autres projets.",
-        "need": 5
-    },
-    "spy_report_of_ai_benefits": {
-        "id": 7,
-        "type": "r",
-        "need": 2,
-        "subject": "Rapport des espions sur les avantages de l'intelligence artificielle",
-        "text": "Vos espions vous informent des avantages de l'intelligence artificielle dans les pays étrangers. Ils estiment que cette technologie peut améliorer la sécurité du pays, booster l'économie et améliorer la vie des citoyens. Ils réclament des mesures pour encourager le développement de l'intelligence artificielle.",
-        "choices": [
-        {
-            "text": "Encourager le développement de l'intelligence artificielle",
-            "next": "ai_oui"
-        },
-        {
-            "text": "Ne rien faire, l'intelligence artificielle n'est pas une priorité",
-            "next": "ignore_spy_report_of_ai_benefits"
-        }
-        ]
-    },
-    "ignore_spy_report_of_ai_benefits": {
-        "id": 8,
-      "need": 7,
-        "type": "a",
-        "subject": "Rapport des espions sur les avantages de l'intelligence artificielle",
-        "text": "Le gouvernement a décidé d'ignorer les rapports des espions. Vous considerez que l'intelligence artificielle n'est pas une priorité pour le pays. Vous n'êtes pas obligé de suivre le development des autres pays.",
-        "propaganda": 0.1
-    },
-    "congrats_from_artists": {
-        "id": 9,
-      "need": 2,
-        "type": "r",
-        "subject": "Félicitations des artistes",
-        "text": "Les artistes félicitent le gouvernement pour son refus de développer l'intelligence artificielle. Ils estiment que cette technologie est une menace pour la créativité et l'expression artistique. Pour eux, l'ia signerait la fin de l'art.",
-        "stability": 0.1,
-        "liberty": 0.1
-    },
-    "congrats_from_low_class": {
-        "id": 10,
-        "need": 2,
-        "type": "r",
-        "subject": "Félicitations des classes populaires",
-        "text": "Les classes populaires félicitent le gouvernement pour son refus de développer l'intelligence artificielle. Elles estiment que cette technologie est une menace pour l'emploi et la sécurité de l'emploi. Pour elles, l'ia signerait le début de leur remplacement dans les usines et les bureaux par des robots.",
-        "stability": 0.1,
-        "liberty": 0.1
-    },
-    "massive_transport_strike": {
-        "id": 11,
-        "need": 2,
-        "type": "r",
-        "subject": "Grève massive des transports",
-        "text": "Les travailleurs des transports ont décidé de se mettre en grève pour protester sur leurs conditions de travail. Ils estiment que le gouvernement ne les écoute pas et qu'il ne prend pas en compte leurs intérêts. Ils ont donc décidé de bloquer tout le pays pour se faire entendre. Les bruits courent que grande partie de la population serait prête à installer des robots pour remplacer les grévistes.",
-        "choices": [
-        {
-            "text": "Ils ont raison, on ne peut pas bloquer le pays comme ça",
-            "next": "ai_oui"
-        },
-          {
-            "text": "Il faut améliorer les conditions de travail des travailleurs des transports",
-            "next": "improve_transport_worker_condition"
-          },
-          {
-            "text": "Reprimer la grève, les grevistes ne dicteront pas leur loi",
-            "next": "repress_massive_transport_strike"
-          },
-        {
-            "text": "Ne rien faire, ils finiront par se lasser. il ne peuvent pas bloquer le pays indéfiniment",
-            "next": "ignore_massive_transport_strike"
-        }
-        ]
-    },
-    "ignore_massive_transport_strike": {
-        "id": 12,
-        "type": "a",
-        "subject": "Grève massive des transports",
-        "text": "Le gouvernement a décidé d'ignorer la grève des transports. Vous considerez que les travailleurs finiront par se lasser et que le pays ne peut pas être bloqué indéfiniment. Vous ne pouvez pas céder à toutes les revendications.",
-        "propaganda": 0.1,
-      "stability": -0.1,
-        "need": 11
-    },
-    "improve_transport_worker_condition": {
-        "id": 13,
-        "type": "a",
-        "subject": "Grève massive des transports",
-        "text": "Le gouvernement a décidé d'améliorer les conditions de travail des travailleurs des transports pour répondre à leurs revendications, arrêtant ainsi la grève. Est-ce que cela ne va pas encourager d'autres secteurs à faire de même ?",
-        "stability": 0.1,
-        "need": 11,
-        "randoms": [
-          "massive_strike_of_office_worker",
-          "massive_strike_of_factory_worker"
-        ]
-    },
-    "repress_massive_transport_strike": {
-        "id": 14,
-        "type": "a",
-        "subject": "Grève massive des transports",
-        "text": "Le gouvernement a décidé de réprimer la grève des transports. Les travailleurs ont été arrêtés et les syndicats interdits. Vous ne pouvez pas céder à toutes les revendications et vous ne pouvez pas laisser les travailleurs dicter leur loi.",
-        "propaganda": 0.1,
-        "stability": 0.1,
-        "liberty": -0.1,
-        "need": 11
-    },
-    "protest_against_alienation": {
-        "id": 15,
-      "need": 2,
-        "type": "r",
-        "subject": "Manifestation contre l'aliénation",
-        "text": "Les citoyens ont manifesté contre l'aliénation qu'ils ressentent à leur travail. Ils estiment que l'intelligence artificielle permettrait de les libérer de tâches répétitives et ennuyeuses. Ils réclament des mesures pour encourager le développement de l'intelligence artificielle.",
-        "choices": [
-        {
-            "text": "Ils ont raison, automatisons les tâches répétitives",
-            "next": "ai_oui"
-        },
-        {
-            "text": "Ne rien faire, l'ia ne sera pas la solution à tous les problèmes",
-            "next": "ignore_protest_against_alienation"
-        }
-        ]
-    },
-    "ignore_protest_against_alienation": {
-        "id": 16,
-        "type": "a",
-        "subject": "Manifestation contre l'aliénation",
-        "text": "Le gouvernement a décidé d'ignorer les manifestations contre l'aliénation. Vous considerez que l'intelligence artificielle ne sera pas la solution à tous les problèmes. Vous ne pouvez pas céder à toutes les revendications.",
-        "propaganda": 0.1,
-        "stability": -0.1,
-        "need": 15
-    },
+  "companies_claim_ai_to_boost_economy": {
+    "id": 3,
+    "type": "r",
+    "need": 2,
+    "subject": "Les entreprises réclament l'intelligence artificielle",
+    "text": "Les entreprises réclament l'intelligence artificielle. Elles estiment que cette technologie peut booster l'économie du pays et améliorer leur compétitivité. Elles réclament des mesures pour encourager le développement de l'intelligence artificielle.",
+    "choices": [
+      {
+        "text": "Encourager le développement de l'intelligence artificielle",
+        "next": "ai_oui"
+      },
+      {
+        "text": "Ne rien faire, l'économie se portera bien sans l'intelligence artificielle",
+        "next": "ignore_companies_claim_ai_to_boost_economy"
+      }
+    ]
+  },
+  "ignore_companies_claim_ai_to_boost_economy": {
+    "id": 4,
+    "need": 3,
+    "stability": -0.1,
+    "type": "a",
+    "subject": "Les entreprises réclament l'intelligence artificielle",
+    "text": "Le gouvernement a décidé d'ignorer les demandes des entreprises. Vous considérez que l'intelligence artificielle n'est pas nécessaire pour booster l'économie du pays. Vous préférez vous concentrer sur d'autres priorités."
+  },
+  "scientists_think_ai_is_the_future": {
+    "id": 5,
+    "need": 2,
+    "type": "r",
+    "subject": "Les scientifiques pensent que l'intelligence artificielle est l'avenir",
+    "text": "Les scientifiques pensent que l'intelligence artificielle est l'avenir. Ils estiment que cette technologie peut révolutionner le monde et améliorer la vie des citoyens. Ils réclament des mesures pour encourager le développement de l'intelligence artificielle.",
+    "choices": [
+      {
+        "text": "Encourager le développement de l'intelligence artificielle",
+        "next": "ai_oui"
+      },
+      {
+        "text": "Ne rien faire, l'intelligence artificielle n'est pas une priorité",
+        "next": "ignore_scientists_think_ai_is_the_future"
+      }
+    ]
+  },
+  "ignore_scientists_think_ai_is_the_future": {
+    "id": 6,
+    "type": "a",
+    "stability": -0.1,
+    "subject": "Les scientifiques pensent que l'intelligence artificielle est l'avenir",
+    "text": "Le gouvernement a décidé d'ignorer les demandes des scientifiques. Vous considérez que l'intelligence artificielle n'est pas une priorité pour le pays. Vous préférez vous concentrer sur d'autres projets.",
+    "need": 5
+  },
+  "spy_report_of_ai_benefits": {
+    "id": 7,
+    "type": "r",
+    "need": 2,
+    "subject": "Rapport des espions sur les avantages de l'intelligence artificielle",
+    "text": "Vos espions vous informent des avantages de l'intelligence artificielle dans les pays étrangers. Ils estiment que cette technologie peut améliorer la sécurité du pays, booster l'économie et améliorer la vie des citoyens. Ils réclament des mesures pour encourager le développement de l'intelligence artificielle.",
+    "choices": [
+      {
+        "text": "Encourager le développement de l'intelligence artificielle",
+        "next": "ai_oui"
+      },
+      {
+        "text": "Ne rien faire, l'intelligence artificielle n'est pas une priorité",
+        "next": "ignore_spy_report_of_ai_benefits"
+      }
+    ]
+  },
+  "ignore_spy_report_of_ai_benefits": {
+    "id": 8,
+    "need": 7,
+    "type": "a",
+    "subject": "Rapport des espions sur les avantages de l'intelligence artificielle",
+    "text": "Le gouvernement a décidé d'ignorer les rapports des espions. Vous considérez que l'intelligence artificielle n'est pas une priorité pour le pays. Vous n'êtes pas obligé de suivre le développement des autres pays.",
+    "propaganda": 0.1
+  },
+  "congrats_from_artists": {
+    "id": 9,
+    "need": 2,
+    "type": "r",
+    "subject": "Félicitations des artistes",
+    "text": "Les artistes félicitent le gouvernement pour son refus de développer l'intelligence artificielle. Ils estiment que cette technologie est une menace pour la créativité et l'expression artistique. Pour eux, l'intelligence artificielle signerait la fin de l'art.",
+    "stability": 0.1,
+    "liberty": 0.1
+  },
+  "congrats_from_low_class": {
+    "id": 10,
+    "need": 2,
+    "type": "r",
+    "subject": "Félicitations des classes populaires",
+    "text": "Les classes populaires félicitent le gouvernement pour son refus de développer l'intelligence artificielle. Elles estiment que cette technologie est une menace pour l'emploi et la sécurité de l'emploi. Pour elles, l'intelligence artificielle signerait le début de leur remplacement dans les usines et les bureaux par des robots.",
+    "stability": 0.1,
+    "liberty": 0.1
+  },
+  "massive_transport_strike": {
+    "id": 11,
+    "need": 2,
+    "type": "r",
+    "subject": "Grève massive des transports",
+    "text": "Les travailleurs des transports ont décidé de se mettre en grève pour protester contre leurs conditions de travail. Ils estiment que le gouvernement ne les écoute pas et ne prend pas en compte leurs intérêts. Ils ont donc décidé de bloquer tout le pays pour se faire entendre. Les rumeurs courent que la population serait prête à installer des robots pour remplacer les grévistes.",
+    "choices": [
+      {
+        "text": "Ils ont raison, on ne peut pas bloquer le pays comme ça",
+        "next": "ai_oui"
+      },
+      {
+        "text": "Il faut améliorer les conditions de travail des travailleurs des transports",
+        "next": "improve_transport_worker_condition"
+      },
+      {
+        "text": "Réprimer la grève, les grévistes ne dicteront pas leur loi",
+        "next": "repress_massive_transport_strike"
+      },
+      {
+        "text": "Ne rien faire, ils finiront par se lasser. Ils ne peuvent pas bloquer le pays indéfiniment",
+        "next": "ignore_massive_transport_strike"
+      }
+    ]
+  },
+  "ignore_massive_transport_strike": {
+    "id": 12,
+    "type": "a",
+    "subject": "Grève massive des transports",
+    "text": "Le gouvernement a décidé d'ignorer la grève des transports. Vous considérez que les travailleurs finiront par se lasser et que le pays ne peut pas être bloqué indéfiniment. Vous ne pouvez pas céder à toutes les revendications.",
+    "propaganda": 0.1,
+    "stability": -0.1,
+    "need": 11
+  },
+  "improve_transport_worker_condition": {
+    "id": 13,
+    "type": "a",
+    "subject": "Grève massive des transports",
+    "text": "Le gouvernement a décidé d'améliorer les conditions de travail des travailleurs des transports pour répondre à leurs revendications, arrêtant ainsi la grève. Est-ce que cela ne va pas encourager d'autres secteurs à faire de même ?",
+    "stability": 0.1,
+    "need": 11,
+    "randoms": [
+      "massive_strike_of_office_worker",
+      "massive_strike_of_factory_worker"
+    ]
+  },
+  "repress_massive_transport_strike": {
+    "id": 14,
+    "type": "a",
+    "subject": "Grève massive des transports",
+    "text": "Le gouvernement a décidé de réprimer la grève des transports. Les travailleurs ont été arrêtés et les syndicats interdits. Vous ne pouvez pas céder à toutes les revendications et vous ne pouvez pas laisser les travailleurs dicter leur loi.",
+    "propaganda": 0.1,
+    "stability": 0.1,
+    "liberty": -0.1,
+    "need": 11
+  },
+  "protest_against_alienation": {
+    "id": 15,
+    "need": 2,
+    "type": "r",
+    "subject": "Manifestation contre l'aliénation",
+    "text": "Les citoyens ont manifesté contre l'aliénation qu'ils ressentent à leur travail. Ils estiment que l'intelligence artificielle pourrait les libérer de tâches répétitives et ennuyeuses. Ils réclament des mesures pour encourager le développement de l'intelligence artificielle.",
+    "choices": [
+      {
+        "text": "Ils ont raison, automatisons les tâches répétitives",
+        "next": "ai_oui"
+      },
+      {
+        "text": "Ne rien faire, l'intelligence artificielle ne sera pas la solution à tous les problèmes",
+        "next": "ignore_protest_against_alienation"
+      }
+    ]
+  },
+  "ignore_protest_against_alienation": {
+    "id": 16,
+    "type": "a",
+    "subject": "Manifestation contre l'aliénation",
+    "text": "Le gouvernement a décidé d'ignorer les manifestations contre l'aliénation. Vous considérez que l'intelligence artificielle ne sera pas la solution à tous les problèmes. Vous ne pouvez pas céder à toutes les revendications.",
+    "propaganda": 0.1,
+    "stability": -0.1,
+    "need": 15
+  },
   "massive_strike_of_office_worker": {
     "id": 17,
     "need": 2,
     "type": "r",
     "subject": "Grève massive des employés de bureau",
-    "text": "Les employés de bureau ont décidé de se mettre en grève pour protester sur leurs conditions de travail. Ils estiment que le gouvernement ne les écoute pas et qu'il ne prend pas en compte leurs intérêts. Ils ont donc décidé de bloquer tout le pays pour se faire entendre. Les chefs d'entreprises sont furieux et réclament des mesures pour mettre fin à la grève ou ils restructuront leur entreprise pour se passer de ces employés.",
+    "text": "Les employés de bureau ont décidé de se mettre en grève pour protester contre leurs conditions de travail. Ils estiment que le gouvernement ne les écoute pas et ne prend pas en compte leurs intérêts. Ils ont donc décidé de bloquer tout le pays pour se faire entendre. Les chefs d'entreprise sont furieux et réclament des mesures pour mettre fin à la grève ou ils restructureront leur entreprise pour se passer de ces employés.",
     "choices": [
       {
-        "text": "Deployons l'ia pour améliorer les conditions de travail",
+        "text": "Déployons l'intelligence artificielle pour améliorer les conditions de travail",
         "next": "ai_oui"
       },
       {
@@ -278,7 +278,7 @@
         "next": "improve_office_worker_condition"
       },
       {
-        "text": "Reprimer la grève, les grevistes ne dicteront pas leur loi",
+        "text": "Réprimer la grève, les grévistes ne dicteront pas leur loi",
         "next": "repress_massive_strike_of_office_worker"
       },
       {
@@ -287,111 +287,109 @@
       }
     ]
   },
-    "ignore_massive_strike_of_office_worker": {
-        "id": 18,
-        "type": "a",
-        "subject": "Grève massive des employés de bureau",
-        "text": "Le gouvernement a décidé d'ignorer la grève des employés de bureau. Les entreprises doivent gérer leurs employés et leurs revendications. Elles ont suffisament de moyens et de pouvoir pour gérer la situation.",
-        "stability": -0.1,
-        "need": 17
-    },
-    "improve_office_worker_condition": {
-        "id": 19,
-        "type": "a",
-        "subject": "Grève massive des employés de bureau",
-        "text": "Le gouvernement a décidé d'améliorer les conditions de travail des employés de bureau pour répondre à leurs revendications, arrêtant ainsi la grève. Est-ce que cela ne va pas encourager d'autres secteurs à faire de même ?",
-        "stability": 0.1,
-      "propaganda": -0.1,
-        "need": 17,
-        "randoms": [
-          "massive_strike_of_factory_worker",
-            "massive_transport_strike"
-        ]
-    },
-
-    "repress_massive_strike_of_office_worker": {
-        "id": 20,
-        "type": "a",
-        "subject": "Grève massive des employés de bureau",
-        "text": "Le gouvernement a décidé de réprimer la grève des employés de bureau. Les travailleurs ont été arrêtés et les syndicats interdits. Vous ne pouvez pas céder à toutes les revendications et vous ne pouvez pas laisser les travailleurs dicter leur loi.",
-        "propaganda": 0.1,
-        "stability": 0.1,
-        "liberty": -0.1,
-        "need": 17
-    },
-    "massive_strike_of_factory_worker": {
-        "id": 21,
-        "need": 2,
-        "type": "r",
-        "subject": "Grève massive des ouvriers d'usine",
-        "text": "Les ouvriers d'usine ont décidé de se mettre en grève pour protester sur leurs conditions de travail. Ils estiment que le gouvernement ne les écoute pas et qu'il ne prend pas en compte leurs intérêts. Ils ont donc décidé de bloquer tout le pays pour se faire entendre. Les chefs d'entreprises sont furieux et réclament des mesures pour mettre fin à la grève ou ils restructuront leur entreprise pour se passer de ces employés.",
-        "choices": [
-          {
-            "text": "Deployons l'ia pour les remplacer",
-            "next": "ai_oui"
-          },
-          {
-            "text": "Il faut améliorer les conditions de travail des ouvriers d'usine",
-            "next": "improve_factory_worker_condition"
-          },
-          {
-            "text": "Reprimer la grève, les grevistes ne dicteront pas leur loi",
-            "next": "repress_massive_strike_of_factory_worker"
-          },
-          {
-            "text": "Ne rien faire, c'est aux entreprises de gérer leurs employés",
-            "next": "ignore_massive_strike_of_factory_worker"
-          }
-        ]
-    },
-    "ignore_massive_strike_of_factory_worker": {
-        "id": 22,
-        "type": "a",
-        "subject": "Grève massive des ouvriers d'usine",
-        "text": "Le gouvernement a décidé d'ignorer la grève des ouvriers d'usine. Les entreprises doivent gérer leurs employés et leurs revendications. Elles ont suffisament de moyens et de pouvoir pour gérer la situation.",
-        "stability": -0.1,
-        "need": 21
-    },
-    "improve_factory_worker_condition": {
-        "id": 23,
-        "type": "a",
-        "subject": "Grève massive des ouvriers d'usine",
-        "text": "Le gouvernement a décidé d'améliorer les conditions de travail des ouvriers d'usine pour répondre à leurs revendications, arrêtant ainsi la grève.",
-        "stability": 0.1,
-        "propaganda": -0.1,
-        "need": 21
-    },
-    "repress_massive_strike_of_factory_worker": {
-        "id": 24,
-        "type": "a",
-        "subject": "Grève massive des ouvriers d'usine",
-        "text": "Le gouvernement a décidé de réprimer la grève des ouvriers d'usine. Les travailleurs ont été arrêtés et les syndicats interdits. Vous ne pouvez pas céder à toutes les revendications et vous ne pouvez pas laisser les travailleurs dicter leur loi.",
-        "propaganda": 0.1,
-        "stability": 0.1,
-        "liberty": -0.1,
-        "need": 21
-    },
-
-    "ai_oui": {
-        "id": 26,
-        "type": "a",
-        "subject": "Développement de l'intelligence artificielle",
-        "text": "Le développement de l'intelligence artificielle a été encouragé. Les citoyens ont désormais accès à une nouvelle technologie qui promet de révolutionner le monde.",
-        "randoms": [
-          "ai_is_a_tool_of_surveillance",
-          "ai_is_a_tool_of_war",
-          "ai_is_a_tool_of_manipulation",
-          "ai_is_a_threat",
-        "new_trend_ai",
-        "new_app_ai",
-          "ai_is_out_of_control",
-          "ai_is_unethical",
-          "ai_is_coming_too_fast",
-          "fear_of_ai",
-          "accident_of_auto_driving_car",
-          "data_leak_by_ai"
-        ]
-    },
+  "ignore_massive_strike_of_office_worker": {
+    "id": 18,
+    "type": "a",
+    "subject": "Grève massive des employés de bureau",
+    "text": "Le gouvernement a décidé d'ignorer la grève des employés de bureau. Les entreprises doivent gérer leurs employés et leurs revendications. Elles ont suffisamment de moyens et de pouvoir pour gérer la situation.",
+    "stability": -0.1,
+    "need": 17
+  },
+  "improve_office_worker_condition": {
+    "id": 19,
+    "type": "a",
+    "subject": "Grève massive des employés de bureau",
+    "text": "Le gouvernement a décidé d'améliorer les conditions de travail des employés de bureau pour répondre à leurs revendications, arrêtant ainsi la grève. Est-ce que cela ne va pas encourager d'autres secteurs à faire de même ?",
+    "stability": 0.1,
+    "propaganda": -0.1,
+    "need": 17,
+    "randoms": [
+      "massive_strike_of_factory_worker",
+      "massive_transport_strike"
+    ]
+  },
+  "repress_massive_strike_of_office_worker": {
+    "id": 20,
+    "type": "a",
+    "subject": "Grève massive des employés de bureau",
+    "text": "Le gouvernement a décidé de réprimer la grève des employés de bureau. Les travailleurs ont été arrêtés et les syndicats interdits. Vous ne pouvez pas céder à toutes les revendications et vous ne pouvez pas laisser les travailleurs dicter leur loi.",
+    "propaganda": 0.1,
+    "stability": 0.1,
+    "liberty": -0.1,
+    "need": 17
+  },
+  "massive_strike_of_factory_worker": {
+    "id": 21,
+    "need": 2,
+    "type": "r",
+    "subject": "Grève massive des ouvriers d'usine",
+    "text": "Les ouvriers d'usine ont décidé de se mettre en grève pour protester contre leurs conditions de travail. Ils estiment que le gouvernement ne les écoute pas et ne prend pas en compte leurs intérêts. Ils ont donc décidé de bloquer tout le pays pour se faire entendre. Les chefs d'entreprise sont furieux et réclament des mesures pour mettre fin à la grève ou ils restructureront leur entreprise pour se passer de ces employés.",
+    "choices": [
+      {
+        "text": "Déployons l'intelligence artificielle pour les remplacer",
+        "next": "ai_oui"
+      },
+      {
+        "text": "Il faut améliorer les conditions de travail des ouvriers d'usine",
+        "next": "improve_factory_worker_condition"
+      },
+      {
+        "text": "Réprimer la grève, les grévistes ne dicteront pas leur loi",
+        "next": "repress_massive_strike_of_factory_worker"
+      },
+      {
+        "text": "Ne rien faire, c'est aux entreprises de gérer leurs employés",
+        "next": "ignore_massive_strike_of_factory_worker"
+      }
+    ]
+  },
+  "ignore_massive_strike_of_factory_worker": {
+    "id": 22,
+    "type": "a",
+    "subject": "Grève massive des ouvriers d'usine",
+    "text": "Le gouvernement a décidé d'ignorer la grève des ouvriers d'usine. Les entreprises doivent gérer leurs employés et leurs revendications. Elles ont suffisamment de moyens et de pouvoir pour gérer la situation.",
+    "stability": -0.1,
+    "need": 21
+  },
+  "improve_factory_worker_condition": {
+    "id": 23,
+    "type": "a",
+    "subject": "Grève massive des ouvriers d'usine",
+    "text": "Le gouvernement a décidé d'améliorer les conditions de travail des ouvriers d'usine pour répondre à leurs revendications, arrêtant ainsi la grève.",
+    "stability": 0.1,
+    "propaganda": -0.1,
+    "need": 21
+  },
+  "repress_massive_strike_of_factory_worker": {
+    "id": 24,
+    "type": "a",
+    "subject": "Grève massive des ouvriers d'usine",
+    "text": "Le gouvernement a décidé de réprimer la grève des ouvriers d'usine. Les travailleurs ont été arrêtés et les syndicats interdits. Vous ne pouvez pas céder à toutes les revendications et vous ne pouvez pas laisser les travailleurs dicter leur loi.",
+    "propaganda": 0.1,
+    "stability": 0.1,
+    "liberty": -0.1,
+    "need": 21
+  },
+  "ai_oui": {
+    "id": 26,
+    "type": "a",
+    "subject": "Développement de l'intelligence artificielle",
+    "text": "Le développement de l'intelligence artificielle a été encouragé. Les citoyens ont désormais accès à une nouvelle technologie qui promet de révolutionner le monde.",
+    "randoms": [
+      "ai_is_a_tool_of_surveillance",
+      "ai_is_a_tool_of_war",
+      "ai_is_a_tool_of_manipulation",
+      "ai_is_a_threat",
+      "new_trend_ai",
+      "new_app_ai",
+      "ai_is_out_of_control",
+      "ai_is_unethical",
+      "ai_is_coming_too_fast",
+      "fear_of_ai",
+      "accident_of_auto_driving_car",
+      "data_leak_by_ai"
+    ]
+  },
   "ai_is_a_threat": {
     "id": 25,
     "need": 26,
@@ -409,297 +407,297 @@
       }
     ]
   },
-    "ignore_ai_is_a_threat": {
-        "id": 27,
-        "type": "a",
-        "subject": "L'intelligence artificielle est une menace",
-        "text": "Le gouvernement a décidé d'ignorer les craintes des citoyens. Vous considerez que l'intelligence artificielle est une opportunité pour le Zalistan.",
-        "propaganda": 0.1,
-        "need": 25
-    },
-    "ai_is_a_tool_of_control": {
-        "id": 28,
-      "need": 26,
-        "type": "r",
-        "subject": "L'intelligence artificielle est un outil de contrôle des gens",
-        "text": "Vos conseillers pensent que l'intelligence artificielle peut être un outil de contrôle des citoyens. Cela vous permettrait de surveiller leurs communications et leurs déplacements. Vous seriez en mesure de contrôler la population plus facilement et de réprimer toute dissidence.",
-        "choices": [
-        {
-            "text": "Autoriser l'intelligence artificielle, Vous voulez renforcer votre pouvoir",
-            "next": "ai_oui"
-        },
-        {
-            "text": "Nous avons des moyens plus efficaces pour contrôler la population",
-            "next": "ignore_ai_is_a_tool_of_control"
-        }
-        ]
-    },
-    "ignore_ai_is_a_tool_of_control": {
-        "id": 29,
-      "need": 28,
-        "type": "a",
-        "subject": "L'intelligence artificielle est un outil de contrôle des gens",
-        "text": "Le gouvernement a décidé d'ignorer l'avis de vos conseillers. Vous considerez que l'intelligence artificielle n'est pas un outil de contrôle des citoyens. Vous préférez utiliser d'autres moyens pour surveiller la population.",
-        "propaganda": -0.1,
-      "liberty": 0.1
-    },
-    "ai_is_a_tool_of_surveillance": {
-        "id": 30,
-      "need": 26,
-        "type": "r",
-        "subject": "L'intelligence artificielle est un outil de surveillance de masse",
-        "text": "Les citoyens se plaignent de la surveillance de masse exercée par le gouvernement. Ils réclament plus de respect de leur vie privée et de protection de leurs données.",
-        "choices": [
-        {
-            "text": "Ne rien faire, vous êtes le chef",
-            "next": "ignore_ai_is_a_tool_of_surveillance"
-        },
-        {
-            "text": "Réduire la surveillance, il est inutile de tout savoir",
-            "next": "reduce_ai_is_a_tool_of_surveillance"
-        },
-            {
-                "text": "Interdire l'intelligence artificielle",
-                "next": "ai_non"
-            }
-        ]
-    },
-    "ignore_ai_is_a_tool_of_surveillance": {
-        "id": 31,
-        "type": "a",
-        "subject": "L'intelligence artificielle est un outil de surveillance de masse",
-        "text": "Le gouvernement a décidé d'ignorer les plaintes de surveillance de masse. Vous êtes le chef, vous savez ce qui est bon pour le peuple.",
-        "propaganda": 0.1,
-        "liberty": -0.1,
-        "need": 30
-    },
-    "reduce_ai_is_a_tool_of_surveillance": {
-        "id": 32,
-        "type": "a",
-        "subject": "L'intelligence artificielle est un outil de surveillance de masse",
-        "text": "Le gouvernement a décidé de réduire la surveillance de masse pour répondre aux demandes des citoyens. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
-        "liberty": 0.1,
-        "propaganda": -0.1,
-        "need": 30
-    },
-    "new_trend_ai": {
-        "id": 58,
-      "need": 26,
-        "type": "r",
-        "subject": "Nouvelle tendance",
-        "text": "L'intelligence artificielle est devenue une nouvelle tendance dans le pays. Les citoyens en parlent beaucoup et partagent leurs découvertes. Avez vous vu le dernier robot de Zalibaba ? Il est incroyable !",
-        "stability": 0.1
-    },
-    "new_app_ai": {
-        "id": 59,
-      "need": 26,
-        "type": "r",
-        "subject": "Nouvelle application de l'IA grand public",
-        "text": "Une nouvelle application de l'intelligence artificielle a été lancée : Zalgpt. Il s'agit d'un chatbot qui peut répondre à toutes vos questions. C'est un grand succès chez les citoyens qui y passent des heures à discuter avec lui.",
-        "stability": 0.1
-    },
-    "ai_is_a_tool_of_war": {
-        "id": 60,
-        "need": 26,
-        "type": "r",
-        "subject": "L'intelligence artificielle est un outil de guerre",
-        "text": "Les militaires se réjouissent de l'intelligence artificielle qui promet de révolutionner les opérations de guerre. Ils estiment que cette technologie leur permettra de gagner en efficacité et en précision.",
-        "stability": 0.1
-    },
-    "ai_is_a_tool_of_manipulation": {
-        "id": 61,
-        "need": 26,
-        "type": "r",
-        "subject": "L'intelligence artificielle est un outil de manipulation",
-        "text": "Les citoyens se plaignent de la manipulation exercée par l'intelligence artificielle. Ils craignent que cette technologie ne les influence dans leurs choix et ne les pousse à consommer des produits inutiles.",
-        "stability": -0.1,
-        "liberty": 0.1
-    },
-    "ai_is_out_of_control": {
-        "id": 62,
-      "need": 26,
-        "type": "r",
-        "subject": "L'intelligence artificielle est hors de contrôle",
-        "text": "Des rapports indiquent que l'intelligence artificielle est hors de contrôle. Les citoyens sont préoccupés par les conséquences de cette technologie qui pourrait les dépasser.",
-        "stability": -0.1
-    },
-    "ai_is_unethical": {
-        "id": 63,
-      "need": 26,
-        "type": "r",
-        "subject": "L'intelligence artificielle est éthiquement discutable",
-        "text": "Les scientifiques se posent des questions sur l'éthique de l'intelligence artificielle. Ils estiment que cette technologie soulève des problèmes moraux et qu'il est nécessaire de définir des règles pour son utilisation.",
-        "choices": [
-        {
-            "text": "Interdire l'intelligence artificielle",
-            "next": "ai_non"
-        },
-        {
-            "text": "Ne rien faire",
-            "next": "ignore_ai_is_unethical"
-        },
-          {
-            "text": "Reglementer partiellement l'intelligence artificielle",
-            "next": "regulate_ai"
-          }
-        ]
-    },
-    "ignore_ai_is_unethical": {
-        "id": 64,
-        "type": "a",
-        "subject": "L'intelligence artificielle est éthiquement discutable",
-        "text": "Le gouvernement a décidé d'ignorer les questions éthiques de l'intelligence artificielle. Vous considerez que les scientifiques exagèrent et que cette technologie est une opportunité pour le Zalistan.",
-        "propaganda": -0.1,
-        "need": 63
-    },
-    "regulate_ai": {
-        "id": 65,
-        "type": "a",
-        "subject": "L'intelligence artificielle est éthiquement discutable",
-        "text": "Le gouvernement a décidé de réglementer partiellement l'intelligence artificielle pour répondre aux questions éthiques des scientifiques. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
-        "liberty": 0.1,
-        "stability": 0.1,
-        "need": 63
-    },
-    "ai_is_coming_too_fast": {
-        "id": 66,
-        "type": "r",
-        "subject": "L'intelligence artificielle arrive trop vite",
-        "text": "Les entreprises se plaignent que l'intelligence artificielle arrive trop vite. Ils estiment que cette technologie évolue trop rapidement et qu'elles ne sont pas prêtes à l'accueillir.",
-      "choice": [
-        {
-          "text": "Ralentir le développement de l'intelligence artificielle",
-          "next": "slow_ai"
-        },
-        {
-          "text": "Ne rien faire",
-          "next": "ignore_ai_is_coming_too_fast"
-        }
-      ]
-    },
-    "ignore_ai_is_coming_too_fast": {
-        "id": 67,
-        "type": "a",
-        "subject": "L'intelligence artificielle arrive trop vite",
-        "text": "Le gouvernement a décidé d'ignorer les plaintes des entreprises. Vous considerez que l'intelligence artificielle est une opportunité pour le Zalistan et qu'il ne faut surtout pas la ralentir. Les entreprises devront s'adapter ou disparaître.",
-        "propaganda": -0.1,
-        "need": 66,
-      "randoms": [
-        "complaints_of_companies_ai"
-      ]
-    },
-    "slow_ai": {
-        "id": 68,
-        "type": "a",
-        "subject": "L'intelligence artificielle arrive trop vite",
-        "text": "Le gouvernement a décidé de ralentir le développement de l'intelligence artificielle pour répondre aux plaintes des entreprises. Cela ne sert pas de chercher à tout prix à être à la pointe de la technologie si cela doit mettre en danger l'économie du pays.",
-        "liberty": 0.1,
-        "stability": 0.1,
-        "need": 66,
-        "randoms": [
-          "complaints_of_scientists_ai"
-          ]
-    },
-    "fear_of_ai": {
-        "id": 69,
-        "type": "r",
-        "subject": "Peur de l'intelligence artificielle",
-        "text": "Les citoyens ont peur de l'intelligence artificielle. Ils craignent que cette technologie ne les remplace dans leur travail et ne les prive de leur liberté.",
-        "stability": -0.1
-    },
-    "accident_of_auto_driving_car": {
-        "id": 70,
-        "type": "r",
-        "subject": "Accident de voiture autonome",
-        "text": "Un accident de voiture autonome a eu lieu dans le pays. Les citoyens sont choqués par cette nouvelle technologie qui a causé la mort d'un passant. Ils réclament l'interdiction des voitures autonomes.",
-        "choices": [
-        {
-            "text": "Interdire les voitures autonomes",
-            "next": "ban_auto_driving_car"
-        },
-        {
-            "text": "Ne rien faire",
-            "next": "ignore_accident_of_auto_driving_car"
-        },
-          {
-            "text" : "Interdire l'intelligence artificielle, si elle est capable de tuer des gens",
-            "next": "ai_non"
-          }
-        ]
-    },
-    "ban_auto_driving_car": {
-        "id": 71,
-        "type": "a",
-        "subject": "Accident de voiture autonome",
-        "text": "Le gouvernement a décidé d'interdire les voitures autonomes. Les citoyens sont divisé face a cette décision. certains la trouvent justifiée, d'autre excessive.",
-        "propaganda": 0.1,
-        "liberty": -0.1,
-        "need": 70
-    },
-    "ignore_accident_of_auto_driving_car": {
-        "id": 72,
-        "type": "a",
-        "subject": "Accident de voiture autonome",
-        "text": "Le gouvernement a décidé d'ignorer l'accident de voiture autonome. Vous considerez que c'est arrivé une fois et que cela ne se reproduira pas. Les citoyens doivent apprendre à vivre avec cette nouvelle technologie.",
-        "propaganda": -0.1,
-        "liberty": 0.1,
-      "stability": -0.1,
-        "need": 70
-    },
-    "data_leak_by_ai": {
-        "id": 73,
-        "type": "r",
-        "subject": "Fuite de données par l'intelligence artificielle",
-        "text": "Une fuite de données a eu lieu dans le pays. Les citoyens sont préoccupés par la protection de leurs données personnelles et réclament plus de transparence de la part des entreprises.",
-        "choices": [
-        {
-            "text": "Ne rien faire, ce n'est pas si grave",
-            "next": "ignore_data_leak_by_ai"
-        },
-        {
-            "text": "Renforcer la protection des données, c'est une priorité",
-            "next": "protect_data"
-        }
-        ]
-    },
-    "ignore_data_leak_by_ai": {
-        "id": 74,
-        "type": "a",
-        "subject": "Fuite de données par l'intelligence artificielle",
-        "text": "Le gouvernement a décidé d'ignorer la fuite de données. Vous considerez que les citoyens exagèrent et que les entreprises sont suffisament responsables pour protéger leurs données.",
-        "propaganda": 0.1,
-        "liberty": -0.1,
-      "stability": -0.1,
-        "need": 73
-    },
-    "protect_data": {
-        "id": 75,
-        "type": "a",
-        "subject": "Fuite de données par l'intelligence artificielle",
-        "text": "Le gouvernement a décidé de renforcer la protection des données pour répondre aux demandes des citoyens. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
-        "stability": 0.1,
-        "need": 73
-    },
-    "complaints_of_companies_ai": {
-        "id": 76,
-      "need": 67,
-        "type": "r",
-        "subject": "Plaintes des entreprises",
-        "text": "Afin de montrer leur mécontentement, les entreprises ont décidé de se mettre en grève. Elles estiment que le gouvernement ne les écoute pas et qu'il ne prend pas en compte leurs intérêts. Elles ont donc completement gelé l'activité du pays durant quelques jours.",
-        "stability": -0.1,
-        "liberty": 0.1,
-        "propaganda": -0.1
-    },
-    "complaints_of_scientists_ai": {
-        "id": 77,
-      "need": 68,
-        "type": "r",
-        "subject": "Plaintes des scientifiques",
-        "text": "Les scientifiques se plaignent des restriction qu'on leur applique pour la recherche sur l'intelligence artificielle. Ils estiment que le gouvernement ne les écoute pas et qu'il ne prend pas en compte leurs intérêts. Il est pour eux impensable de ralentir la science pour que les entreprises puissent suivre, c'est à elles de s'adapter.",
-        "stability": -0.1,
-        "liberty": 0.1,
-        "propaganda": -0.1
-    },
+  "ignore_ai_is_a_threat": {
+    "id": 27,
+    "type": "a",
+    "subject": "L'intelligence artificielle est une menace",
+    "text": "Le gouvernement a décidé d'ignorer les craintes des citoyens. Vous considérez que l'intelligence artificielle est une opportunité pour le Zalistan.",
+    "propaganda": 0.1,
+    "need": 25
+  },
+  "ai_is_a_tool_of_control": {
+    "id": 28,
+    "need": 26,
+    "type": "r",
+    "subject": "L'intelligence artificielle est un outil de contrôle des gens",
+    "text": "Vos conseillers pensent que l'intelligence artificielle peut être un outil de contrôle des citoyens. Cela vous permettrait de surveiller leurs communications et leurs déplacements. Vous seriez en mesure de contrôler la population plus facilement et de réprimer toute dissidence.",
+    "choices": [
+      {
+        "text": "Autoriser l'intelligence artificielle, Vous voulez renforcer votre pouvoir",
+        "next": "ai_oui"
+      },
+      {
+        "text": "Nous avons des moyens plus efficaces pour contrôler la population",
+        "next": "ignore_ai_is_a_tool_of_control"
+      }
+    ]
+  },
+  "ignore_ai_is_a_tool_of_control": {
+    "id": 29,
+    "need": 28,
+    "type": "a",
+    "subject": "L'intelligence artificielle est un outil de contrôle des gens",
+    "text": "Le gouvernement a décidé d'ignorer l'avis de vos conseillers. Vous considérez que l'intelligence artificielle n'est pas un outil de contrôle des citoyens. Vous préférez utiliser d'autres moyens pour surveiller la population.",
+    "propaganda": -0.1,
+    "liberty": 0.1
+  },
+  "ai_is_a_tool_of_surveillance": {
+    "id": 30,
+    "need": 26,
+    "type": "r",
+    "subject": "L'intelligence artificielle est un outil de surveillance de masse",
+    "text": "Les citoyens se plaignent de la surveillance de masse exercée par le gouvernement. Ils réclament plus de respect de leur vie privée et de protection de leurs données.",
+    "choices": [
+      {
+        "text": "Ne rien faire, vous êtes le chef",
+        "next": "ignore_ai_is_a_tool_of_surveillance"
+      },
+      {
+        "text": "Réduire la surveillance, il est inutile de tout savoir",
+        "next": "reduce_ai_is_a_tool_of_surveillance"
+      },
+      {
+        "text": "Interdire l'intelligence artificielle",
+        "next": "ai_non"
+      }
+    ]
+  },
+  "ignore_ai_is_a_tool_of_surveillance": {
+    "id": 31,
+    "type": "a",
+    "subject": "L'intelligence artificielle est un outil de surveillance de masse",
+    "text": "Le gouvernement a décidé d'ignorer les plaintes de surveillance de masse. Vous êtes le chef, vous savez ce qui est bon pour le peuple.",
+    "propaganda": 0.1,
+    "liberty": -0.1,
+    "need": 30
+  },
+  "reduce_ai_is_a_tool_of_surveillance": {
+    "id": 32,
+    "type": "a",
+    "subject": "L'intelligence artificielle est un outil de surveillance de masse",
+    "text": "Le gouvernement a décidé de réduire la surveillance de masse pour répondre aux demandes des citoyens. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
+    "liberty": 0.1,
+    "propaganda": -0.1,
+    "need": 30
+  },
+  "new_trend_ai": {
+    "id": 58,
+    "need": 26,
+    "type": "r",
+    "subject": "Nouvelle tendance",
+    "text": "L'intelligence artificielle est devenue une nouvelle tendance dans le pays. Les citoyens en parlent beaucoup et partagent leurs découvertes. Avez-vous vu le dernier robot de Zalibaba ? Il est incroyable !",
+    "stability": 0.1
+  },
+  "new_app_ai": {
+    "id": 59,
+    "need": 26,
+    "type": "r",
+    "subject": "Nouvelle application de l'IA grand public",
+    "text": "Une nouvelle application de l'intelligence artificielle a été lancée : Zalgpt. Il s'agit d'un chatbot qui peut répondre à toutes vos questions. C'est un grand succès chez les citoyens qui y passent des heures à discuter avec lui.",
+    "stability": 0.1
+  },
+  "ai_is_a_tool_of_war": {
+    "id": 60,
+    "need": 26,
+    "type": "r",
+    "subject": "L'intelligence artificielle est un outil de guerre",
+    "text": "Les militaires se réjouissent de l'intelligence artificielle qui promet de révolutionner les opérations de guerre. Ils estiment que cette technologie leur permettra de gagner en efficacité et en précision.",
+    "stability": 0.1
+  },
+  "ai_is_a_tool_of_manipulation": {
+    "id": 61,
+    "need": 26,
+    "type": "r",
+    "subject": "L'intelligence artificielle est un outil de manipulation",
+    "text": "Les citoyens se plaignent de la manipulation exercée par l'intelligence artificielle. Ils craignent que cette technologie ne les influence dans leurs choix et ne les pousse à consommer des produits inutiles.",
+    "stability": -0.1,
+    "liberty": 0.1
+  },
+  "ai_is_out_of_control": {
+    "id": 62,
+    "need": 26,
+    "type": "r",
+    "subject": "L'intelligence artificielle est hors de contrôle",
+    "text": "Des rapports indiquent que l'intelligence artificielle est hors de contrôle. Les citoyens sont préoccupés par les conséquences de cette technologie qui pourrait les dépasser.",
+    "stability": -0.1
+  },
+  "ai_is_unethical": {
+    "id": 63,
+    "need": 26,
+    "type": "r",
+    "subject": "L'intelligence artificielle est éthiquement discutable",
+    "text": "Les scientifiques se posent des questions sur l'éthique de l'intelligence artificielle. Ils estiment que cette technologie soulève des problèmes moraux et qu'il est nécessaire de définir des règles pour son utilisation.",
+    "choices": [
+      {
+        "text": "Interdire l'intelligence artificielle",
+        "next": "ai_non"
+      },
+      {
+        "text": "Ne rien faire",
+        "next": "ignore_ai_is_unethical"
+      },
+      {
+        "text": "Réglementer partiellement l'intelligence artificielle",
+        "next": "regulate_ai"
+      }
+    ]
+  },
+  "ignore_ai_is_unethical": {
+    "id": 64,
+    "type": "a",
+    "subject": "L'intelligence artificielle est éthiquement discutable",
+    "text": "Le gouvernement a décidé d'ignorer les questions éthiques de l'intelligence artificielle. Vous considérez que les scientifiques exagèrent et que cette technologie est une opportunité pour le Zalistan.",
+    "propaganda": -0.1,
+    "need": 63
+  },
+  "regulate_ai": {
+    "id": 65,
+    "type": "a",
+    "subject": "L'intelligence artificielle est éthiquement discutable",
+    "text": "Le gouvernement a décidé de réglementer partiellement l'intelligence artificielle pour répondre aux questions éthiques des scientifiques. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
+    "liberty": 0.1,
+    "stability": 0.1,
+    "need": 63
+  },
+  "ai_is_coming_too_fast": {
+    "id": 66,
+    "type": "r",
+    "subject": "L'intelligence artificielle arrive trop vite",
+    "text": "Les entreprises se plaignent que l'intelligence artificielle arrive trop vite. Elles estiment que cette technologie évolue trop rapidement et qu'elles ne sont pas prêtes à l'accueillir.",
+    "choice": [
+      {
+        "text": "Ralentir le développement de l'intelligence artificielle",
+        "next": "slow_ai"
+      },
+      {
+        "text": "Ne rien faire",
+        "next": "ignore_ai_is_coming_too_fast"
+      }
+    ]
+  },
+  "ignore_ai_is_coming_too_fast": {
+    "id": 67,
+    "type": "a",
+    "subject": "L'intelligence artificielle arrive trop vite",
+    "text": "Le gouvernement a décidé d'ignorer les plaintes des entreprises. Vous considérez que l'intelligence artificielle est une opportunité pour le Zalistan et qu'il ne faut surtout pas la ralentir. Les entreprises devront s'adapter ou disparaître.",
+    "propaganda": -0.1,
+    "need": 66,
+    "randoms": [
+      "complaints_of_companies_ai"
+    ]
+  },
+  "slow_ai": {
+    "id": 68,
+    "type": "a",
+    "subject": "L'intelligence artificielle arrive trop vite",
+    "text": "Le gouvernement a décidé de ralentir le développement de l'intelligence artificielle pour répondre aux plaintes des entreprises. Cela ne sert pas de chercher à tout prix à être à la pointe de la technologie si cela doit mettre en danger l'économie du pays.",
+    "liberty": 0.1,
+    "stability": 0.1,
+    "need": 66,
+    "randoms": [
+      "complaints_of_scientists_ai"
+    ]
+  },
+  "fear_of_ai": {
+    "id": 69,
+    "type": "r",
+    "subject": "Peur de l'intelligence artificielle",
+    "text": "Les citoyens ont peur de l'intelligence artificielle. Ils craignent que cette technologie ne les remplace dans leur travail et ne les prive de leur liberté.",
+    "stability": -0.1
+  },
+  "accident_of_auto_driving_car": {
+    "id": 70,
+    "type": "r",
+    "subject": "Accident de voiture autonome",
+    "text": "Un accident de voiture autonome a eu lieu dans le pays. Les citoyens sont choqués par cette nouvelle technologie qui a causé la mort d'un passant. Ils réclament l'interdiction des voitures autonomes.",
+    "choices": [
+      {
+        "text": "Interdire les voitures autonomes",
+        "next": "ban_auto_driving_car"
+      },
+      {
+        "text": "Ne rien faire",
+        "next": "ignore_accident_of_auto_driving_car"
+      },
+      {
+        "text": "Interdire l'intelligence artificielle, si elle est capable de tuer des gens",
+        "next": "ai_non"
+      }
+    ]
+  },
+  "ban_auto_driving_car": {
+  "id": 71,
+  "type": "a",
+  "subject": "Accident de voiture autonome",
+  "text": "Le gouvernement a décidé d'interdire les voitures autonomes. Les citoyens sont divisés face à cette décision. Certains la trouvent justifiée, d'autres excessive.",
+  "propaganda": 0.1,
+  "liberty": -0.1,
+  "need": 70
+},
+"ignore_accident_of_auto_driving_car": {
+"id": 72,
+"type": "a",
+"subject": "Accident de voiture autonome",
+"text": "Le gouvernement a décidé d'ignorer l'accident de voiture autonome. Vous considérez que c'est arrivé une fois et que cela ne se reproduira pas. Les citoyens doivent apprendre à vivre avec cette nouvelle technologie.",
+"propaganda": -0.1,
+"liberty": 0.1,
+"stability": -0.1,
+"need": 70
+},
+"data_leak_by_ai": {
+"id": 73,
+"type": "r",
+"subject": "Fuite de données par l'intelligence artificielle",
+"text": "Une fuite de données a eu lieu dans le pays. Les citoyens sont préoccupés par la protection de leurs données personnelles et réclament plus de transparence de la part des entreprises.",
+"choices": [
+{
+"text": "Ne rien faire, ce n'est pas si grave",
+"next": "ignore_data_leak_by_ai"
+},
+{
+"text": "Renforcer la protection des données, c'est une priorité",
+"next": "protect_data"
+}
+]
+},
+"ignore_data_leak_by_ai": {
+"id": 74,
+"type": "a",
+"subject": "Fuite de données par l'intelligence artificielle",
+"text": "Le gouvernement a décidé d'ignorer la fuite de données. Vous considérez que les citoyens exagèrent et que les entreprises sont suffisamment responsables pour protéger leurs données.",
+"propaganda": 0.1,
+"liberty": -0.1,
+"stability": -0.1,
+"need": 73
+},
+"protect_data": {
+"id": 75,
+"type": "a",
+"subject": "Fuite de données par l'intelligence artificielle",
+"text": "Le gouvernement a décidé de renforcer la protection des données pour répondre aux demandes des citoyens. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
+"stability": 0.1,
+"need": 73
+},
+"complaints_of_companies_ai": {
+"id": 76,
+"need": 67,
+"type": "r",
+"subject": "Plaintes des entreprises",
+"text": "Afin de montrer leur mécontentement, les entreprises ont décidé de se mettre en grève. Elles estiment que le gouvernement ne les écoute pas et qu'il ne prend pas en compte leurs intérêts. Elles ont donc complètement gelé l'activité du pays durant quelques jours.",
+"stability": -0.1,
+"liberty": 0.1,
+"propaganda": -0.1
+},
+"complaints_of_scientists_ai": {
+"id": 77,
+"need": 68,
+"type": "r",
+"subject": "Plaintes des scientifiques",
+"text": "Les scientifiques se plaignent des restrictions qui leur sont appliquées pour la recherche sur l'intelligence artificielle. Ils estiment que le gouvernement ne les écoute pas et qu'il ne prend pas en compte leurs intérêts. Il est pour eux impensable de ralentir la science pour que les entreprises puissent suivre, c'est à elles de s'adapter.",
+"stability": -0.1,
+"liberty": 0.1,
+"propaganda": -0.1
+},
 
 
 
@@ -707,7 +705,7 @@
     "id": 78,
     "type": "m",
     "subject": "Introduction du smartphone dans le pays",
-    "text": "Vos espions aux Etats-Unis vous font part d'une nouvelle invention qui fait un grand succès le smartphone. Commercialisé par Apple et Steve Jobs, ces appareils permettent non seulement de téléphoner mais aussi de surfer sur internet, de prendre des photos et de jouer à des jeux. Vous devez décider si vous souhaitez voir apparaître ces appareils au Zalistan.",
+    "text": "Vos espions aux États-Unis vous informent d'une nouvelle invention à succès : le smartphone. Commercialisé par Apple et Steve Jobs, ces appareils permettent non seulement de téléphoner, mais aussi de surfer sur internet, de prendre des photos et de jouer à des jeux. Vous devez décider si vous souhaitez voir apparaître ces appareils au Zalistan.",
     "choices": [
       {
         "text": "Encourager l'arrivée des smartphones",
@@ -719,71 +717,71 @@
       }
     ]
   },
-    "smartphone_non": {
-        "id": 79,
-      "need": 78,
-      "removes": 87,
-        "type": "a",
-        "subject": "Introduction du smartphone dans le pays",
-        "text": "Les smartphones ont été interdits. Les citoyens n'ont pas accès à ce nouvel outil de communication et de divertissement. Un téléphone sert à téléphoner, point final.",
-        "randoms": [
-        "conselor_thinks_smartphone_is_a_tool_to_control_people",
-          "people_are_clamoring_for_smartphone",
-          "people_are_closed_to_each_other",
-          "black_market_of_smartphone"
-        ]
-    },
-    "black_market_of_smartphone": {
-        "id": 80,
-      "need": 79,
-        "type": "r",
-        "subject": "Marché noir des smartphones",
-        "text": "Un marché noir de smartphones s'est développé dans le pays. Les citoyens s'arrachent ces appareils interdits à prix d'or. Vous vous demandez si vous devez réprimer ce trafic ou le laisser prospérer.",
-        "choices": [
-          {
-            "text": "Réprimer le marché noir",
-            "next": "repress_black_market_of_smartphone"
-          },
-          {
-            "text": "Laisser prospérer le marché noir",
-            "next": "let_black_market_of_smartphone"
-          },
-            {
-                "text": "Autoriser les smartphones",
-                "next": "smartphone_oui"
-            }
-        ]
-    },
-    "repress_black_market_of_smartphone": {
-        "id": 81,
-        "type": "a",
-        "subject": "Marché noir des smartphones",
-        "text": "Le gouvernement a décidé de réprimer le marché noir des smartphones. Les citoyens sont furieux de cette décision. Ils estiment que vous les privez d'un outil indispensable à leur vie quotidienne.",
-        "stability": -0.1,
-        "liberty": -0.1,
-        "need": 80
-    },
-    "let_black_market_of_smartphone": {
-        "id": 82,
-        "type": "a",
-        "subject": "Marché noir des smartphones",
-        "text": "Le gouvernement a décidé de laisser prospérer le marché noir des smartphones. Les citoyens sont ravis de cette décision. Ils peuvent désormais accéder à ces appareils tant convoités. Ils restent une minorité de la population donc vous n'avez pas à vous en soucier.",
-        "stability": -0.1,
-        "liberty": 0.1,
-      "propaganda": -0.1,
-        "need": 80
-    },
-    "people_are_closed_to_each_other": {
-        "id": 83,
-      "need": 79,
-        "type": "r",
-        "subject": "Les citoyens sont plus proches les uns des autres",
-        "text": "Les citoyens sont plus proches les uns des autres depuis l'interdiction des smartphones. Ils passent plus de temps ensemble, discutent davantage et partagent des moments de qualité. Cependant il est plus difficile pour vous de contrôler les informations qui circulent.",
-        "stability": 0.1,
-      "propaganda": -0.1
-    },
+  "smartphone_non": {
+    "id": 79,
+    "need": 78,
+    "removes": 87,
+    "type": "a",
+    "subject": "Introduction du smartphone dans le pays",
+    "text": "Les smartphones ont été interdits. Les citoyens n'ont pas accès à ce nouvel outil de communication et de divertissement. Un téléphone sert à téléphoner, point final.",
+    "randoms": [
+      "conselor_thinks_smartphone_is_a_tool_to_control_people",
+      "people_are_clamoring_for_smartphone",
+      "people_are_closed_to_each_other",
+      "black_market_of_smartphone"
+    ]
+  },
+  "black_market_of_smartphone": {
+    "id": 80,
+    "need": 79,
+    "type": "r",
+    "subject": "Marché noir des smartphones",
+    "text": "Un marché noir de smartphones s'est développé dans le pays. Les citoyens s'arrachent ces appareils interdits à prix d'or. Vous vous demandez si vous devez réprimer ce trafic ou le laisser prospérer.",
+    "choices": [
+      {
+        "text": "Réprimer le marché noir",
+        "next": "repress_black_market_of_smartphone"
+      },
+      {
+        "text": "Laisser prospérer le marché noir",
+        "next": "let_black_market_of_smartphone"
+      },
+      {
+        "text": "Autoriser les smartphones",
+        "next": "smartphone_oui"
+      }
+    ]
+  },
+  "repress_black_market_of_smartphone": {
+    "id": 81,
+    "type": "a",
+    "subject": "Marché noir des smartphones",
+    "text": "Le gouvernement a décidé de réprimer le marché noir des smartphones. Les citoyens sont furieux de cette décision. Ils estiment que vous les privez d'un outil indispensable à leur vie quotidienne.",
+    "stability": -0.1,
+    "liberty": -0.1,
+    "need": 80
+  },
+  "let_black_market_of_smartphone": {
+    "id": 82,
+    "type": "a",
+    "subject": "Marché noir des smartphones",
+    "text": "Le gouvernement a décidé de laisser prospérer le marché noir des smartphones. Les citoyens sont ravis de cette décision. Ils peuvent désormais accéder à ces appareils tant convoités. Ils restent une minorité de la population donc vous n'avez pas à vous en soucier.",
+    "stability": -0.1,
+    "liberty": 0.1,
+    "propaganda": -0.1,
+    "need": 80
+  },
+  "people_are_closed_to_each_other": {
+    "id": 83,
+    "need": 79,
+    "type": "r",
+    "subject": "Les citoyens sont plus proches les uns des autres",
+    "text": "Les citoyens sont plus proches les uns des autres depuis l'interdiction des smartphones. Ils passent plus de temps ensemble, discutent davantage et partagent des moments de qualité. Cependant, il est plus difficile pour vous de contrôler les informations qui circulent.",
+    "stability": 0.1,
+    "propaganda": -0.1
+  },
   "people_are_clamoring_for_smartphone": {
-    "id":84,
+    "id": 84,
     "need": 79,
     "type": "r",
     "subject": "Les citoyens réclament des smartphones",
@@ -794,60 +792,59 @@
         "next": "smartphone_oui"
       },
       {
-        "text": "Ils ont reussi sans, ils peuvent continuer sans",
+        "text": "Ils ont réussi sans, ils peuvent continuer sans",
         "next": "ignore_people_are_clamoring_for_smartphone"
       }
     ]
   },
-    "ignore_people_are_clamoring_for_smartphone": {
-        "id": 85,
-        "type": "a",
-        "subject": "Les citoyens réclament des smartphones",
-        "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils ont réussi sans smartphones jusqu'à présent, ils peuvent continuer sans. Vous considérez que les gens doivent apprendre à se passer de ces gadgets inutiles.",
-        "stability": -0.1,
-        "need": 84
-    },
-    "conselor_thinks_smartphone_is_a_tool_to_control_people": {
-        "id": 86,
-      "need": 79,
-        "type": "r",
-        "subject": "Les smartphones sont un outil de contrôle des gens",
-        "text": "Vos conseillers pensent que les smartphones peuvent être un outil de contrôle des citoyens. Cela vous permettrait de surveiller leurs communications et leurs déplacements. Vous seriez en mesure de contrôler la population plus facilement et de réprimer toute dissidence.",
-        "choices": [
-          {
-            "text": "Autoriser les smartphones, Vous voulez renforcer votre pouvoir",
-            "next": "smartphone_oui"
-          },
-          {
-            "text": "Nous avons des moyens plus efficaces pour contrôler la population",
-            "next": "ignore_conselor_thinks_smartphone_is_a_tool_to_control_people"
-          }
-        ]
-    },
-
-    "smartphone_oui": {
-        "id": 87,
-        "need": 78,
-      "removes": 79,
-        "type": "a",
-        "subject": "Introduction du smartphone dans le pays",
-        "text": "Les smartphones ont été encouragés. Les citoyens ont désormais accès à un nouvel outil de communication et de divertissement.",
-        "randoms": [
-        "new_trend",
-        "new_app",
-        "new_social_network",
-        "complaints_of_censorship",
-        "complaints_of_mass_surveillance", 
-          "people_are_dependant_on_smartphone",
-          "kids_are_addicted_to_smartphone"
-        ]
-    },
+  "ignore_people_are_clamoring_for_smartphone": {
+    "id": 85,
+    "type": "a",
+    "subject": "Les citoyens réclament des smartphones",
+    "text": "Le gouvernement a décidé d'ignorer les demandes des citoyens. Ils ont réussi sans smartphones jusqu'à présent, ils peuvent continuer sans. Vous considérez que les gens doivent apprendre à se passer de ces gadgets inutiles.",
+    "stability": -0.1,
+    "need": 84
+  },
+  "conselor_thinks_smartphone_is_a_tool_to_control_people": {
+    "id": 86,
+    "need": 79,
+    "type": "r",
+    "subject": "Les smartphones sont un outil de contrôle des gens",
+    "text": "Vos conseillers pensent que les smartphones peuvent être un outil de contrôle des citoyens. Cela vous permettrait de surveiller leurs communications et leurs déplacements. Vous seriez en mesure de contrôler la population plus facilement et de réprimer toute dissidence.",
+    "choices": [
+      {
+        "text": "Autoriser les smartphones, Vous voulez renforcer votre pouvoir",
+        "next": "smartphone_oui"
+      },
+      {
+        "text": "Nous avons des moyens plus efficaces pour contrôler la population",
+        "next": "ignore_conselor_thinks_smartphone_is_a_tool_to_control_people"
+      }
+    ]
+  },
+  "smartphone_oui": {
+    "id": 87,
+    "need": 78,
+    "removes": 79,
+    "type": "a",
+    "subject": "Introduction du smartphone dans le pays",
+    "text": "Les smartphones ont été encouragés. Les citoyens ont désormais accès à un nouvel outil de communication et de divertissement.",
+    "randoms": [
+      "new_trend",
+      "new_app",
+      "new_social_network",
+      "complaints_of_censorship",
+      "complaints_of_mass_surveillance",
+      "people_are_dependant_on_smartphone",
+      "kids_are_addicted_to_smartphone"
+    ]
+  },
   "new_trend": {
     "id": 88,
     "need": 87,
     "type": "r",
     "subject": "Nouvelle tendance",
-    "text": "Les smartphones sont devenus une nouvelle tendance dans le pays. Les citoyens en parlent beaucoup et partagent leurs découvertes. Avez vous obtenu le dernier modèle du Zlaphone ? Il est incroyable !",
+    "text": "Les smartphones sont devenus une nouvelle tendance dans le pays. Les citoyens en parlent beaucoup et partagent leurs découvertes. Avez-vous obtenu le dernier modèle du Zlaphone ? Il est incroyable !",
     "stability": 0.1
   },
   "people_are_dependant_on_smartphone": {
@@ -867,15 +864,14 @@
       }
     ]
   },
-  
-    "ignore_people_are_dependant_on_smartphone": {
-        "id": 90,
-        "type": "a",
-        "subject": "Dépendance des citoyens aux smartphones",
-        "text": "Le gouvernement a décidé d'ignorer la dépendance des citoyens aux smartphones. Vous considerez que les gens sont suffisament responsables pour savoir ce qui est bon pour eux.",
-        "liberty": 0.1,
-        "need": 89
-    },
+  "ignore_people_are_dependant_on_smartphone": {
+    "id": 90,
+    "type": "a",
+    "subject": "Dépendance des citoyens aux smartphones",
+    "text": "Le gouvernement a décidé d'ignorer la dépendance des citoyens aux smartphones. Vous considérez que les gens sont suffisamment responsables pour savoir ce qui est bon pour eux.",
+    "liberty": 0.1,
+    "need": 89
+  },
   "complaints_of_censorship": {
     "id": 91,
     "need": 87,
@@ -895,138 +891,135 @@
       }
     ]
   },
-    "ignore_censorship": {
-        "id": 92,
-        "type": "a",
-        "subject": "Plaintes de censure",
-        "text": "Le gouvernement a décidé d'ignorer les plaintes de censure. Vous êtes le chef, vous savez ce qui est bon pour le peuple.",
-        "propaganda": 0.1,
-        "liberty": -0.1,
-        "need": 91
-    },
-    "soften_censorship": {
-        "id": 93,
-        "type": "a",
-        "subject": "Plaintes de censure",
-        "text": "Le gouvernement a décidé d'assouplir la censure pour répondre aux demandes des citoyens. Cette décision a renforcé la liberté d'expression.",
-        "liberty": 0.1,
-        "propaganda": -0.1,
-        "need": 91
-    },
-    "complaints_of_mass_surveillance": {
-        "id": 94,
-      "need": 87,
-        "type": "r",
-        "subject": "Plaintes de surveillance de masse",
-        "text": "Les citoyens se plaignent de la surveillance de masse exercée par le gouvernement. Ils réclament plus de respect de leur vie privée et de protection de leurs données.",
-        "choices": [
-            {
-                "text": "Ne rien faire, vous êtes le chef",
-                "next": "ignore_mass_surveillance"
-            },
-            {
-                "text": "Réduire la surveillance, il est inutile de tout savoir",
-                "next": "reduce_mass_surveillance"
-            }
-        ]
-    },
-    "ignore_mass_surveillance": {
-        "id": 95,
-        "type": "a",
-        "subject": "Plaintes de surveillance de masse",
-        "text": "Le gouvernement a décidé d'ignorer les plaintes de surveillance de masse. Vous êtes le chef, vous savez ce qui est bon pour le peuple.",
-        "propaganda": 0.1,
-        "liberty": -0.1,
-        "need": 94
-    },
-    "reduce_mass_surveillance": {
-        "id": 96,
-        "type": "a",
-        "subject": "Plaintes de surveillance de masse",
-        "text": "Le gouvernement a décidé de réduire la surveillance de masse pour répondre aux demandes des citoyens. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
-        "liberty": 0.1,
-        "stability": 0.1,
-        "need": 94
-    },
-
-
+  "ignore_censorship": {
+    "id": 92,
+    "type": "a",
+    "subject": "Plaintes de censure",
+    "text": "Le gouvernement a décidé d'ignorer les plaintes de censure. Vous êtes le chef, vous savez ce qui est bon pour le peuple.",
+    "propaganda": 0.1,
+    "liberty": -0.1,
+    "need": 91
+  },
+  "soften_censorship": {
+    "id": 93,
+    "type": "a",
+    "subject": "Plaintes de censure",
+    "text": "Le gouvernement a décidé d'assouplir la censure pour répondre aux demandes des citoyens. Cette décision a renforcé la liberté d'expression.",
+    "liberty": 0.1,
+    "propaganda": -0.1,
+    "need": 91
+  },
+  "complaints_of_mass_surveillance": {
+    "id": 94,
+    "need": 87,
+    "type": "r",
+    "subject": "Plaintes de surveillance de masse",
+    "text": "Les citoyens se plaignent de la surveillance de masse exercée par le gouvernement. Ils réclament plus de respect de leur vie privée et de protection de leurs données.",
+    "choices": [
+      {
+        "text": "Ne rien faire, vous êtes le chef",
+        "next": "ignore_mass_surveillance"
+      },
+      {
+        "text": "Réduire la surveillance, il est inutile de tout savoir",
+        "next": "reduce_mass_surveillance"
+      }
+    ]
+  },
+  "ignore_mass_surveillance": {
+    "id": 95,
+    "type": "a",
+    "subject": "Plaintes de surveillance de masse",
+    "text": "Le gouvernement a décidé d'ignorer les plaintes de surveillance de masse. Vous êtes le chef, vous savez ce qui est bon pour le peuple.",
+    "propaganda": 0.1,
+    "liberty": -0.1,
+    "need": 94
+  },
+  "reduce_mass_surveillance": {
+    "id": 96,
+    "type": "a",
+    "subject": "Plaintes de surveillance de masse",
+    "text": "Le gouvernement a décidé de réduire la surveillance de masse pour répondre aux demandes des citoyens. Cette décision a renforcé la confiance des citoyens envers le gouvernement.",
+    "liberty": 0.1,
+    "stability": 0.1,
+    "need": 94
+  },
   "new_social_network": {
     "id": 97,
     "need": 87,
     "type": "r",
     "subject": "Nouvelle application fait fureur chez les jeunes",
     "text": "Une nouvelle application a été lancée sur les smartphones, Zalchat. Il s'agit d'une application où on peut envoyer des photos et les messages sont éphémères. C'est un grand succès chez les jeunes qui y passent des heures à jouer avec les différents filtres et à discuter avec leurs amis.",
-
     "stability": 0.1,
     "randoms": [
       "harassment_on_zalchat",
       "fake_news_on_zalchat"
     ]
   },
-    "harassment_on_zalchat": {
-        "id": 98,
-      "need": 97,
-        "type": "r",
-        "subject": "Harcèlement sur Zalchat",
-        "text": "Des rapports indiquent une augmentation du harcèlement sur Zalchat. Les citoyens sont préoccupés par l'impact de cette application sur la société.",
-        "choices": [
-        {
-            "text": "Interdire Zalchat",
-            "next": "ban_zalchat"
-        },
-        {
-            "text": "Ne rien faire",
-            "next": "ignore_harassment_on_zalchat"
-        }
-        ]
-    },
-    "ban_zalchat": {
-        "id": 99,
-      "removes": 97,
-        "type": "a",
-        "subject": "Harcèlement sur Zalchat",
-        "text": "Le gouvernement a décidé d'interdire Zalchat. Les citoyens sont divisé face a cette décision. certains la trouvent justifiée, d'autre excessive.",
-        "stability": -0.1,
-        "propaganda": 0.1,
-        "liberty": -0.1,
-        "need": 98
-    },
-    "ignore_harassment_on_zalchat": {
-        "id": 100,
-        "type": "a",
-        "subject": "Harcèlement sur Zalchat",
-        "text": "Le gouvernement a décidé d'ignorer le harcèlement sur Zalchat. Vous considerez que ca reste une minorité et que les gens finiront par s'en lasser.",
-        "propaganda": -0.1,
-        "liberty": 0.1,
-        "need": 98
-    },
-    "fake_news_on_zalchat": {
-        "id": 101,
-      "need": 97,
-        "type": "r",
-        "subject": "Fake news sur Zalchat",
-        "text": "Des rapports indiquent une augmentation des fake news sur Zalchat. Les citoyens ont de plus en plus de difficulté de déméler le vrai du faux. Ils perdent peu a peu confiance aux informations données par le gouvernement.",
-        "choices": [
-        {
-            "text": "Interdire Zalchat",
-            "next": "ban_zalchat"
-        },
-        {
-            "text": "Ne rien faire",
-            "next": "ignore_fake_news_on_zalchat"
-        }
-        ]
-    },
+  "harassment_on_zalchat": {
+    "id": 98,
+    "need": 97,
+    "type": "r",
+    "subject": "Harcèlement sur Zalchat",
+    "text": "Des rapports indiquent une augmentation du harcèlement sur Zalchat. Les citoyens sont préoccupés par l'impact de cette application sur la société.",
+    "choices": [
+      {
+        "text": "Interdire Zalchat",
+        "next": "ban_zalchat"
+      },
+      {
+        "text": "Ne rien faire",
+        "next": "ignore_harassment_on_zalchat"
+      }
+    ]
+  },
+  "ban_zalchat": {
+    "id": 99,
+    "removes": 97,
+    "type": "a",
+    "subject": "Harcèlement sur Zalchat",
+    "text": "Le gouvernement a décidé d'interdire Zalchat. Les citoyens sont divisés face à cette décision. Certains la trouvent justifiée, d'autres excessive.",
+    "stability": -0.1,
+    "propaganda": 0.1,
+    "liberty": -0.1,
+    "need": 98
+  },
+  "ignore_harassment_on_zalchat": {
+    "id": 100,
+    "type": "a",
+    "subject": "Harcèlement sur Zalchat",
+    "text": "Le gouvernement a décidé d'ignorer le harcèlement sur Zalchat. Vous considérez que cela reste une minorité et que les gens finiront par s'en lasser.",
+    "propaganda": -0.1,
+    "liberty": 0.1,
+    "need": 98
+  },
+  "fake_news_on_zalchat": {
+    "id": 101,
+    "need": 97,
+    "type": "r",
+    "subject": "Fake news sur Zalchat",
+    "text": "Des rapports indiquent une augmentation des fake news sur Zalchat. Les citoyens ont de plus en plus de difficulté à démêler le vrai du faux. Ils perdent peu à peu confiance aux informations données par le gouvernement.",
+    "choices": [
+      {
+        "text": "Interdire Zalchat",
+        "next": "ban_zalchat"
+      },
+      {
+        "text": "Ne rien faire",
+        "next": "ignore_fake_news_on_zalchat"
+      }
+    ]
+  },
   "new_app": {
     "id": 102,
     "need": 87,
     "type": "r",
     "subject": "Une Nouvelle application fait fureur chez les jeunes",
-    "text": "Une nouvelle application a été lancée sur les smartphones : Friandises Eclatante. Il s'agit d'un jeu de puzzle où les joueurs doivent aligner des bonbons pour les faire disparaître. C'est un grand succès chez l'ensemble des citoyens qui y passent des heures à jouer.",
+    "text": "Une nouvelle application a été lancée sur les smartphones : Friandises Éclatantes. Il s'agit d'un jeu de puzzle où les joueurs doivent aligner des bonbons pour les faire disparaître. C'est un grand succès chez l'ensemble des citoyens qui y passent des heures à jouer.",
     "stability": 0.1
   },
 
-  "vod" : {
+"vod" : {
   "id": 103,
     "type": "m",
     "subject": "Développement des plateformes de vidéos à la demande",
@@ -1770,7 +1763,7 @@
                     },
                   {
                     "text": "C'en est trop, fini les jeux vidéo",
-                    "next": "video_game_non"
+                    "next": "video_games_non"
                   }
                 ]
             },
@@ -1828,7 +1821,7 @@
     "choices": [
       {
         "text": "Autoriser les jeux vidéo",
-        "next": "video_game_oui"
+        "next": "video_games_oui"
       },
       {
         "text": "Ignorer les demandes des citoyens",
@@ -1857,7 +1850,7 @@
         "choices": [
             {
                 "text": "Autoriser les jeux vidéo",
-                "next": "video_game_oui"
+                "next": "video_games_oui"
             },
             {
                 "text": "Ignorer les études",
@@ -2695,7 +2688,7 @@
     "id": 241,
     "type": "a",
     "text": "L'internet mondial a été déployé. Les citoyens ont désormais accès à une quantité d'informations sans précédent.",
-    "removes": 250,
+    "removes": 261,
     "randoms": [
       "weapons_sales",
       "organs_sales",
@@ -2808,7 +2801,7 @@
     "stability": -0.1,
     "need": 241,
     "type": "a",
-    "text": "Le Dark Web est créé.",
+    "text": "Des rumeurs circulent sur le Dark Web, un réseau caché accessible uniquement via des logiciels spécifiques. Les citoyens sont préoccupés par les activités illégales qui pourraient s'y dérouler.",
     "choices": [
       {
         "text": "Interdire le World Wide Web",
@@ -3156,5 +3149,11 @@
     "stability": -0.1,
     "propaganda": -0.1,
     "need": 249
+  },
+  "end_of_the_game_time": {
+    "id": 284,
+    "type": "e",
+    "subject": "Fin du jeu",
+    "text": "Votre règne a pris fin. Le Zalistan est devenu un pays prospère et stable. Votre nom est désormais synonyme de paix et de progrès. Les citoyens se souviennent de vous comme d'un dirigeant sage et éclairé, qui a su guider le pays vers un avenir meilleur. Vous avez laissé un héritage positif pour les générations futures. Vos enfants prendront désormais la relève et continueront votre œuvre."
   }
 }

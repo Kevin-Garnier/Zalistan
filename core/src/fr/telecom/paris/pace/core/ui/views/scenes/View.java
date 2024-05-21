@@ -194,9 +194,6 @@ public abstract class View extends ScreenAdapter {
     }
 
     public void setBackground(Texture background) {
-        if(this.background != null){
-            this.background.getTexture().dispose();
-        }
         this.background = new Sprite(background);
 
     }

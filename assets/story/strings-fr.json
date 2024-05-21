@@ -8,11 +8,12 @@
   "liberty_down": "La liberté des citoyens du Zalistan baisse",
   "liberty_up": "La liberté des citoyens du Zalistan augmente",
   "liberty_max": "La liberté des citoyens du Zalistan est au maximum, ils sont libres de faire ce qu'ils veulent.",
-    "liberty_min": "La liberté des citoyens du Zalistan est au minimum, ils sont sous le votre joug",
+    "liberty_min": "La liberté des citoyens du Zalistan est au minimum, ils sont sous votre joug",
   "end_of_liberty": "Vos citoyens ne sont plus libres, si vous ne gardez pas une propagande élevée, ils se révolteront.",
   "propaganda_up": "La propagande du Zalistan augmente",
     "propaganda_down": "La propagande du Zalistan baisse",
   "propaganda_max": "La propagande du Zalistan est au maximum, les citoyens croient en vos mensonges.",
+    "propaganda_min": "La propagande du Zalistan est au minimum, les citoyens ne croient pas en vos mensonges.",
   "menu": "Menu",
   "start": "Commencer",
   "settings": "Paramètres",
@@ -23,7 +24,11 @@
     "back": "Retour",
     "save": "Sauvegarder",
   "fullscreen": "Plein écran",
-  "no_game_loaded": "Aucune partie sauvegardée n'a été trouvée."
+  "no_game_loaded": "Aucune partie sauvegardée n'a été trouvée.",
+  "document_title" : "TOP SECRET",
+  "document_subject" : "Sujet",
+  "document_date" : "Date",
+  "document_content" : "Contenu",
 
 
 }

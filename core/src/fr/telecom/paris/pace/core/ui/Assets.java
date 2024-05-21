@@ -346,6 +346,12 @@ public class Assets {
         stringsRoot = reader.parse(Gdx.files.internal(AssetDir.STORY.path+"strings-"+language+".json"));
     }
 
+    public void waitLoading() {
+        while (!manager.update()) {
+            Log.print("Loading ... " + manager.getProgress() * 100 + "%");
+        }
+    }
+
 
     /**
      * List the assets directories and their manifest.
@@ -354,7 +360,8 @@ public class Assets {
         BACKGROUND("background/", "background"),
         SKIN("skin/", "skin"),
         SOUND("sound/", "sound"),
-        MUSIC("music/", "music"), STORY("story/", "story");
+        MUSIC("music/", "music"), STORY("story/", "story"),
+        ICONS("icons/", "icons");
         /**
          * the directory path.
          */

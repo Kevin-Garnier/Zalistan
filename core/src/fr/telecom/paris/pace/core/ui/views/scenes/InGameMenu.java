@@ -59,7 +59,7 @@ public class InGameMenu extends ViewWithPrevious {
         settings = new TextButton("Settings", skin);
         addActor(initTable());
         initListener();
-        setBackground(new Texture(Gdx.files.internal("background/dictator_office.jpeg")));
+        setBackground(Assets.getInstance().get(Assets.AssetDir.BACKGROUND.path() + "dictator_office.jpeg", Texture.class));
     }
 
     private Table initTable() {
